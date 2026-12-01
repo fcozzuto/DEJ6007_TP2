@@ -34,13 +34,25 @@ public class PlayerMovement : MonoBehaviour
         {
             playerAnimator.Play("Idle_Normal_SwordAndShield");
         }
-        else
+        else if (vertical > 0f)
         {
             playerAnimator.Play("MoveFWD_Battle_InPlace_SwordAndShield");
         }
+        else if (vertical < 0f)
+        {
+            playerAnimator.Play("MoveBWD_Battle_InPlace_SwordAndShield");
+        }
+        else if (horizontal > 0f)
+        {
+            playerAnimator.Play("MoveRGT_Battle_InPlace_SwordAndShield");
+        }
+        else if (horizontal < 0f)
+        {
+            playerAnimator.Play("MoveLFT_Battle_InPlace_SwordAndShield");
+        }
 
-        Quaternion cameraYaw = 
-            Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
+        Quaternion cameraYaw =
+                Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
 
         Vector3 direction =
             cameraYaw * new Vector3(horizontal, 0f, vertical);
