@@ -57,7 +57,7 @@ public class GunControls : MonoBehaviour
         {
             Rigidbody bullet; float bulletVelocity;
             bullet = Instantiate(bulletPrefab, gunPoint.transform.position, gunPoint.transform.rotation) as Rigidbody;
-            bulletVelocity = Mathf.Sqrt((equipedGun.GunRange * equipedGun.GunRange * -Physics.gravity.y) / (equipedGun.GunRange * MathF.Sin(2 * equipedGun.BulletAngle) - 2 * (cam.transform.position.y - gunPoint.transform.position.y) * MathF.Cos(equipedGun.BulletAngle) * MathF.Cos(equipedGun.BulletAngle)));
+            bulletVelocity = Mathf.Sqrt(equipedGun.GunRange * -Physics.gravity.y/Mathf.Sin(2f * equipedGun.BulletAngle));
             Vector3 localBulletDirection = transform.TransformVector(new Vector3(0, bulletVelocity * MathF.Sin(equipedGun.BulletAngle), bulletVelocity * MathF.Cos(equipedGun.BulletAngle)));
             bullet.linearVelocity = localBulletDirection;
             
