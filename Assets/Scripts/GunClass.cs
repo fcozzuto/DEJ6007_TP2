@@ -30,13 +30,38 @@ public class GunClass
         this.BulletAngle = bulletAngle * Mathf.Deg2Rad;
     }
 
-    public static Dictionary<string, GunClass> GunDictionary = new Dictionary<string, GunClass>()
+    public static Dictionary<string, GunClass> GunDictionary =
+    new Dictionary<string, GunClass>()
+{
     {
-        //                          NAME    Amount    Timer    Range   Angle
-        {"Banana", new GunClass(    "Banana",   1,      0,      20,     30) },
-        {"Tennis", new GunClass(    "Tennis",   3,      0.2f,   20,     5) },
-        {"Gumball", new GunClass(   "Gumball",  10,     0.1f,   30,     5) },
-        {"Laser", new GunClass(     "Laser",    1,      0,      100,    1) },
-        {"Acid", new GunClass(      "Acid",     5,      0,      8,      40) }
-    };
+        "Banana", new GunClass("Banana", 1, 0f, 20, 30)
+        {
+            ShootAnimation = "GenericGunShot"
+        }
+    },
+    {
+        "Tennis", new GunClass("Tennis", 3, 0.2f, 20, 5)
+        {
+            ShootAnimation = "TennisShot"
+        }
+    },
+    {
+        "Gumball", new GunClass("Gumball", 10, 0.1f, 30, 5)
+        {
+            ShootAnimation = "GumballShot"
+        }
+    },
+    {
+        "Laser", new GunClass("Laser", 1, 0f, 100, 1)
+        {
+            ShootAnimation = "LaserShot"
+        }
+    },
+    {
+        "Acid", new GunClass("Acid", 5, 0f, 8, 40)
+        {
+            ShootAnimation = "AcidShot"
+        }
+    }
+};
 }

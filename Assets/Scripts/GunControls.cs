@@ -18,43 +18,47 @@ public class GunControls : MonoBehaviour
     public bool IsBurstRunning { get; private set; }
 
     private bool shotReleased;
+    
+    [Serializable]
+    private class WeaponSetup
+    {
+        public string gunName;
+        public GameObject model;
+        public GameObject muzzle;
+        public Rigidbody projectile;
+    }
+
+    [SerializeField] private WeaponSetup[] weapons;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         cam = Camera.main;
-        equipedGun = GunClass.GunDictionary["Banana"];
+        EquipWeapon(0);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (IsBusy)
+        Keyboard keyboard = Keyboard.current;
+
+        if (IsBusy || keyboard == null)
             return;
-        /*if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            StartCoroutine(BulletDelay());
-        }*/
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
-        {
-            equipedGun = GunClass.GunDictionary["Banana"];
-        }
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
-        {
-            equipedGun = GunClass.GunDictionary["Tennis"];
-        }
-        if (Keyboard.current.digit3Key.wasPressedThisFrame)
-        {
-            equipedGun = GunClass.GunDictionary["Gumball"];
-        }
-        if (Keyboard.current.digit4Key.wasPressedThisFrame)
-        {
-            equipedGun = GunClass.GunDictionary["Laser"];
-        }
-        if (Keyboard.current.digit5Key.wasPressedThisFrame)
-        {
-            equipedGun = GunClass.GunDictionary["Acid"];
-        }
+
+        if (keyboard.digit1Key.wasPressedThisFrame)
+            EquipWeapon(0);
+
+        if (keyboard.digit2Key.wasPressedThisFrame)
+            EquipWeapon(1);
+
+        if (keyboard.digit3Key.wasPressedThisFrame)
+            EquipWeapon(2);
+
+        if (keyboard.digit4Key.wasPressedThisFrame)
+            EquipWeapon(3);
+
+        if (keyboard.digit5Key.wasPressedThisFrame)
+            EquipWeapon(4);
     }
 
     public IEnumerator BulletDelay()
@@ -100,5 +104,21 @@ public class GunControls : MonoBehaviour
     public void FinishShot()
     {
         IsBusy = false;
+    }
+
+    private void EquipWeapon(int index)
+    {
+        WeaponSetup selectedWeapon = weapons[index];
+
+        for (int i = 0; i < weapons.Length; i++)
+        {
+            weapons[i].model.SetActive(i == index);
+        }
+
+        equipedGun =
+            GunClass.GunDictionary[selectedWeapon.gunName];
+
+        gunPoint = selectedWeapon.muzzle;
+        bulletPrefab = selectedWeapon.projectile;
     }
 }

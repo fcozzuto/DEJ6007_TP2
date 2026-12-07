@@ -68728,6 +68728,27 @@ MonoBehaviour:
   bulletPrefab: {fileID: -8673247425229370643, guid: 2672038e73c9ea145a81c06084342c83, type: 3}
   gunPoint: {fileID: 975576942}
   bulletTarget: {fileID: 0}
+  weapons:
+  - gunName: Banana
+    model: {fileID: 1052802104}
+    muzzle: {fileID: 975576942}
+    projectile: {fileID: -8673247425229370643, guid: 2672038e73c9ea145a81c06084342c83, type: 3}
+  - gunName: Tennis
+    model: {fileID: 731373555}
+    muzzle: {fileID: 1565606597}
+    projectile: {fileID: -8673247425229370643, guid: 815b3959e6cbac44fa738d39f7f24c17, type: 3}
+  - gunName: Gumball
+    model: {fileID: 664281135}
+    muzzle: {fileID: 1096004625}
+    projectile: {fileID: -8673247425229370643, guid: 86d2415333e65f746b2c03db80384439, type: 3}
+  - gunName: Laser
+    model: {fileID: 245361218}
+    muzzle: {fileID: 276637095}
+    projectile: {fileID: -8673247425229370643, guid: f51a71f1d1805cf43b1291c3b0519781, type: 3}
+  - gunName: Acid
+    model: {fileID: 1225611879}
+    muzzle: {fileID: 1167760618}
+    projectile: {fileID: -8673247425229370643, guid: 141aaa46fe20027459c05e1c9df4c1ff, type: 3}
 --- !u!1001 &1498770356
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94396,19 +94417,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 715034562732952706, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 10.639925
+      value: 11.114281
       objectReference: {fileID: 0}
     - target: {fileID: 2173299953433721182, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -2.196497
+      value: -2.15498
       objectReference: {fileID: 0}
     - target: {fileID: 2173299953433721182, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 11.782454
+      value: 11.557282
       objectReference: {fileID: 0}
     - target: {fileID: 2173299953433721182, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 10.411443
+      value: 10.419181
       objectReference: {fileID: 0}
     - target: {fileID: 2553340005891158188, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_IsActive
@@ -94416,7 +94437,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4833088490931510165, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0.00000012715658
+      value: 7.564997e-15
       objectReference: {fileID: 0}
     - target: {fileID: 4833088490931510165, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -94424,11 +94445,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4833088490931510165, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -21.918562
+      value: -21.722294
       objectReference: {fileID: 0}
     - target: {fileID: 4981664306599764705, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 4.773009
+      value: 4.5608773
       objectReference: {fileID: 0}
     - target: {fileID: 4981664306599764705, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -94444,15 +94465,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7181283905761206307, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 2.1964984
+      value: 2.1519904
       objectReference: {fileID: 0}
     - target: {fileID: 7181283905761206307, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -168.21754
+      value: -168.45885
       objectReference: {fileID: 0}
     - target: {fileID: 7181283905761206307, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 169.58855
+      value: 169.58032
       objectReference: {fileID: 0}
     - target: {fileID: 7229817629626485462, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_IsActive
@@ -94460,7 +94481,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8032416522753719866, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 6.5056257
+      value: 6.65607
       objectReference: {fileID: 0}
     - target: {fileID: 8189980434977739222, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_Name
