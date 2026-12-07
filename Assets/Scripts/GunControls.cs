@@ -59,6 +59,8 @@ public class GunControls : MonoBehaviour
 
     public IEnumerator BulletDelay()
     {
+        IsBurstRunning = true;
+
         for (int i = 0; i < equipedGun.BulletAmount; i++)
         {
             Rigidbody bullet = Instantiate(bulletPrefab, gunPoint.transform.position, gunPoint.transform.rotation);
