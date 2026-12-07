@@ -57,6 +57,7 @@ public class GunClass
         {
             ProjectileSpeed = 40f,
             ShootAnimation = "GumballShot"
+            //ShootAnimation = "RotatingShot"
         }
     },
     {
