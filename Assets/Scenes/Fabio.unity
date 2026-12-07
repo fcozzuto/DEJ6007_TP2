@@ -68764,7 +68764,7 @@ MonoBehaviour:
   - gunName: Laser
     model: {fileID: 245361218}
     muzzle: {fileID: 276637095}
-    projectile: {fileID: -8673247425229370643, guid: f51a71f1d1805cf43b1291c3b0519781, type: 3}
+    projectile: {fileID: 8889039980445452770, guid: 94231e0867c35eb48b084681f6745fce, type: 3}
   - gunName: Acid
     model: {fileID: 1225611879}
     muzzle: {fileID: 1167760618}
