@@ -10,6 +10,7 @@ public class GunClass
 
     public float GunRange { get; set; }
     public float BulletAngle { get; set; }
+    public string ShootAnimation { get; set; } = "GenericGunShot";
 
     public GunClass()
     {

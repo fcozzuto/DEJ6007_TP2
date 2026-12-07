@@ -6,6 +6,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Animator playerAnimator;
+    [SerializeField] private GunControls weaponController;
+
+    private string activeShootState;
+
+    private bool isShooting = false;
 
     private CharacterController controller;
 
@@ -18,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
+        Mouse mouse = Mouse.current;
 
         if (keyboard == null)
             return;
@@ -29,26 +35,61 @@ public class PlayerMovement : MonoBehaviour
         if (keyboard.sKey.isPressed) vertical -= 1f;
         if (keyboard.dKey.isPressed) horizontal += 1f;
         if (keyboard.aKey.isPressed) horizontal -= 1f;
+
+        AnimatorStateInfo currentState =
+    playerAnimator.GetCurrentAnimatorStateInfo(0);
+
+        // Finish only when both the animation and the burst have ended.
+        if (isShooting &&
+            currentState.IsName("Base Layer." + activeShootState) &&
+            currentState.normalizedTime >= 1f &&
+            !weaponController.IsBurstRunning)
+        {
+            isShooting = false;
+            weaponController.FinishShot();
+        }
+
+        // Accept a new click only when the previous firing action is finished.
+        if (mouse != null &&
+            mouse.leftButton.wasPressedThisFrame &&
+            !isShooting)
+        {
+            activeShootState =
+                weaponController.equipedGun.ShootAnimation;
+
+            isShooting = true;
+            weaponController.BeginShot();
+
+            playerAnimator.Play(
+                "Base Layer." + activeShootState,
+                0,
+                0f
+            );
+        }
+
         // if no keys are pressed, trigger the idle animation
-        if (horizontal == 0f && vertical == 0f)
+        if (!isShooting)
         {
-            playerAnimator.Play("Idle_Normal_SwordAndShield");
-        }
-        else if (vertical > 0f)
-        {
-            playerAnimator.Play("MoveFWD_Battle_InPlace_SwordAndShield");
-        }
-        else if (vertical < 0f)
-        {
-            playerAnimator.Play("MoveBWD_Battle_InPlace_SwordAndShield");
-        }
-        else if (horizontal > 0f)
-        {
-            playerAnimator.Play("MoveRGT_Battle_InPlace_SwordAndShield");
-        }
-        else if (horizontal < 0f)
-        {
-            playerAnimator.Play("MoveLFT_Battle_InPlace_SwordAndShield");
+            if (horizontal == 0f && vertical == 0f)
+            {
+                playerAnimator.Play("Idle_Battle_SwordAndShield");
+            }
+            else if (vertical > 0f)
+            {
+                playerAnimator.Play("MoveFWD_Battle_InPlace_SwordAndShield");
+            }
+            else if (vertical < 0f)
+            {
+                playerAnimator.Play("MoveBWD_Battle_InPlace_SwordAndShield");
+            }
+            else if (horizontal > 0f)
+            {
+                playerAnimator.Play("MoveRGT_Battle_InPlace_SwordAndShield");
+            }
+            else if (horizontal < 0f)
+            {
+                playerAnimator.Play("MoveLFT_Battle_InPlace_SwordAndShield");
+            }
         }
 
         Quaternion cameraYaw =

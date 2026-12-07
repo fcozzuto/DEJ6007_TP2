@@ -14,6 +14,10 @@ public class GunControls : MonoBehaviour
     public GunClass equipedGun;
     private Camera cam;
     public GameObject bulletTarget;
+    public bool IsBusy { get; private set; }
+    public bool IsBurstRunning { get; private set; }
+
+    private bool shotReleased;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,10 +29,12 @@ public class GunControls : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (IsBusy)
+            return;
+        /*if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             StartCoroutine(BulletDelay());
-        }
+        }*/
         if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
             equipedGun = GunClass.GunDictionary["Banana"];
@@ -55,14 +61,42 @@ public class GunControls : MonoBehaviour
     {
         for (int i = 0; i < equipedGun.BulletAmount; i++)
         {
-            Rigidbody bullet; float bulletVelocity;
-            bullet = Instantiate(bulletPrefab, gunPoint.transform.position, gunPoint.transform.rotation) as Rigidbody;
-            bulletVelocity = Mathf.Sqrt(equipedGun.GunRange * -Physics.gravity.y/Mathf.Sin(2f * equipedGun.BulletAngle));
-            Vector3 localBulletDirection = transform.TransformVector(new Vector3(0, bulletVelocity * MathF.Sin(equipedGun.BulletAngle), bulletVelocity * MathF.Cos(equipedGun.BulletAngle)));
+            Rigidbody bullet = Instantiate(bulletPrefab, gunPoint.transform.position, gunPoint.transform.rotation);
+
+            float bulletVelocity = Mathf.Sqrt(equipedGun.GunRange * -Physics.gravity.y / Mathf.Sin(2f * equipedGun.BulletAngle));
+
+            Vector3 localBulletDirection = transform.TransformVector(new Vector3(0f, bulletVelocity * MathF.Sin(equipedGun.BulletAngle), bulletVelocity * MathF.Cos(equipedGun.BulletAngle)));
+
             bullet.linearVelocity = localBulletDirection;
-            
-            yield return new WaitForSeconds(equipedGun.BulletTimer);
+
+            // Wait between bullets, but not after the final bullet.
+            if (i < equipedGun.BulletAmount - 1 &&
+                equipedGun.BulletTimer > 0f)
+            {
+                yield return new WaitForSeconds(equipedGun.BulletTimer);
+            }
         }
-        
+
+        IsBurstRunning = false;
+    }
+
+    public void BeginShot()
+    {
+        IsBusy = true;
+        shotReleased = false;
+    }
+
+    public void FireFromAnimation()
+    {
+        if (!IsBusy || shotReleased)
+            return;
+
+        shotReleased = true;
+        StartCoroutine(BulletDelay());
+    }
+
+    public void FinishShot()
+    {
+        IsBusy = false;
     }
 }
