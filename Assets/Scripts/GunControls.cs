@@ -67,6 +67,7 @@ public class GunControls : MonoBehaviour
     public IEnumerator BulletDelay()
     {
         IsBurstRunning = true;
+        float nextBulletTime = Time.time;
 
         for (int i = 0; i < equipedGun.BulletAmount; i++)
         {
@@ -102,9 +103,19 @@ public class GunControls : MonoBehaviour
             // Preserve your current firing timing
             if (i < equipedGun.BulletAmount - 1)
             {
-                yield return new WaitForSeconds(
-                    equipedGun.BulletTimer
-                );
+                nextBulletTime += equipedGun.BulletTimer;
+
+                if (equipedGun.BulletTimer > 0f)
+                {
+                    while (Time.time < nextBulletTime)
+                    {
+                        yield return null;
+                    }
+                }
+                else
+                {
+                    yield return null;
+                }
             }
         }
 

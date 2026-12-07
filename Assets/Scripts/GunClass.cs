@@ -58,7 +58,7 @@ public class GunClass
             ProjectileSpeed = 40f,
             //ShootAnimation = "GumballShot"
             ShootAnimation = "RotatingShot",
-            SpreadAngle = 360f
+            SpreadAngle = 180f
         }
     },
     {
