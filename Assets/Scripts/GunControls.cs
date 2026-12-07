@@ -81,6 +81,11 @@ public class GunControls : MonoBehaviour
             {
                 float offset = Mathf.Lerp(-equipedGun.SpreadAngle, equipedGun.SpreadAngle, i / (float)(equipedGun.BulletAmount - 1));
 
+                if (equipedGun.GunName == "Gumball")
+                {
+                    offset = -offset;
+                }
+
                 // For curved shots, spread horizontally without changing the upward launch component
                 Vector3 spreadAxis = equipedGun.UseGravity ? Vector3.up : cam.transform.up;
 
