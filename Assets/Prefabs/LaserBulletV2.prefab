@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6179141990984834118}
   - component: {fileID: 2083782412785571700}
   - component: {fileID: 8889039980445452770}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LaserBulletV2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

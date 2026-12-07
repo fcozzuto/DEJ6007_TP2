@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8512771003653525002}
   - component: {fileID: -8673247425229370643}
   - component: {fileID: -7318456441539039650}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GumballBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,6 +222,10 @@ PrefabInstance:
     - target: {fileID: 2033629371792742687, guid: ce68872bd36ac65469310a01c30d637d, type: 3}
       propertyPath: m_Name
       value: Bubblegum_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2033629371792742687, guid: ce68872bd36ac65469310a01c30d637d, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

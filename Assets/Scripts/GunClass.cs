@@ -11,6 +11,10 @@ public class GunClass
     public float GunRange { get; set; }
     public float BulletAngle { get; set; }
     public string ShootAnimation { get; set; } = "GenericGunShot";
+    public float ProjectileSpeed { get; set; } = 30f;
+    public float SpreadAngle { get; set; } = 0f;
+    public bool UseGravity { get; set; } = false;
+    public bool HighArc { get; set; } = false;
 
     public GunClass()
     {
@@ -36,30 +40,39 @@ public class GunClass
     {
         "Banana", new GunClass("Banana", 1, 0f, 20, 30)
         {
+            UseGravity = true,
+            ProjectileSpeed = 15f,
             ShootAnimation = "GenericGunShot"
         }
     },
     {
         "Tennis", new GunClass("Tennis", 3, 0.2f, 20, 5)
         {
+            UseGravity = true,
             ShootAnimation = "TennisShot"
         }
     },
     {
         "Gumball", new GunClass("Gumball", 10, 0.1f, 30, 5)
         {
+            ProjectileSpeed = 40f,
             ShootAnimation = "GumballShot"
         }
     },
     {
         "Laser", new GunClass("Laser", 1, 0f, 100, 1)
         {
+            ProjectileSpeed = 170f,
             ShootAnimation = "LaserShot"
         }
     },
     {
         "Acid", new GunClass("Acid", 5, 0f, 8, 40)
         {
+            UseGravity = true,
+            HighArc = true,
+            SpreadAngle = 12f,
+            ProjectileSpeed = 10f,
             ShootAnimation = "AcidShot"
         }
     }
