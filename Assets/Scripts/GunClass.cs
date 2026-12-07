@@ -53,11 +53,12 @@ public class GunClass
         }
     },
     {
-        "Gumball", new GunClass("Gumball", 10, 0.1f, 30, 5)
+        "Gumball", new GunClass("Gumball", 20, 0.01f, 30, 5)
         {
             ProjectileSpeed = 40f,
-            ShootAnimation = "GumballShot"
-            //ShootAnimation = "RotatingShot"
+            //ShootAnimation = "GumballShot"
+            ShootAnimation = "RotatingShot",
+            SpreadAngle = 360f
         }
     },
     {
