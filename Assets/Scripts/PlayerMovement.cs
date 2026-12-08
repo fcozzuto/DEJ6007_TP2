@@ -13,11 +13,16 @@ public class PlayerMovement : MonoBehaviour
     private bool isShooting = false;
 
     private CharacterController controller;
+    private PlayerDash playerDash;
+    private PlayerShield playerShield;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
         playerAnimator = GetComponentInChildren<Animator>();
+
+        playerDash = GetComponent<PlayerDash>();
+        playerShield = GetComponent<PlayerShield>();
     }
 
     private void Update()
@@ -36,35 +41,38 @@ public class PlayerMovement : MonoBehaviour
         if (keyboard.dKey.isPressed) horizontal += 1f;
         if (keyboard.aKey.isPressed) horizontal -= 1f;
 
-        AnimatorStateInfo currentState =
-    playerAnimator.GetCurrentAnimatorStateInfo(0);
+
+        Quaternion cameraYaw = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
+
+        Vector3 direction = cameraYaw * new Vector3(horizontal, 0f, vertical);
+
+        direction = Vector3.ClampMagnitude(direction, 1f);
+        
+        if (keyboard.leftShiftKey.wasPressedThisFrame)
+        {
+            playerDash.TryStartDash(direction);
+            playerShield.TryActivateShield();
+        }
+
+        AnimatorStateInfo currentState = playerAnimator.GetCurrentAnimatorStateInfo(0);
 
         // Finish only when both the animation and the burst have ended.
-        if (isShooting &&
-            currentState.IsName("Base Layer." + activeShootState) &&
-            currentState.normalizedTime >= 1f &&
-            !weaponController.IsBurstRunning)
+        if (isShooting && currentState.IsName("Base Layer." + activeShootState) &&
+            currentState.normalizedTime >= 1f && !weaponController.IsBurstRunning)
         {
             isShooting = false;
             weaponController.FinishShot();
         }
 
         // Accept a new click only when the previous firing action is finished.
-        if (mouse != null &&
-            mouse.leftButton.wasPressedThisFrame &&
-            !isShooting)
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !isShooting)
         {
-            activeShootState =
-                weaponController.equipedGun.ShootAnimation;
+            activeShootState = weaponController.equipedGun.ShootAnimation;
 
             isShooting = true;
             weaponController.BeginShot();
 
-            playerAnimator.Play(
-                "Base Layer." + activeShootState,
-                0,
-                0f
-            );
+            playerAnimator.Play("Base Layer." + activeShootState, 0, 0f);
         }
 
         // if no keys are pressed, trigger the idle animation
@@ -92,14 +100,17 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        Quaternion cameraYaw =
-                Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
+        Vector3 velocity;
 
-        Vector3 direction =
-            cameraYaw * new Vector3(horizontal, 0f, vertical);
+        if (playerDash.IsDashing)
+        {
+            velocity = playerDash.Velocity;
+        }
+        else
+        {
+            velocity = direction * moveSpeed;
+        }
 
-        direction = Vector3.ClampMagnitude(direction, 1f);
-
-        controller.SimpleMove(direction * moveSpeed);
+        controller.SimpleMove(velocity);
     }
 }
