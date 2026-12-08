@@ -10,11 +10,13 @@ public class PlayerDash : MonoBehaviour
     private float dashEndTime;
     private float nextDashTime;
 
-    public bool IsDashing =>
-        isActiveAndEnabled && Time.time < dashEndTime;
+    public bool IsDashing => isActiveAndEnabled && Time.time < dashEndTime;
 
-    public Vector3 Velocity =>
-        dashDirection * (dashDistance / dashDuration);
+    public Vector3 Velocity => dashDirection * (dashDistance / dashDuration);
+
+    public bool IsReady => isActiveAndEnabled && !IsDashing && Time.time >= nextDashTime;
+
+    public float CooldownFill => dashCooldown > 0f ? Mathf.Clamp01(1f - (nextDashTime - Time.time) / dashCooldown) : 1f;
 
     public void TryStartDash(Vector3 direction)
     {

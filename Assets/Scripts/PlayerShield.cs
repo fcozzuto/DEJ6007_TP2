@@ -1,13 +1,10 @@
-using TMPro;
 using UnityEngine;
 
 public class PlayerShield : MonoBehaviour
 {
     [SerializeField] private float shieldDuration = 3f;
     [SerializeField] private float shieldCooldown = 5f;
-
     [SerializeField] private GameObject shieldVisual;
-    [SerializeField] private TMP_Text shieldStatusText;
 
     private float shieldEndTime;
     private float shieldReadyTime;
@@ -15,57 +12,59 @@ public class PlayerShield : MonoBehaviour
     public bool IsInvulnerable =>
         isActiveAndEnabled && Time.time < shieldEndTime;
 
+    public bool IsReady =>
+        isActiveAndEnabled && Time.time >= shieldReadyTime;
+
+    public float RemainingDuration =>
+        IsInvulnerable
+            ? Mathf.Max(0f, shieldEndTime - Time.time)
+            : 0f;
+
+    public float CooldownFill
+    {
+        get
+        {
+            // Stay empty while the shield is active.
+            if (IsInvulnerable)
+                return 0f;
+
+            return shieldCooldown > 0f
+                ? Mathf.Clamp01(
+                    1f - (shieldReadyTime - Time.time)
+                    / shieldCooldown)
+                : 1f;
+        }
+    }
+
     private void Start()
     {
-        UpdateFeedback();
+        UpdateVisual();
     }
 
     private void Update()
     {
-        UpdateFeedback();
+        UpdateVisual();
     }
 
     public void TryActivateShield()
     {
-        // This blocks activation during the shield and its cooldown.
         if (!isActiveAndEnabled || Time.time < shieldReadyTime)
             return;
 
         shieldEndTime = Time.time + shieldDuration;
-
-        // Cooldown begins after the shield ends.
         shieldReadyTime = shieldEndTime + shieldCooldown;
 
-        UpdateFeedback();
+        UpdateVisual();
     }
 
-    private void UpdateFeedback()
+    private void UpdateVisual()
     {
         bool shieldActive = IsInvulnerable;
 
-        if (shieldVisual != null && shieldVisual.activeSelf != shieldActive)
+        if (shieldVisual != null &&
+            shieldVisual.activeSelf != shieldActive)
         {
             shieldVisual.SetActive(shieldActive);
-        }
-
-        if (shieldStatusText == null)
-            return;
-
-        if (shieldActive)
-        {
-            int seconds = Mathf.CeilToInt(shieldEndTime - Time.time);
-
-            shieldStatusText.text = $"Shield: {seconds} s";
-        }
-        else if (Time.time < shieldReadyTime)
-        {
-            int seconds = Mathf.CeilToInt(shieldReadyTime - Time.time);
-
-            shieldStatusText.text = $"Shield cooldown: {seconds} s";
-        }
-        else
-        {
-            shieldStatusText.text = "Shield ready";
         }
     }
 
@@ -76,8 +75,5 @@ public class PlayerShield : MonoBehaviour
 
         if (shieldVisual != null)
             shieldVisual.SetActive(false);
-
-        if (shieldStatusText != null)
-            shieldStatusText.text = "";
     }
 }
