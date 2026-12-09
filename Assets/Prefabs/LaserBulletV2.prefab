@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 8608274611822974251}
   m_Layer: 6
   m_Name: LaserBulletV2
-  m_TagString: Untagged
+  m_TagString: PlayerBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -187,4 +187,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d0d459db251a074aaf4ee87050f7acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyBullet
-  destroyBulletTimer: 0
+  destroyBulletTimer: 3

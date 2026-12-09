@@ -16,6 +16,8 @@ public class GunClass
     public bool UseGravity { get; set; } = false;
     public bool HighArc { get; set; } = false;
 
+    public float BulletDamage { get; set; }
+
     public GunClass()
     {
         this.GunName = "";
@@ -23,22 +25,24 @@ public class GunClass
         this.BulletTimer = 0;
         this.GunRange = 0;
         this.BulletAngle = 0;
+        this.BulletDamage = 0;
     }
 
-    public GunClass(string gunName, int bulletAmount, float bulletTimer, float gunRange, float bulletAngle)
+    public GunClass(string gunName, int bulletAmount, float bulletTimer, float gunRange, float bulletAngle, float bulletDamage)
     {
         this.GunName = gunName;
         this.BulletAmount = bulletAmount;
         this.BulletTimer = bulletTimer;
         this.GunRange = gunRange;
         this.BulletAngle = bulletAngle * Mathf.Deg2Rad;
+        this.BulletDamage = bulletDamage;
     }
 
     public static Dictionary<string, GunClass> GunDictionary =
     new Dictionary<string, GunClass>()
 {
     {
-        "Banana", new GunClass("Banana", 1, 0f, 20, 30)
+        "Banana", new GunClass("Banana", 1, 0f, 20, 30, 10)
         {
             UseGravity = true,
             ProjectileSpeed = 15f,
@@ -46,14 +50,14 @@ public class GunClass
         }
     },
     {
-        "Tennis", new GunClass("Tennis", 3, 0.2f, 20, 5)
+        "Tennis", new GunClass("Tennis", 3, 0.2f, 20, 5, 3)
         {
             UseGravity = true,
             ShootAnimation = "TennisShot"
         }
     },
     {
-        "Gumball", new GunClass("Gumball", 20, 0.01f, 30, 5)
+        "Gumball", new GunClass("Gumball", 20, 0.01f, 30, 5, 1)
         {
             ProjectileSpeed = 40f,
             //ShootAnimation = "GumballShot"
@@ -62,14 +66,14 @@ public class GunClass
         }
     },
     {
-        "Laser", new GunClass("Laser", 1, 0f, 100, 1)
+        "Laser", new GunClass("Laser", 1, 0f, 100, 1, 5)
         {
             ProjectileSpeed = 170f,
             ShootAnimation = "LaserShot"
         }
     },
     {
-        "Acid", new GunClass("Acid", 5, 0f, 8, 40)
+        "Acid", new GunClass("Acid", 5, 0f, 8, 40, 4)
         {
             UseGravity = true,
             HighArc = true,
