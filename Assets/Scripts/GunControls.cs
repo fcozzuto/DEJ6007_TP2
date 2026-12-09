@@ -86,8 +86,25 @@ public class GunControls : MonoBehaviour
                     offset = -offset;
                 }
 
-                // For curved shots, spread horizontally without changing the upward launch component
-                Vector3 spreadAxis = equipedGun.UseGravity ? Vector3.up : cam.transform.up;
+                Vector3 spreadAxis;
+
+                if (equipedGun.GunName == "Acid")
+                {
+                    // Keep the fan visible relative to the shot direction,
+                    // including when the central shot launches upward.
+                    spreadAxis = Vector3.Cross(launchVelocity.normalized, cam.transform.right);
+
+                    if (spreadAxis.sqrMagnitude < 0.0001f)
+                    {
+                        spreadAxis = cam.transform.up;
+                    }
+
+                    spreadAxis.Normalize();
+                }
+                else
+                {
+                    spreadAxis = equipedGun.UseGravity ? Vector3.up : cam.transform.up;
+                }
 
                 launchVelocity = Quaternion.AngleAxis(offset, spreadAxis) * launchVelocity;
             }
@@ -106,18 +123,11 @@ public class GunControls : MonoBehaviour
             Debug.DrawLine(muzzlePosition, aimPoint, Color.yellow, 1f);
 
             // Preserve your current firing timing
-            if (i < equipedGun.BulletAmount - 1)
+            if (i < equipedGun.BulletAmount - 1 && equipedGun.BulletTimer > 0f)
             {
                 nextBulletTime += equipedGun.BulletTimer;
 
-                if (equipedGun.BulletTimer > 0f)
-                {
-                    while (Time.time < nextBulletTime)
-                    {
-                        yield return null;
-                    }
-                }
-                else
+                while (Time.time < nextBulletTime)
                 {
                     yield return null;
                 }
@@ -182,39 +192,41 @@ public class GunControls : MonoBehaviour
         return aimRay.GetPoint(maxAimDistance);
     }
 
-    private Vector3 GetLaunchVelocity(Vector3 origin,Vector3 target)
+    private Vector3 GetLaunchVelocity(Vector3 origin, Vector3 target)
     {
         float speed = equipedGun.ProjectileSpeed;
         Vector3 toTarget = target - origin;
 
-        // Straight weapons keep their current aiming behavior
+        // Avoid a zero direction if the target is extremely close.
+        Vector3 aimDirection = toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized : cam.transform.forward;
+
+        Vector3 aimedVelocity = aimDirection * speed;
+
         if (!equipedGun.UseGravity)
-            return toTarget.normalized * speed;
+            return aimedVelocity;
 
         Vector3 horizontal = new Vector3(toTarget.x, 0f, toTarget.z);
 
         float distance = horizontal.magnitude;
-
-        // Handle aiming almost directly up or down
-        if (distance < 0.01f)
-            return toTarget.normalized * speed;
-
         float gravity = -Physics.gravity.y;
+
+        if (distance < 0.01f || gravity <= 0f)
+            return aimedVelocity;
+
         float speedSquared = speed * speed;
 
         float discriminant = speedSquared * speedSquared - gravity * (gravity * distance * distance + 2f * toTarget.y * speedSquared);
 
-        // Default to the gun's original angle if the target is outside its range or physically unreachable
-        float angle = equipedGun.BulletAngle;
+        // Keep the configured speed and launch toward the aim point
+        // when a ballistic solution is unavailable.
+        if (distance > equipedGun.GunRange || discriminant < 0f)
+            return aimedVelocity;
 
-        if (distance <= equipedGun.GunRange && discriminant >= 0f)
-        {
-            float root = Mathf.Sqrt(discriminant);
+        float root = Mathf.Sqrt(discriminant);
 
-            float numerator = speedSquared + (equipedGun.HighArc ? root : -root);
+        float numerator = equipedGun.HighArc ? speedSquared + root : speedSquared - root;
 
-            angle = Mathf.Atan(numerator / (gravity * distance));
-        }
+        float angle = Mathf.Atan2(numerator, gravity * distance);
 
         return
             horizontal.normalized * (speed * Mathf.Cos(angle)) + Vector3.up * (speed * Mathf.Sin(angle));
