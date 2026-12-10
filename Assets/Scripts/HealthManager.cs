@@ -9,6 +9,7 @@ public class HealthManager : MonoBehaviour
     public PlayerHUD playerHUD;
     public GunClass GunUsed;
     private string strTEST;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,7 +22,7 @@ public class HealthManager : MonoBehaviour
         playerHUD.SetHealth(current_HP, max_HP);
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.tag == "PlayerBullet")
         {
