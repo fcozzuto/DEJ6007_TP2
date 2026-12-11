@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlayerHUD : MonoBehaviour
+public class PlayerHUD : HealthDisplay
 {
     [Header("Ability sources")]
     [SerializeField] private PlayerDash dash;
@@ -37,6 +37,8 @@ public class PlayerHUD : MonoBehaviour
 
     [SerializeField, Min(0.01f)]
     private float pulseSpeed = 1f;
+    public GameObject respawn;
+    public GameObject player;
 
     private void Update()
     {
@@ -87,8 +89,14 @@ public class PlayerHUD : MonoBehaviour
         border.color = shouldPulse ? Color.Lerp(normalBorderColor, highlightColor, pulse) : normalBorderColor;
     }
 
-    public void SetHealth(float current, float maximum)
+    public override void SetHealth(float current, float maximum)
     {
         healthFill = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
+    }
+
+    public override void Die()
+    {
+        player.transform.position = respawn.transform.position;
+        //healthFill = 1;
     }
 }

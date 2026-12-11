@@ -6,7 +6,7 @@ public class HealthManager : MonoBehaviour
 
     public float max_HP;
     private float current_HP;
-    public PlayerHUD playerHUD;
+    public HealthDisplay HealthDisplay;
     public GunClass GunUsed;
     private string strTEST;
 
@@ -16,10 +16,14 @@ public class HealthManager : MonoBehaviour
         current_HP = max_HP;
     }
 
-    public void DamagePlayer(float damage)
+    public void InflictDamage(float damage)
     {
         current_HP = current_HP-damage;
-        playerHUD.SetHealth(current_HP, max_HP);
+        HealthDisplay.SetHealth(current_HP, max_HP);
+        if (current_HP<=0)
+        {
+            HealthDisplay.Die();
+        }
     }
 
     private void OnTriggerEnter(Collider collision)
@@ -32,7 +36,7 @@ public class HealthManager : MonoBehaviour
                 strTEST = subs[0];
                 if (key == subs[0])
                 {
-                    DamagePlayer(GunClass.GunDictionary[key].BulletDamage);
+                    InflictDamage(GunClass.GunDictionary[key].BulletDamage);
                 }
             }
         }

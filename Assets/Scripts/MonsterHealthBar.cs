@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MonsterHealthBar : MonoBehaviour
+public class MonsterHealthBar : HealthDisplay
 {
     [Header("Fill images")]
     [SerializeField] private Image hpFill;
@@ -13,11 +13,22 @@ public class MonsterHealthBar : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float healthFill = 1f;
     [SerializeField] private Color normalBorderColor = new Color(0.2f, 0.22f, 0.25f, 1f);
 
+    public GameObject player;
+    public float rotation_speed;
+    public float death_timer;
 
     void Update()
     {
         SetFill(hpFill, healthFill);
         hpBorder.color = normalBorderColor;
+
+        //Turn towards player
+        Vector3 player_direction = player.transform.position - transform.position;
+        if (player_direction != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(player_direction);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation,targetRotation,rotation_speed * Time.deltaTime);
+        }
     }
 
     private void SetFill(Image image, float amount)
@@ -35,8 +46,14 @@ public class MonsterHealthBar : MonoBehaviour
 
         image.enabled = amount > 0f;
     }
-    public void SetHealth(float current, float maximum)
+
+    public override void SetHealth(float current, float maximum)
     {
         healthFill = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
+    }
+
+    public override void Die()
+    {
+        Destroy(transform.parent.gameObject,death_timer);
     }
 }
