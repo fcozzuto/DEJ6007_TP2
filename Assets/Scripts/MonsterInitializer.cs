@@ -10,6 +10,8 @@ public class MonsterInitializer : MonoBehaviour
     private Vector3 spawn1;
     private Vector3 spawn2;
     public GameObject slimePrefab;
+    public GameObject starfishPrefab;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -24,6 +26,11 @@ public class MonsterInitializer : MonoBehaviour
         {
             
             GameObject monster = Instantiate(slimePrefab, spawn1,portal1.transform.rotation);
+        }
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+
+            GameObject monster = Instantiate(starfishPrefab, spawn2, portal1.transform.rotation);
         }
     }
 }

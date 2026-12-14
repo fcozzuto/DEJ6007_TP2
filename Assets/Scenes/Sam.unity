@@ -2763,8 +2763,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 395938365}
   - {fileID: 962328344}
+  - {fileID: 395938365}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &444967061
@@ -2782,6 +2782,7 @@ MonoBehaviour:
   portal1: {fileID: 395938364}
   portal2: {fileID: 962328343}
   slimePrefab: {fileID: 6823828909011901912, guid: 490d5921d4592834fac1c33d6953103d, type: 3}
+  starfishPrefab: {fileID: 4682216376631335406, guid: 0b642d3a50d1d1e47882c3362d1c159e, type: 3}
 --- !u!1001 &444979575
 PrefabInstance:
   m_ObjectHideFlags: 0
