@@ -13,7 +13,7 @@ public class MonsterHealthBar : HealthDisplay
     [SerializeField, Range(0f, 1f)] private float healthFill = 1f;
     [SerializeField] private Color normalBorderColor = new Color(0.2f, 0.22f, 0.25f, 1f);
 
-    public GameObject player;
+    private Vector3 player_cam_position;
     public float rotation_speed;
     public float death_timer;
 
@@ -23,7 +23,8 @@ public class MonsterHealthBar : HealthDisplay
         hpBorder.color = normalBorderColor;
 
         //Turn towards player
-        Vector3 player_direction = player.transform.position - transform.position;
+        player_cam_position = Camera.main.transform.position;
+        Vector3 player_direction = player_cam_position - transform.position;
         if (player_direction != Vector3.zero)
         {
             Quaternion targetRotation = Quaternion.LookRotation(player_direction);
