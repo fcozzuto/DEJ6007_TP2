@@ -22,7 +22,7 @@ public class MonsterInitializer : MonoBehaviour
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
             
-            GameObject monster = Instantiate(, spawn1,portal1.transform.rotation);
+            //GameObject monster = Instantiate(, spawn1,portal1.transform.rotation);
         }
     }
 }
