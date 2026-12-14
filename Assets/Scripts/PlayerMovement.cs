@@ -51,6 +51,10 @@ public class PlayerMovement : MonoBehaviour
         if (keyboard.leftShiftKey.wasPressedThisFrame)
         {
             playerDash.TryStartDash(direction);
+        }
+
+        if (mouse != null && mouse.rightButton.wasPressedThisFrame)
+        {
             playerShield.TryActivateShield();
         }
 
