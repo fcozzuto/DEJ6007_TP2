@@ -9,6 +9,7 @@ public class MonsterInitializer : MonoBehaviour
     [SerializeField] private GameObject portal2;
     private Vector3 spawn1;
     private Vector3 spawn2;
+    public GameObject slimePrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,7 +23,7 @@ public class MonsterInitializer : MonoBehaviour
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
             
-            //GameObject monster = Instantiate(, spawn1,portal1.transform.rotation);
+            GameObject monster = Instantiate(slimePrefab, spawn1,portal1.transform.rotation);
         }
     }
 }
