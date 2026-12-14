@@ -133,7 +133,6 @@ public class GunControls : MonoBehaviour
                 }
             }
         }
-
         IsBurstRunning = false;
     }
 
@@ -179,6 +178,8 @@ public class GunControls : MonoBehaviour
             new Vector3(0.5f, 0.5f, 0f)
         );
 
+        float aimDistance = Mathf.Min(equipedGun.GunRange, maxAimDistance);
+
         if (Physics.Raycast(
             aimRay,
             out RaycastHit hit,
@@ -186,10 +187,11 @@ public class GunControls : MonoBehaviour
             aimLayers,
             QueryTriggerInteraction.Ignore))
         {
-            return hit.point;
+            if(hit.distance <= aimDistance)
+                return hit.point;
         }
 
-        return aimRay.GetPoint(maxAimDistance);
+        return aimRay.GetPoint(aimDistance);
     }
 
     private Vector3 GetLaunchVelocity(Vector3 origin, Vector3 target)
@@ -219,7 +221,7 @@ public class GunControls : MonoBehaviour
 
         // Keep the configured speed and launch toward the aim point
         // when a ballistic solution is unavailable.
-        if (distance > equipedGun.GunRange || discriminant < 0f)
+        if (discriminant < 0f)
             return aimedVelocity;
 
         float root = Mathf.Sqrt(discriminant);
