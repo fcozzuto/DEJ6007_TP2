@@ -2,15 +2,11 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.UI.Image;
 
 public class GunControls : MonoBehaviour
 {
     public Rigidbody bulletPrefab;
     public GameObject gunPoint;
-    //public float bulletSpeed;
-    //public float bulletTimer;
-    //public int numberOfBullets;
     public GunClass equipedGun;
     private Camera cam;
     public GameObject bulletTarget;
@@ -29,9 +25,27 @@ public class GunControls : MonoBehaviour
     }
 
     [SerializeField] private WeaponSetup[] weapons;
+    private bool[] unlockedWeapons;
+    private int pendingEquipIndex = -1;
+
+    public event Action InventoryChanged;
+    public event Action SelectionChanged;
+
+    public int SelectedWeaponIndex { get; private set; } = -1;
 
     [SerializeField] private float maxAimDistance = 200f;
     [SerializeField]private LayerMask aimLayers = Physics.DefaultRaycastLayers;
+
+    private void Awake()
+    {
+        unlockedWeapons = new bool[weapons.Length];
+
+        // Element 0 is Banana.
+        if (unlockedWeapons.Length > 0)
+        {
+            unlockedWeapons[0] = true;
+        }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -154,10 +168,21 @@ public class GunControls : MonoBehaviour
     public void FinishShot()
     {
         IsBusy = false;
+
+        if (pendingEquipIndex >= 0)
+        {
+            int index = pendingEquipIndex;
+            pendingEquipIndex = -1;
+
+            EquipWeapon(index);
+        }
     }
 
     private void EquipWeapon(int index)
     {
+        if (!IsWeaponUnlocked(index) || IsBusy || IsBurstRunning)
+            return;
+
         WeaponSetup selectedWeapon = weapons[index];
 
         for (int i = 0; i < weapons.Length; i++)
@@ -165,11 +190,13 @@ public class GunControls : MonoBehaviour
             weapons[i].model.SetActive(i == index);
         }
 
-        equipedGun =
-            GunClass.GunDictionary[selectedWeapon.gunName];
+        equipedGun = GunClass.GunDictionary[selectedWeapon.gunName];
 
         gunPoint = selectedWeapon.muzzle;
         bulletPrefab = selectedWeapon.projectile;
+
+        SelectedWeaponIndex = index;
+        SelectionChanged?.Invoke();
     }
 
     private Vector3 GetAimPoint()
@@ -232,5 +259,42 @@ public class GunControls : MonoBehaviour
 
         return
             horizontal.normalized * (speed * Mathf.Cos(angle)) + Vector3.up * (speed * Mathf.Sin(angle));
+    }
+
+    public bool IsWeaponUnlocked(int index)
+    {
+        return unlockedWeapons != null && index >= 0 && index < unlockedWeapons.Length && unlockedWeapons[index];
+    }
+
+    public bool UnlockWeapon(string gunName, bool equipWhenReady = false)
+    {
+        int index = Array.FindIndex(weapons, weapon => weapon.gunName == gunName);
+
+        if (index < 0)
+        {
+            Debug.LogWarning("No weapon configured with the name: " + gunName, this);
+
+            return false;
+        }
+
+        if (!unlockedWeapons[index])
+        {
+            unlockedWeapons[index] = true;
+            InventoryChanged?.Invoke();
+        }
+
+        if (equipWhenReady)
+        {
+            if (IsBusy || IsBurstRunning)
+            {
+                pendingEquipIndex = index;
+            }
+            else
+            {
+                EquipWeapon(index);
+            }
+        }
+
+        return true;
     }
 }

@@ -17,6 +17,10 @@ public class MonsterHealthBar : HealthDisplay
     public float rotation_speed;
     public float death_timer;
 
+    [SerializeField] private GameObject weaponPickupPrefab;
+
+    private bool hasDied;
+
     void Update()
     {
         SetFill(hpFill, healthFill);
@@ -55,6 +59,18 @@ public class MonsterHealthBar : HealthDisplay
 
     public override void Die()
     {
-        Destroy(transform.parent.gameObject,death_timer);
+        if (hasDied)
+            return;
+
+        hasDied = true;
+
+        GameObject monster = transform.parent.gameObject;
+
+        if (weaponPickupPrefab != null)
+        {
+            Instantiate(weaponPickupPrefab, monster.transform.position + Vector3.up * 0.5f, Quaternion.identity);
+        }
+
+        Destroy(monster, death_timer);
     }
 }
