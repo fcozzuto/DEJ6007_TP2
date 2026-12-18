@@ -16,6 +16,11 @@ public class PlayerMovement : MonoBehaviour
     private PlayerDash playerDash;
     private PlayerShield playerShield;
 
+    private PlayerConsumables consumables;
+
+    private float speedBoostMultiplier = 1f;
+    private float speedBoostEndTime;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -23,6 +28,8 @@ public class PlayerMovement : MonoBehaviour
 
         playerDash = GetComponent<PlayerDash>();
         playerShield = GetComponent<PlayerShield>();
+
+        consumables = GetComponent<PlayerConsumables>();
     }
 
     private void Update()
@@ -69,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Accept a new click only when the previous firing action is finished.
-        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !isShooting)
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !isShooting && (consumables == null || !consumables.BlocksGunFire))
         {
             activeShootState = weaponController.equipedGun.ShootAnimation;
 
@@ -112,9 +119,17 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            velocity = direction * moveSpeed;
+            float multiplier = Time.time < speedBoostEndTime ? speedBoostMultiplier : 1f;
+
+            velocity = direction * moveSpeed * multiplier;
         }
 
         controller.SimpleMove(velocity);
+    }
+
+    public void ApplySpeedBoost(float multiplier, float duration)
+    {
+        speedBoostMultiplier = Mathf.Max(1f, multiplier);
+        speedBoostEndTime = Time.time + Mathf.Max(0f, duration);
     }
 }

@@ -1391,6 +1391,37 @@ Transform:
   - {fileID: 312891552891870287}
   m_Father: {fileID: 4379768668642551607}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6325374394497938078
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 530734203268923678}
+  m_Layer: 0
+  m_Name: FreezeAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &530734203268923678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6325374394497938078}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.31, z: 0}
+  m_LocalScale: {x: 2.4, y: 2.4, z: 2.4}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1991744914695849247}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6674922817160770574
 GameObject:
   m_ObjectHideFlags: 0
@@ -1499,6 +1530,7 @@ GameObject:
   - component: {fileID: 7243001952292002629}
   - component: {fileID: 8666980651656528700}
   - component: {fileID: 8752216887422389665}
+  - component: {fileID: 2753175507651776631}
   m_Layer: 0
   m_Name: BlueSlime
   m_TagString: Untagged
@@ -1522,6 +1554,7 @@ Transform:
   - {fileID: 4534736397737367672}
   - {fileID: 6812312543481336340}
   - {fileID: 5167573826318387199}
+  - {fileID: 530734203268923678}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4411184172839352833
@@ -1624,6 +1657,19 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &2753175507651776631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823828909011901912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e8b2abeee0d57240a742c64ebbeeb25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFreeze
+  prisonAnchor: {fileID: 530734203268923678}
 --- !u!1 &6933038076415810744
 GameObject:
   m_ObjectHideFlags: 0
@@ -1992,6 +2038,7 @@ MonoBehaviour:
   normalBorderColor: {r: 0.2, g: 0.22, b: 0.25, a: 1}
   rotation_speed: 100
   death_timer: 0.5
+  weaponPickupPrefab: {fileID: 0}
 --- !u!223 &6930273624055280257
 Canvas:
   m_ObjectHideFlags: 0

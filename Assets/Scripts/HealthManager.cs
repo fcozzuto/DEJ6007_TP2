@@ -42,4 +42,19 @@ public class HealthManager : MonoBehaviour
         }
             
     }
+
+    public float CurrentHP => current_HP;
+
+    public bool TryHeal(float amount)
+    {
+        if (amount <= 0f || current_HP <= 0f || current_HP >= max_HP)
+            return false;
+
+        current_HP = Mathf.Min(current_HP + amount, max_HP);
+
+        if (HealthDisplay != null)
+            HealthDisplay.SetHealth(current_HP, max_HP);
+
+        return true;
+    }
 }

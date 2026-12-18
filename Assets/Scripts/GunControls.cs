@@ -32,6 +32,7 @@ public class GunControls : MonoBehaviour
     public event Action SelectionChanged;
 
     public int SelectedWeaponIndex { get; private set; } = -1;
+    private bool weaponModelsVisible = true;
 
     [SerializeField] private float maxAimDistance = 200f;
     [SerializeField]private LayerMask aimLayers = Physics.DefaultRaycastLayers;
@@ -180,7 +181,7 @@ public class GunControls : MonoBehaviour
 
     private void EquipWeapon(int index)
     {
-        if (!IsWeaponUnlocked(index) || IsBusy || IsBurstRunning)
+        if (!weaponModelsVisible || !IsWeaponUnlocked(index) || IsBusy || IsBurstRunning)
             return;
 
         WeaponSetup selectedWeapon = weapons[index];
@@ -294,7 +295,16 @@ public class GunControls : MonoBehaviour
                 EquipWeapon(index);
             }
         }
-
         return true;
+    }
+
+    public void SetWeaponModelsVisible(bool visible)
+    {
+        weaponModelsVisible = visible;
+
+        for (int i = 0; i < weapons.Length; i++)
+        {
+            weapons[i].model.SetActive(visible && i == SelectedWeaponIndex);
+        }
     }
 }
