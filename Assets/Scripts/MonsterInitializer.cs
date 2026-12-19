@@ -32,8 +32,7 @@ public class MonsterInitializer : MonoBehaviour
     public GameObject cristalH3;
 
     [Header("Five waves")]
-    [SerializeField]
-    private WaveSettings[] waves =
+    [SerializeField] private WaveSettings[] waves =
     {
         new WaveSettings { blueSlimes = 2, starfish = 0 },
         new WaveSettings { blueSlimes = 2, starfish = 1 },
