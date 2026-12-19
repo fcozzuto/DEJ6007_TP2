@@ -1,11 +1,19 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.InputSystem;
 
 public class MonsterInitializer : MonoBehaviour
 {
-    public MonsterClass Monster;
+    private const int WaveCount = 5;
+
+    [System.Serializable]
+    private class WaveSettings
+    {
+        [Min(0)] public int blueSlimes;
+        [Min(0)] public int starfish;
+    }
+
     [Header("Spawn points")]
     [SerializeField] private GameObject portal1;
     [SerializeField] private GameObject portal2;
@@ -13,86 +21,200 @@ public class MonsterInitializer : MonoBehaviour
     [SerializeField] private GameObject portal4;
     [SerializeField] private GameObject portal5;
     [SerializeField] private GameObject portal6;
-    private Vector3 spawn1;
-    private Vector3 spawn2;
+
+    [Header("Enemy prefabs")]
     public GameObject slimePrefab;
     public GameObject starfishPrefab;
-    private int cristalTarget;
+
+    [Header("Crystal targets")]
     public GameObject cristalH1;
     public GameObject cristalH2;
     public GameObject cristalH3;
 
-    private List<GameObject> spawnPoints = new List<GameObject>();
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("Five waves")]
+    [SerializeField]
+    private WaveSettings[] waves =
     {
-        
-        spawnPoints.Add(portal1);
-        spawnPoints.Add(portal2);
-        spawnPoints.Add(portal3);
-        spawnPoints.Add(portal4);
-        spawnPoints.Add(portal5);
-        spawnPoints.Add(portal6);
+        new WaveSettings { blueSlimes = 2, starfish = 0 },
+        new WaveSettings { blueSlimes = 2, starfish = 1 },
+        new WaveSettings { blueSlimes = 3, starfish = 1 },
+        new WaveSettings { blueSlimes = 3, starfish = 2 },
+        new WaveSettings { blueSlimes = 4, starfish = 2 }
+    };
 
+    private readonly List<GameObject> spawnPoints = new List<GameObject>();
 
+    private readonly List<HealthManager> currentEnemies = new List<HealthManager>();
+
+    private Transform[] crystalTargets;
+
+    private IEnumerator Start()
+    {
+        // Let the existing scene objects finish initializing.
+        yield return null;
+
+        if (!PrepareWaves())
+            yield break;
+
+        for (int waveIndex = 0; waveIndex < WaveCount; waveIndex++)
+        {
+            WaveSettings wave = waves[waveIndex];
+            int waveNumber = waveIndex + 1;
+
+            if (!SpawnWave(wave, waveNumber))
+                yield break;
+
+            Debug.Log($"Wave {waveNumber}/{WaveCount} started: " + $"{wave.blueSlimes} BlueSlime, {wave.starfish} StarFish.", this);
+
+            // HealthManager sets the new enemies' HP in Start().
+            yield return null;
+
+            // Wait until every enemy from this wave is dead or destroyed.
+            while (currentEnemies.Exists(enemy => enemy != null && enemy.CurrentHP > 0f))
+            {
+                yield return null;
+            }
+
+            Debug.Log($"Wave {waveNumber}/{WaveCount} cleared.", this);
+        }
+
+        Debug.Log("All 5 waves cleared!", this);
+
+        // Later: activate the Victory screen here.
     }
 
-    // Update is called once per frame
-    private void Update()
+    private bool PrepareWaves()
     {
-        Keyboard keyboard = Keyboard.current;
+        spawnPoints.Clear();
 
-        if (keyboard == null)
-            return;
-
-        if (keyboard.jKey.wasPressedThisFrame)
-            SpawnEnemies(slimePrefab, 5);
-
-        if (keyboard.kKey.wasPressedThisFrame)
-            SpawnEnemies(starfishPrefab, 1);
-    }
-
-    private void SpawnEnemies(GameObject prefab, int count)
-    {
-        List<GameObject> validSpawns = spawnPoints.FindAll(point => point != null);
+        foreach (GameObject portal in new[] { portal1, portal2, portal3, portal4, portal5, portal6 })
+        {
+            // Ignore empty fields and duplicate portal assignments.
+            if (portal != null && !spawnPoints.Contains(portal))
+                spawnPoints.Add(portal);
+        }
 
         List<Transform> targets = new List<Transform>();
 
         foreach (GameObject crystal in new[] { cristalH1, cristalH2, cristalH3 })
         {
-            if (crystal != null)
+            if (crystal != null && crystal.activeInHierarchy)
                 targets.Add(crystal.transform);
         }
 
-        if (prefab == null || validSpawns.Count == 0 || targets.Count == 0)
-        {
-            Debug.LogWarning("Assign an enemy prefab, spawn points, and crystals.", this);
+        crystalTargets = targets.ToArray();
 
-            return;
+        if (spawnPoints.Count == 0 || crystalTargets.Length == 0)
+        {
+            Debug.LogError("Assign at least one portal and one active crystal.", this);
+            return false;
         }
 
-        Transform[] targetArray = targets.ToArray();
-
-        for (int i = 0; i < count; i++)
+        if (!IsValidEnemyPrefab(slimePrefab) ||
+            !IsValidEnemyPrefab(starfishPrefab))
         {
-            GameObject spawn = validSpawns[Random.Range(0, validSpawns.Count)];
+            Debug.LogError("Assign active BlueSlime and StarFish prefabs. Each needs enabled HealthManager, EnemyCombat, and NavMeshAgent components, with Max HP greater than zero.", this);
+            return false;
+        }
 
-            if (!NavMesh.SamplePosition(spawn.transform.position, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+        if (waves == null || waves.Length != WaveCount)
+        {
+            Debug.LogError("Set the Waves array Size to 5.", this);
+            return false;
+        }
+
+        for (int i = 0; i < waves.Length; i++)
+        {
+            WaveSettings wave = waves[i];
+
+            if (wave == null)
             {
-                Debug.LogWarning("No NavMesh near spawn: " + spawn.name, spawn);
-
-                continue;
+                Debug.LogError($"Wave {i + 1} has no settings.", this);
+                return false;
             }
 
-            GameObject enemy = Instantiate(prefab, hit.position, spawn.transform.rotation);
+            int total = wave.blueSlimes + wave.starfish;
 
-            EnemyCombat combat = enemy.GetComponent<EnemyCombat>();
-
-            if (combat != null)
-                combat.Initialize(targetArray);
-            else
-                Debug.LogError("Enemy prefab needs EnemyCombat.", enemy);
+            if (wave.blueSlimes < 0 || wave.starfish < 0 || total < 1 || total > spawnPoints.Count)
+            {
+                Debug.LogError($"Wave {i + 1}: use nonnegative counts with a " + $"combined total from 1 to {spawnPoints.Count}.", this);
+                return false;
+            }
         }
+
+        return true;
+    }
+
+    private bool IsValidEnemyPrefab(GameObject prefab)
+    {
+        if (prefab == null || !prefab.activeSelf)
+            return false;
+
+        HealthManager health = prefab.GetComponent<HealthManager>();
+        EnemyCombat combat = prefab.GetComponent<EnemyCombat>();
+        NavMeshAgent agent = prefab.GetComponent<NavMeshAgent>();
+
+        return health != null && health.enabled && health.max_HP > 0f && combat != null && combat.enabled && agent != null && agent.enabled;
+    }
+
+    private bool SpawnWave(WaveSettings wave, int waveNumber)
+    {
+        currentEnemies.Clear();
+
+        List<GameObject> availablePortals = new List<GameObject>(spawnPoints);
+
+        // Shuffle the portals so each enemy gets a different one.
+        for (int i = availablePortals.Count - 1; i > 0; i--)
+        {
+            int randomIndex = Random.Range(0, i + 1);
+
+            GameObject temporary = availablePortals[i];
+            availablePortals[i] = availablePortals[randomIndex];
+            availablePortals[randomIndex] = temporary;
+        }
+
+        int total = wave.blueSlimes + wave.starfish;
+
+        GameObject[] prefabs = new GameObject[total];
+        Vector3[] positions = new Vector3[total];
+
+        // Check every selected spawn before creating any enemies.
+        for (int i = 0; i < total; i++)
+        {
+            prefabs[i] = i < wave.blueSlimes ? slimePrefab : starfishPrefab;
+
+            NavMeshAgent agent =
+                prefabs[i].GetComponent<NavMeshAgent>();
+
+            NavMeshQueryFilter filter = new NavMeshQueryFilter
+            {
+                agentTypeID = agent.agentTypeID,
+                areaMask = agent.areaMask
+            };
+
+            GameObject portal = availablePortals[i];
+
+            if (!NavMesh.SamplePosition(portal.transform.position, out NavMeshHit hit, 2f, filter))
+            {
+                Debug.LogError($"Wave {waveNumber}: no compatible NavMesh " + $"within 2 units of portal '{portal.name}'.", portal);
+                return false;
+            }
+
+            positions[i] = hit.position;
+        }
+
+        for (int i = 0; i < total; i++)
+        {
+            GameObject enemy = Instantiate(prefabs[i], positions[i], availablePortals[i].transform.rotation);
+
+            enemy.name = $"{prefabs[i].name}_Wave{waveNumber}_{i + 1}";
+
+            enemy.GetComponent<EnemyCombat>()
+                .Initialize(crystalTargets);
+
+            currentEnemies.Add(enemy.GetComponent<HealthManager>());
+        }
+
+        return true;
     }
 }
