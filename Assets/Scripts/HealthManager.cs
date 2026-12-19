@@ -33,8 +33,9 @@ public class HealthManager : MonoBehaviour
             foreach (var key in GunClass.GunDictionary.Keys)
             {
                 string[] subs = collision.gameObject.name.Split("Bullet");
-                strTEST = subs[0];
-                if (key == subs[0])
+                strTEST = subs[0] == "Basic" ? "Banana" : subs[0];
+
+                if (key == strTEST)
                 {
                     InflictDamage(GunClass.GunDictionary[key].BulletDamage);
                 }
@@ -56,5 +57,13 @@ public class HealthManager : MonoBehaviour
             HealthDisplay.SetHealth(current_HP, max_HP);
 
         return true;
+    }
+
+    public void RestoreFullHealth()
+    {
+        current_HP = max_HP;
+
+        if (HealthDisplay != null)
+            HealthDisplay.SetHealth(current_HP, max_HP);
     }
 }

@@ -96,7 +96,30 @@ public class PlayerHUD : HealthDisplay
 
     public override void Die()
     {
+        if (!Application.isPlaying)
+            return;
+
+        if (player == null || respawn == null)
+        {
+            Debug.LogError("Assign Player and Respawn on PlayerHUD.", this);
+            return;
+        }
+
+        CharacterController controller = player.GetComponent<CharacterController>();
+
+        bool wasEnabled = controller != null && controller.enabled;
+
+        if (wasEnabled)
+            controller.enabled = false;
+
         player.transform.position = respawn.transform.position;
-        //healthFill = 1;
+
+        if (wasEnabled)
+            controller.enabled = true;
+
+        HealthManager health = player.GetComponent<HealthManager>();
+
+        if (health != null)
+            health.RestoreFullHealth();
     }
 }
