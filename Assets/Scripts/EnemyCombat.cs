@@ -30,11 +30,21 @@ public class EnemyCombat : MonoBehaviour
     private float nextPathUpdate;
     private int shotsRemaining;
 
+    private Animator animator;
+    private string currentAnimation;
+
+    private bool attackAnimationPlaying;
+    private bool deathAnimationStarted;
+    private bool waitingForAttackRelease;
+    private bool hitAnimationPlaying;
+    private int hitAnimationStartFrame;
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         freeze = GetComponent<EnemyFreeze>();
         health = GetComponent<HealthManager>();
+        animator = GetComponentInChildren<Animator>();
 
         if (!MonsterClass.MonsterDictionary.TryGetValue(monsterKey, out stats))
         {
@@ -49,6 +59,8 @@ public class EnemyCombat : MonoBehaviour
 
     private void Start()
     {
+        PlayAnimation(stats.IdleAnimation);
+
         if (target == null)
             ChooseTarget();
     }
@@ -74,6 +86,10 @@ public class EnemyCombat : MonoBehaviour
     private void ChooseTarget()
     {
         target = null;
+        waitingForAttackRelease = false;
+
+        if (animator != null)
+            animator.SetFloat("AttackSpeed", 1f);
         shotsRemaining = 0;
         cooldownRemaining = 0f;
         shotDelayRemaining = 0f;
@@ -107,6 +123,12 @@ public class EnemyCombat : MonoBehaviour
         // Movement and attack timers both pause here.
         if (freeze.IsFrozen)
             return;
+
+        if (hitAnimationPlaying)
+        {
+            StopMoving();
+            return;
+        }
 
         if (!IsValidTarget(target))
             ChooseTarget();
@@ -166,56 +188,24 @@ public class EnemyCombat : MonoBehaviour
 
     private void UpdateAttack()
     {
-        if (pattern == EnemyFirePattern.RadialBurst)
+        // The animation has started, but its release event hasn't happened.
+        if (waitingForAttackRelease)
+            return;
+
+        // Continue an aimed burst that was started by the animation event.
+        if (shotsRemaining > 0)
         {
-            cooldownRemaining -= Time.deltaTime;
-
-            if (cooldownRemaining > 0f)
-                return;
-
-            int count = Mathf.Max(1, stats.BulletAmount);
-
-            Vector3 forward = GetAimPoint() - muzzle.position;
-            forward.y = 0f;
-
-            if (forward.sqrMagnitude < 0.0001f)
-                forward = transform.forward;
-
-            for (int i = 0; i < count; i++)
-            {
-                Fire(Quaternion.AngleAxis(i * 360f / count, Vector3.up) * forward.normalized);
-            }
-
-            cooldownRemaining = burstCooldown;
+            UpdateAimedBurst(Time.deltaTime);
             return;
         }
 
-        if (shotsRemaining <= 0)
-        {
-            cooldownRemaining -= Time.deltaTime;
+        cooldownRemaining -= Time.deltaTime;
 
-            if (cooldownRemaining > 0f)
-                return;
+        // Let both the cooldown and the previous animation finish.
+        if (cooldownRemaining > 0f || attackAnimationPlaying)
+            return;
 
-            shotsRemaining = Mathf.Max(1, stats.BulletAmount);
-            shotDelayRemaining = 0f;
-        }
-
-        shotDelayRemaining -= Time.deltaTime;
-
-        while (shotsRemaining > 0 && shotDelayRemaining <= 0f)
-        {
-            Fire(GetAimPoint() - muzzle.position);
-            shotsRemaining--;
-
-            if (shotsRemaining == 0)
-            {
-                cooldownRemaining = burstCooldown;
-                break;
-            }
-
-            shotDelayRemaining += Mathf.Max(0f, stats.BulletTimer);
-        }
+        PlayAttackAnimation();
     }
 
     private void Fire(Vector3 direction)
@@ -232,5 +222,207 @@ public class EnemyCombat : MonoBehaviour
         float lifetime = Mathf.Max(5f, stats.MonsterDetectionRange / speed + 2f);
 
         shot.Initialize(gameObject, direction * speed, stats.BulletDamage * damageMultiplier, stats.UseGravity, lifetime);
+    }
+
+    private void PlayAnimation(string stateName, bool restart = false)
+    {
+        if (animator == null || string.IsNullOrEmpty(stateName))
+            return;
+
+        // Avoid restarting a movement or idle animation every frame.
+        if (!restart && currentAnimation == stateName)
+            return;
+
+        animator.Play("Base Layer." + stateName, 0, 0f);
+        currentAnimation = stateName;
+    }
+
+    private void PlayAttackAnimation()
+    {
+        if (deathAnimationStarted || hitAnimationPlaying || freeze.IsFrozen || animator == null)
+        {
+            return;
+        }
+
+        waitingForAttackRelease = true;
+        attackAnimationPlaying = true;
+
+        animator.SetFloat("AttackSpeed", 1f);
+        PlayAnimation(stats.ShootAnimation, true);
+    }
+
+    private void LateUpdate()
+    {
+        if (animator == null || deathAnimationStarted || health.CurrentHP <= 0f || freeze.IsFrozen)
+        {
+            return;
+        }
+
+        if (hitAnimationPlaying)
+        {
+            // Let the Animator evaluate the newly started reaction first.
+            if (Time.frameCount == hitAnimationStartFrame)
+                return;
+
+            AnimatorStateInfo hitState = animator.GetCurrentAnimatorStateInfo(0);
+
+            if (!hitState.IsName("Base Layer." + stats.HitAnimation) || hitState.normalizedTime < 1f)
+            {
+                return;
+            }
+
+            hitAnimationPlaying = false;
+        }
+
+        if (attackAnimationPlaying)
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+
+            // Let the attack animation and current burst finish.
+            if (shotsRemaining > 0 || !state.IsName("Base Layer." + stats.ShootAnimation) || state.normalizedTime < 1f)
+            {
+                return;
+            }
+
+            attackAnimationPlaying = false;
+        }
+
+        bool moving = agent.enabled && agent.isOnNavMesh && !agent.isStopped && agent.velocity.sqrMagnitude > 0.01f;
+
+        PlayAnimation(moving ? stats.MoveAnimation : stats.IdleAnimation);
+    }
+
+    public void PlayDeathAnimation()
+    {
+        if (deathAnimationStarted)
+            return;
+
+        deathAnimationStarted = true;
+        hitAnimationPlaying = false;
+        waitingForAttackRelease = false;
+        attackAnimationPlaying = false;
+        shotsRemaining = 0;
+
+        StopMoving();
+
+        if (agent != null)
+            agent.enabled = false;
+
+        // A frozen monster must still be able to play its death animation.
+        if (animator != null)
+            animator.speed = 1f;
+
+        PlayAnimation(stats.DeathAnimation, true);
+    }
+
+    // Called by an Animation Event.
+    // animationFireWindow is a duration in the original animation clip.
+    public void ReleaseAttack(float animationFireWindow)
+    {
+        if (!waitingForAttackRelease || deathAnimationStarted || hitAnimationPlaying || health.CurrentHP <= 0f || freeze.IsFrozen)
+        {
+            return;
+        }
+
+        // Consume this release so it cannot fire the burst twice.
+        waitingForAttackRelease = false;
+
+        if (!IsValidTarget(target) || muzzle == null || projectilePrefab == null)
+        {
+            cooldownRemaining = burstCooldown;
+            return;
+        }
+
+        if (pattern == EnemyFirePattern.RadialBurst)
+        {
+            int count = Mathf.Max(1, stats.BulletAmount);
+
+            Vector3 forward = GetAimPoint() - muzzle.position;
+            forward.y = 0f;
+
+            if (forward.sqrMagnitude < 0.0001f)
+                forward = transform.forward;
+
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 direction = Quaternion.AngleAxis(i * 360f / count, Vector3.up) * forward.normalized;
+
+                Fire(direction);
+            }
+
+            cooldownRemaining = burstCooldown;
+            return;
+        }
+
+        // Start BlueSlime's aimed burst.
+        shotsRemaining = Mathf.Max(1, stats.BulletAmount);
+        shotDelayRemaining = 0f;
+
+        float burstDuration = (shotsRemaining - 1) * Mathf.Max(0f, stats.BulletTimer);
+
+        // Fit the clip's firing motion to the duration of the burst.
+        if (animationFireWindow > 0f && burstDuration > 0f)
+        {
+            animator.SetFloat("AttackSpeed", animationFireWindow / burstDuration);
+        }
+
+        // Release the first bullet immediately on the animation event.
+        UpdateAimedBurst(0f);
+    }
+
+    private void UpdateAimedBurst(float elapsedTime)
+    {
+        shotDelayRemaining -= elapsedTime;
+
+        while (shotsRemaining > 0 && shotDelayRemaining <= 0f)
+        {
+            Fire(GetAimPoint() - muzzle.position);
+            shotsRemaining--;
+
+            if (shotsRemaining == 0)
+            {
+                cooldownRemaining = burstCooldown;
+
+                // Return to normal speed for the recovery motion.
+                animator.SetFloat("AttackSpeed", 1f);
+                break;
+            }
+
+            shotDelayRemaining += Mathf.Max(0f, stats.BulletTimer);
+        }
+    }
+    public void PlayHitAnimation()
+    {
+        if (!isActiveAndEnabled || deathAnimationStarted || hitAnimationPlaying || health.CurrentHP <= 0f || freeze.IsFrozen || animator == null)
+        {
+            return;
+        }
+
+        string statePath = "Base Layer." + stats.HitAnimation;
+
+        if (!animator.HasState(0, Animator.StringToHash(statePath)))
+        {
+            Debug.LogError("Missing hit animation state: " + statePath, this);
+            return;
+        }
+
+        // Cancel the current attack completely.
+        waitingForAttackRelease = false;
+        attackAnimationPlaying = false;
+        shotsRemaining = 0;
+        shotDelayRemaining = 0f;
+
+        // Start a fresh attack cooldown.
+        cooldownRemaining = burstCooldown;
+
+        // GetHit should play at normal speed.
+        animator.SetFloat("AttackSpeed", 1f);
+
+        StopMoving();
+
+        hitAnimationPlaying = true;
+        hitAnimationStartFrame = Time.frameCount;
+
+        PlayAnimation(stats.HitAnimation, true);
     }
 }

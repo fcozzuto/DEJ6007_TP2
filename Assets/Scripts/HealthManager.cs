@@ -18,12 +18,26 @@ public class HealthManager : MonoBehaviour
 
     public void InflictDamage(float damage)
     {
-        current_HP = current_HP-damage;
-        HealthDisplay.SetHealth(current_HP, max_HP);
-        if (current_HP<=0)
+        if (damage <= 0f || current_HP <= 0f)
+            return;
+
+        current_HP = Mathf.Max(0f, current_HP - damage);
+
+        if (HealthDisplay != null)
+            HealthDisplay.SetHealth(current_HP, max_HP);
+
+        // Lethal damage goes directly to death.
+        if (current_HP <= 0f)
         {
-            HealthDisplay.Die();
+            if (HealthDisplay != null)
+                HealthDisplay.Die();
+
+            return;
         }
+
+        // Only objects with EnemyCombat receive this reaction.
+        if (TryGetComponent(out EnemyCombat enemy))
+            enemy.PlayHitAnimation();
     }
 
     private void OnTriggerEnter(Collider collision)

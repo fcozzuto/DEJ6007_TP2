@@ -8,12 +8,15 @@ public class MonsterClass
     public float MonsterDetectionRange { get; set; }
     public float MonsterHP { get; set; }
     public float MonsterSpeed { get; set; }
-    
     public int BulletAmount { get; set; }
     public float BulletTimer {  get; set; }
     public float BulletAngle { get; set; }
     public float BulletDamage { get; set; }
-    public string ShootAnimation { get; set; } = "GenericGunShot";
+    public string IdleAnimation { get; set; }
+    public string MoveAnimation { get; set; }
+    public string ShootAnimation { get; set; }
+    public string DeathAnimation { get; set; }
+    public string HitAnimation { get; set; }
     public float ProjectileSpeed { get; set; } = 30f;
     public float SpreadAngle { get; set; } = 0f;
     public bool UseGravity { get; set; } = false;
@@ -47,19 +50,27 @@ public class MonsterClass
     public static Dictionary<string, MonsterClass> MonsterDictionary = new Dictionary<string, MonsterClass>()
     {
         {
-            "Squid", new MonsterClass("Squid", 10,40,10,10,0.1f,0,5)
+            "Squid", new MonsterClass("Squid", 10, 40, 10, 10, 0.1f, 0, 5)
             {
                 UseGravity = false,
                 ProjectileSpeed = 8f,
-                ShootAnimation = "GenericGunShot"
+                IdleAnimation = "BlueSlime_IdleBattle",
+                MoveAnimation = "BlueSlime_WalkFWD",
+                ShootAnimation = "BlueSlime_Attack01",
+                HitAnimation = "BlueSlime_GetHit",
+                DeathAnimation = "BlueSlime_Die"
             }
         },
         {
-            "Starfish", new MonsterClass("Starfish",10,60,5,12,0f,0,10)
+            "Starfish", new MonsterClass("Starfish", 10, 60, 5, 12, 0f, 0, 10)
             {
                 UseGravity = false,
                 ProjectileSpeed = 8f,
-                ShootAnimation = "TennisShot"
+                IdleAnimation = "StarFish_IdleBattle",
+                MoveAnimation = "StarFish_MoveFWD",
+                ShootAnimation = "StarFish_Attack02",
+                HitAnimation = "StarFish_GetHit",
+                DeathAnimation = "StarFish_Die"
             }
         }
     };

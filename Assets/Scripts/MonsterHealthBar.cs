@@ -66,11 +66,23 @@ public class MonsterHealthBar : HealthDisplay
 
         GameObject monster = transform.parent.gameObject;
 
+        EnemyCombat combat = monster.GetComponent<EnemyCombat>();
+
+        if (combat != null)
+            combat.PlayDeathAnimation();
+
+        // Prevent the dying body from blocking shots or taking more hits.
+        foreach (Collider collider in monster.GetComponentsInChildren<Collider>())
+        {
+            collider.enabled = false;
+        }
+
         if (weaponPickupPrefab != null)
         {
             Instantiate(weaponPickupPrefab, monster.transform.position + Vector3.up * 0.5f, Quaternion.identity);
         }
 
         Destroy(monster, death_timer);
+        gameObject.SetActive(false);
     }
 }
