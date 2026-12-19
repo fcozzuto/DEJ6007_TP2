@@ -19,6 +19,10 @@ public class ToiletSeatThrower : MonoBehaviour
 
     private const int PreviewSteps = 200;
     private readonly Vector3[] points = new Vector3[PreviewSteps + 1];
+    private Vector3 previewSpawnPosition;
+    private Vector3 previewVelocity;
+    private Quaternion previewRotation;
+    private bool hasPreview;
 
     private void Awake()
     {
@@ -50,6 +54,7 @@ public class ToiletSeatThrower : MonoBehaviour
     public void EndAim()
     {
         IsAiming = false;
+        hasPreview = false;
 
         if (heldSeatVisual != null)
             heldSeatVisual.SetActive(false);
@@ -65,23 +70,31 @@ public class ToiletSeatThrower : MonoBehaviour
     {
         Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
-        Vector3 direction = (ray.GetPoint(aimDistance) - throwPoint.position).normalized;
+        Vector3 aimPoint = ray.GetPoint(aimDistance);
 
-        direction = Quaternion.AngleAxis(-upwardAngle, aimCamera.transform.right) * direction;
+        if (Physics.Raycast(ray, out RaycastHit hit, aimDistance, collisionLayers, QueryTriggerInteraction.Ignore))
+        {
+            aimPoint = hit.point;
+        }
+
+        Vector3 direction = aimPoint - throwPoint.position;
+
+        if (direction.sqrMagnitude < 0.0001f)
+            direction = aimCamera.transform.forward;
+
+        direction = Quaternion.AngleAxis(-upwardAngle, aimCamera.transform.right) * direction.normalized;
 
         return direction * throwSpeed;
     }
 
     public bool Throw(float freezeDuration)
     {
-        if (!IsAiming)
+        if (!IsAiming || !hasPreview)
             return false;
 
-        Vector3 velocity = GetLaunchVelocity();
+        ToiletSeatProjectile projectile = Instantiate(projectilePrefab, previewSpawnPosition, previewRotation);
 
-        ToiletSeatProjectile projectile = Instantiate(projectilePrefab, throwPoint.position, Quaternion.LookRotation(velocity));
-
-        projectile.Launch(velocity, gameObject, freezeDuration, prisonPrefab);
+        projectile.Launch(previewVelocity, gameObject, freezeDuration, prisonPrefab);
 
         return true;
     }
@@ -91,11 +104,19 @@ public class ToiletSeatThrower : MonoBehaviour
         if (!IsAiming)
             return;
 
-        Vector3 position = throwPoint.position;
-        Vector3 velocity = GetLaunchVelocity();
-        float step = Time.fixedDeltaTime;
+        SphereCollider sphere = projectilePrefab.GetComponent<SphereCollider>();
 
-        float radius = projectilePrefab.GetComponent<SphereCollider>().radius;
+        previewVelocity = GetLaunchVelocity();
+        previewRotation = Quaternion.LookRotation(previewVelocity);
+
+        previewSpawnPosition = throwPoint.position - previewRotation * sphere.center;
+
+        hasPreview = true;
+
+        Vector3 position = throwPoint.position;
+        Vector3 velocity = previewVelocity;
+        float step = Time.fixedDeltaTime;
+        float radius = sphere.radius;
 
         int count = 1;
         points[0] = position;

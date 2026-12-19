@@ -9,8 +9,7 @@ public class PlayerConsumables : MonoBehaviour
 {
     [SerializeField] private GunControls weaponController;
     [SerializeField] private ToiletSeatThrower seatThrower;
-    [SerializeField] private GameObject hammerEffectPrefab;
-    [SerializeField] private float hammerImpactDelay = 0.2f;
+    [SerializeField] private HammerImpactFeedback hammerFeedbackPrefab;
 
     public ConsumableData CurrentItem { get; private set; }
     public event Action Changed;
@@ -101,10 +100,10 @@ public class PlayerConsumables : MonoBehaviour
         switch (item.type)
         {
             case ConsumableType.Hammer:
-                if (hammerEffectPrefab == null)
+                if (hammerFeedbackPrefab == null)
                     return;
 
-                StartCoroutine(HammerSlam(item));
+                UseHammer(item);
                 ConsumeItem();
                 break;
 
@@ -140,13 +139,11 @@ public class PlayerConsumables : MonoBehaviour
         }
     }
 
-    private IEnumerator HammerSlam(ConsumableData item)
+    private void UseHammer(ConsumableData item)
     {
-        GameObject effect = Instantiate(hammerEffectPrefab, transform);
+        HammerImpactFeedback feedback = Instantiate(hammerFeedbackPrefab, transform.position + Vector3.up * 0.1f, Quaternion.identity);
 
-        effect.transform.localPosition = Vector3.zero;
-
-        yield return new WaitForSeconds(hammerImpactDelay);
+        feedback.Play(item.hammerRadius);
 
         Collider[] hits = Physics.OverlapSphere(transform.position + Vector3.up, item.hammerRadius, ~0, QueryTriggerInteraction.Ignore);
 
@@ -162,8 +159,6 @@ public class PlayerConsumables : MonoBehaviour
             if (enemy.Health != null && enemy.Health.CurrentHP > 0f)
                 enemy.Health.InflictDamage(item.hammerDamage);
         }
-
-        Destroy(effect, 0.25f);
     }
 
     private void CancelAim()

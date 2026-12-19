@@ -47,6 +47,7 @@ public class ToiletSeatProjectile : MonoBehaviour
             return;
 
         hasHit = true;
+        Debug.Log("Toilet Seat hit: " + collision.collider.name, collision.collider);
 
         EnemyFreeze enemy = collision.collider.GetComponentInParent<EnemyFreeze>();
 
