@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -40,42 +39,60 @@ public class MonsterInitializer : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        Keyboard keyboard = Keyboard.current;
 
-        if (Keyboard.current.jKey.wasPressedThisFrame)
+        if (keyboard == null)
+            return;
+
+        if (keyboard.jKey.wasPressedThisFrame)
+            SpawnEnemies(slimePrefab, 5);
+
+        if (keyboard.kKey.wasPressedThisFrame)
+            SpawnEnemies(starfishPrefab, 1);
+    }
+
+    private void SpawnEnemies(GameObject prefab, int count)
+    {
+        List<GameObject> validSpawns = spawnPoints.FindAll(point => point != null);
+
+        List<Transform> targets = new List<Transform>();
+
+        foreach (GameObject crystal in new[] { cristalH1, cristalH2, cristalH3 })
         {
-            for (int i = 0; i < 5; i++)
+            if (crystal != null)
+                targets.Add(crystal.transform);
+        }
+
+        if (prefab == null || validSpawns.Count == 0 || targets.Count == 0)
+        {
+            Debug.LogWarning("Assign an enemy prefab, spawn points, and crystals.", this);
+
+            return;
+        }
+
+        Transform[] targetArray = targets.ToArray();
+
+        for (int i = 0; i < count; i++)
+        {
+            GameObject spawn = validSpawns[Random.Range(0, validSpawns.Count)];
+
+            if (!NavMesh.SamplePosition(spawn.transform.position, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             {
+                Debug.LogWarning("No NavMesh near spawn: " + spawn.name, spawn);
 
-                cristalTarget = Random.Range(1, 4);
-                int randomSpawn = Random.Range(0, 6);
-
-
-                GameObject monster = Instantiate(slimePrefab, spawnPoints[randomSpawn].transform.position, spawnPoints[randomSpawn].transform.rotation);
-
-                NavMeshAgent monsterAgent;
-                monsterAgent = monster.GetComponent<NavMeshAgent>();
-                if (cristalTarget == 1)
-                {
-                    monsterAgent.SetDestination(cristalH1.transform.position);
-                }
-                if (cristalTarget == 2)
-                {
-                    monsterAgent.SetDestination(cristalH2.transform.position);
-                }
-                if (cristalTarget == 3)
-                {
-                    monsterAgent.SetDestination(cristalH3.transform.position);
-                }
+                continue;
             }
 
-        }
-        if (Keyboard.current.kKey.wasPressedThisFrame)
-        {
+            GameObject enemy = Instantiate(prefab, hit.position, spawn.transform.rotation);
 
-            GameObject monster = Instantiate(starfishPrefab, spawn2, portal1.transform.rotation);
+            EnemyCombat combat = enemy.GetComponent<EnemyCombat>();
+
+            if (combat != null)
+                combat.Initialize(targetArray);
+            else
+                Debug.LogError("Enemy prefab needs EnemyCombat.", enemy);
         }
     }
 }

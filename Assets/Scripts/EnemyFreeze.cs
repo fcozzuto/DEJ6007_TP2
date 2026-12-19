@@ -83,7 +83,7 @@ public class EnemyFreeze : MonoBehaviour
 
         if (agentWasPaused && agent != null && agent.enabled && agent.isOnNavMesh)
         {
-            agent.isStopped = previousStopped;
+            agent.isStopped = Health == null || Health.CurrentHP <= 0f || previousStopped;
             agent.updateRotation = previousUpdateRotation;
         }
 

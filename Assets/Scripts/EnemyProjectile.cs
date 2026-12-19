@@ -1,0 +1,70 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
+public class EnemyProjectile : MonoBehaviour
+{
+    private Transform owner;
+    private float damage;
+    private bool spent;
+
+    public void Initialize(GameObject source, Vector3 velocity, float shotDamage, bool useGravity, float lifetime)
+    {
+        owner = source.transform;
+        damage = shotDamage;
+
+        Collider ownCollider = GetComponent<Collider>();
+
+        foreach (Collider sourceCollider in source.GetComponentsInChildren<Collider>(true))
+        {
+            if (sourceCollider.enabled && sourceCollider.gameObject.activeInHierarchy)
+            {
+                Physics.IgnoreCollision(ownCollider, sourceCollider);
+            }
+        }
+
+        Rigidbody body = GetComponent<Rigidbody>();
+        body.useGravity = useGravity;
+        body.linearDamping = 0f;
+        body.linearVelocity = velocity;
+
+        Destroy(gameObject, lifetime);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (spent)
+            return;
+
+        if (owner != null && (other.transform == owner || other.transform.IsChildOf(owner)))
+        {
+            return;
+        }
+
+        // Enemy shots pass through enemies and other projectiles.
+        if (other.GetComponentInParent<EnemyFreeze>() != null || other.GetComponentInParent<EnemyProjectile>() != null || other.gameObject.layer == LayerMask.NameToLayer("PlayerProjectiles"))
+        {
+            return;
+        }
+
+        HealthManager receiver = other.GetComponentInParent<HealthManager>();
+
+        if (receiver != null)
+        {
+            spent = true;
+
+            PlayerShield shield = receiver.GetComponent<PlayerShield>();
+
+            if (damage > 0f && receiver.CurrentHP > 0f && (shield == null || !shield.IsInvulnerable))
+            {
+                receiver.InflictDamage(damage);
+            }
+
+            Destroy(gameObject);
+        }
+        else if (!other.isTrigger)
+        {
+            spent = true;
+            Destroy(gameObject);
+        }
+    }
+}

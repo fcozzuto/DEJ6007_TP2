@@ -44,23 +44,23 @@ public class MonsterClass
         this.BulletDamage = bulletDamage;
     }
 
-    public static Dictionary<string, MonsterClass> MonsterDictionary =
-    new Dictionary<string, MonsterClass>()
-{
+    public static Dictionary<string, MonsterClass> MonsterDictionary = new Dictionary<string, MonsterClass>()
     {
-        "Squid", new MonsterClass("Squid", 10,40,10,10,0.1f,0,5)
         {
-            UseGravity = false,
-            ProjectileSpeed = 1f,
-            ShootAnimation = "GenericGunShot"
-        }
-    },
-    {
-        "Starfish", new MonsterClass("Starfish",10,60,5,3,0f,0,10)
+            "Squid", new MonsterClass("Squid", 10,40,10,10,0.1f,0,5)
+            {
+                UseGravity = false,
+                ProjectileSpeed = 8f,
+                ShootAnimation = "GenericGunShot"
+            }
+        },
         {
-            UseGravity = true,
-            ShootAnimation = "TennisShot"
+            "Starfish", new MonsterClass("Starfish",10,60,5,12,0f,0,10)
+            {
+                UseGravity = false,
+                ProjectileSpeed = 8f,
+                ShootAnimation = "TennisShot"
+            }
         }
-    }
-};
+    };
 }
