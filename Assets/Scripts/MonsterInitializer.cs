@@ -7,6 +7,9 @@ public class MonsterInitializer : MonoBehaviour
 {
     private const int WaveCount = 5;
 
+    [Header("Wave HUD")]
+    [SerializeField] private WaveHUD waveHUD;
+
     [Header("Wave reinforcements")]
     [SerializeField, Min(1)] private int batchesPerWave = 2;
     [SerializeField, Min(0f)] private float batchDelay = 3f;
@@ -67,6 +70,9 @@ public class MonsterInitializer : MonoBehaviour
             WaveSettings wave = waves[waveIndex];
             int waveNumber = waveIndex + 1;
 
+            if (waveHUD != null)
+                waveHUD.ShowWave(waveNumber, WaveCount);
+
             currentEnemies.Clear();
 
             for (int batchIndex = 0; batchIndex < batchesPerWave; batchIndex++)
@@ -118,6 +124,9 @@ public class MonsterInitializer : MonoBehaviour
 
         Debug.Log("All 5 waves cleared!", this);
 
+        if (waveHUD != null)
+            waveHUD.HideAnnouncement();
+
         // SAM: activate the Victory screen here.
     }
 
@@ -136,6 +145,9 @@ public class MonsterInitializer : MonoBehaviour
         }
 
         Debug.Log("All crystals destroyed. Game Over!", this);
+
+        if (waveHUD != null)
+            waveHUD.HideAnnouncement();
 
         // SAM: Activate Game Over screen here
 
