@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8512771003653525002}
   - component: {fileID: -8673247425229370643}
   - component: {fileID: -7318456441539039650}
+  - component: {fileID: 7981637650484205162}
   m_Layer: 6
   m_Name: BasicBullet
   m_TagString: PlayerBullet
@@ -154,3 +155,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   destroyBulletTimer: 3
+  bulletEffect: {fileID: 0}
+--- !u!114 &7981637650484205162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7679904305100710220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00317640fa357a04da7466a58d67877d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileImpactAudio
+  impactSound: {fileID: 8300000, guid: da62fbf4cb9520c4d83ecb0e4d8b8167, type: 3}
+  volume: 0.6
+  minDistance: 8
+  maxDistance: 40
