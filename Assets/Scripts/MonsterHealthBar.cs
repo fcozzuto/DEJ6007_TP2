@@ -17,7 +17,7 @@ public class MonsterHealthBar : HealthDisplay
     public float rotation_speed;
     public float death_timer;
 
-    [SerializeField] private GameObject weaponPickupPrefab;
+    private LootManager lootManager;
 
     private bool hasDied;
     private Canvas healthCanvas;
@@ -26,6 +26,11 @@ public class MonsterHealthBar : HealthDisplay
     {
         healthCanvas = GetComponent<Canvas>();
         healthCanvas.enabled = false;
+
+        lootManager = FindFirstObjectByType<LootManager>();
+
+        if (lootManager == null)
+            Debug.LogWarning("Add one active LootManager to the scene.", this);
     }
 
     void Update()
@@ -87,10 +92,8 @@ public class MonsterHealthBar : HealthDisplay
             collider.enabled = false;
         }
 
-        if (weaponPickupPrefab != null)
-        {
-            Instantiate(weaponPickupPrefab, monster.transform.position + Vector3.up * 0.5f, Quaternion.identity);
-        }
+        if (lootManager != null)
+            lootManager.TryDrop(monster.transform.position);
 
         Destroy(monster, death_timer);
         gameObject.SetActive(false);
