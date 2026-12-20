@@ -192,4 +192,4 @@ MonoBehaviour:
   cloudDamagePerTick: 4
   cloudTickInterval: 0.5
   cloudLoop: {fileID: 8300000, guid: f98e9756828c86f4fa807aa73da0aec9, type: 3}
-  cloudLoopVolume: 0.05
+  cloudLoopVolume: 0.15

@@ -132,4 +132,10 @@ public class PlayerMovement : MonoBehaviour
         speedBoostMultiplier = Mathf.Max(1f, multiplier);
         speedBoostEndTime = Time.time + Mathf.Max(0f, duration);
     }
+
+    public void CancelShooting()
+    {
+        isShooting = false;
+        activeShootState = null;
+    }
 }

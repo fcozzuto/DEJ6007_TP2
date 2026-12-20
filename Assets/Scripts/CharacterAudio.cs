@@ -12,6 +12,14 @@ public class CharacterAudio : MonoBehaviour
     [SerializeField, Min(0.05f)] private float hurtSoundCooldown = 0.35f;
     [SerializeField, Min(0.1f)] private float distancePerMovementSound = 1.5f;
     [SerializeField, Min(1f)] private float movementAudibleDistance = 15f;
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField] private AudioClip deathSound;
+
+    [SerializeField, Range(0f, 1f)] private float attackVolume = 0.5f;
+
+    [SerializeField, Range(0f, 1f)] private float deathVolume = 0.7f;
+
+    private bool deathPlayed;
 
     private AudioSource source;
     private HealthManager health;
@@ -65,6 +73,9 @@ public class CharacterAudio : MonoBehaviour
 
     public void PlayHurt()
     {
+        if (deathPlayed)
+            return;
+
         if (hurtSound == null || Time.time < nextHurtTime)
             return;
 
@@ -74,7 +85,42 @@ public class CharacterAudio : MonoBehaviour
 
     public void PlayDash()
     {
+        if (deathPlayed)
+            return;
+
         if (dashSound != null)
             source.PlayOneShot(dashSound, dashVolume);
+    }
+
+    public void PlayAttack()
+    {
+        if (deathPlayed || attackSound == null || (health != null && health.CurrentHP <= 0f))
+        {
+            return;
+        }
+
+        source.PlayOneShot(attackSound, attackVolume);
+    }
+
+    public void PlayDeath()
+    {
+        if (deathPlayed)
+            return;
+
+        deathPlayed = true;
+
+        // Stop any movement, hurt or attack sound on this AudioSource.
+        source.Stop();
+
+        if (deathSound != null)
+            source.PlayOneShot(deathSound, deathVolume);
+    }
+
+    public void ResetAfterRespawn()
+    {
+        deathPlayed = false;
+        nextHurtTime = 0f;
+        accumulatedDistance = 0f;
+        previousPosition = transform.position;
     }
 }

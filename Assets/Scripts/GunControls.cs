@@ -347,4 +347,17 @@ public class GunControls : MonoBehaviour
 
         nextFireSoundTime = Time.time + Mathf.Max(0.01f, settings.minimumSoundInterval);
     }
+
+    public void CancelCurrentShot()
+    {
+        StopAllCoroutines();
+
+        IsBusy = false;
+        IsBurstRunning = false;
+        shotReleased = false;
+        pendingEquipIndex = -1;
+
+        if (firingAudio != null)
+            firingAudio.Stop();
+    }
 }

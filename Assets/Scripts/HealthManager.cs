@@ -26,22 +26,26 @@ public class HealthManager : MonoBehaviour
             return;
 
         current_HP = Mathf.Max(0f, current_HP - damage);
-        if (TryGetComponent(out CharacterAudio characterAudio))
-            characterAudio.PlayHurt();
 
         if (HealthDisplay != null)
             HealthDisplay.SetHealth(current_HP, max_HP);
 
-        // Lethal damage goes directly to death.
+        CharacterAudio characterAudio = GetComponent<CharacterAudio>();
+
         if (current_HP <= 0f)
         {
+            if (characterAudio != null)
+                characterAudio.PlayDeath();
+
             if (HealthDisplay != null)
                 HealthDisplay.Die();
 
             return;
         }
 
-        // Only objects with EnemyCombat receive this reaction.
+        if (characterAudio != null)
+            characterAudio.PlayHurt();
+
         if (playHitReaction && TryGetComponent(out EnemyCombat enemy))
             enemy.PlayHitAnimation();
     }

@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class PlayerHUD : HealthDisplay
 {
@@ -39,6 +40,9 @@ public class PlayerHUD : HealthDisplay
     private float pulseSpeed = 1f;
     public GameObject respawn;
     public GameObject player;
+    [SerializeField, Min(0f)] private float deathPoseHold = 1f;
+
+    private bool isRespawning;
 
     private void Update()
     {
@@ -96,7 +100,7 @@ public class PlayerHUD : HealthDisplay
 
     public override void Die()
     {
-        if (!Application.isPlaying)
+        if (!Application.isPlaying || isRespawning)
             return;
 
         if (player == null || respawn == null)
@@ -105,21 +109,98 @@ public class PlayerHUD : HealthDisplay
             return;
         }
 
+        StartCoroutine(DeathAndRespawn());
+    }
+
+    private IEnumerator DeathAndRespawn()
+    {
+        isRespawning = true;
+
+        PlayerMovement movement = player.GetComponent<PlayerMovement>();
+        GunControls weapons = player.GetComponentInChildren<GunControls>(true);
+        Animator animator = player.GetComponentInChildren<Animator>();
+        CharacterAudio characterAudio = player.GetComponent<CharacterAudio>();
+
+        if (movement != null)
+            movement.CancelShooting();
+
+        if (weapons != null)
+            weapons.CancelCurrentShot();
+
+        // Preserve which components were enabled before death.
+        Behaviour[] controls =
+        {
+            movement,
+            weapons,
+            player.GetComponent<PlayerConsumables>(),
+            player.GetComponent<PlayerDash>(),
+            player.GetComponent<PlayerShield>(),
+            player.GetComponentInChildren<CameraFacing>()
+        };
+
+        bool[] previouslyEnabled = new bool[controls.Length];
+
+        for (int i = 0; i < controls.Length; i++)
+        {
+            if (controls[i] == null)
+                continue;
+
+            previouslyEnabled[i] = controls[i].enabled;
+            controls[i].enabled = false;
+        }
+
+        int deathState = Animator.StringToHash("Base Layer.Die01_SwordAndShield");
+
+        if (animator != null && animator.HasState(0, deathState))
+        {
+            animator.speed = 1f;
+            animator.Play(deathState, 0, 0f);
+
+            // Give the Animator a frame to enter the death state.
+            yield return null;
+
+            while (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == deathState && animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+            {
+                yield return null;
+            }
+        }
+        else
+        {
+            Debug.LogError("Player Animator is missing Base Layer.Die01_SwordAndShield.", player);
+        }
+
+        // The non-looping clip holds its final fallen pose.
+        yield return new WaitForSeconds(deathPoseHold);
+
         CharacterController controller = player.GetComponent<CharacterController>();
 
-        bool wasEnabled = controller != null && controller.enabled;
+        bool controllerWasEnabled = controller != null && controller.enabled;
 
-        if (wasEnabled)
+        if (controller != null)
             controller.enabled = false;
 
         player.transform.position = respawn.transform.position;
 
-        if (wasEnabled)
-            controller.enabled = true;
+        if (controller != null)
+            controller.enabled = controllerWasEnabled;
 
         HealthManager health = player.GetComponent<HealthManager>();
 
         if (health != null)
             health.RestoreFullHealth();
+
+        if (characterAudio != null)
+            characterAudio.ResetAfterRespawn();
+
+        if (animator != null)
+            animator.Play("Base Layer.Idle_Battle_SwordAndShield", 0, 0f);
+
+        for (int i = 0; i < controls.Length; i++)
+        {
+            if (controls[i] != null)
+                controls[i].enabled = previouslyEnabled[i];
+        }
+
+        isRespawning = false;
     }
 }

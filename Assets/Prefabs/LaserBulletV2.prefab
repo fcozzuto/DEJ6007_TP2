@@ -223,7 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileImpactAudio
   impactSound: {fileID: 8300000, guid: 82b15e3e93a48a6499ba7d89a0bfb1bf, type: 3}
-  volume: 0.35
+  volume: 0.6
   minDistance: 8
   maxDistance: 40
   minimumImpactInterval: 0.08
