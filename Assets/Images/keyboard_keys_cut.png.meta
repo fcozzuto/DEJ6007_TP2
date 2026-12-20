@@ -1,0 +1,2537 @@
+fileFormatVersion: 2
+guid: 2c901235a61094d48816f913d1697f1d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1120004686152373851
+    second: keyboard_keys_cut_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: keyboard_keys_cut_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 243
+        width: 50
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a96d170ca1f470f0800000000000000
+      internalID: -1120004686152373851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 243
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f1d820dd75270742809960e0824fb65
+      internalID: -2121554126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4cba597fd81c946946f1bd2f268e66
+      internalID: -571926271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bce7af4993754043af5f52d3144934b
+      internalID: -1386016661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_4
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 197f619d4b8923143bc69ac594bb925c
+      internalID: 1280971879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_5
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec8c7399e6f79134f9c841afcd0dd23f
+      internalID: 968412967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_6
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44bc139b4a7b2c7499a4b2108d3402ad
+      internalID: 1590481709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_7
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4207e3c2dd2dd4488c47cdff9fbe130
+      internalID: 337494835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_8
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fad5ab0d6886c94ab9807dfbeb35d2c
+      internalID: -678068735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_9
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 243
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abe26a0c7d3faee48a519d3eda758a21
+      internalID: 1779832216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_10
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d8342f5a05979a45b16fca49c2068c0
+      internalID: 1337240762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_11
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 243
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cdbca0943602d94b821eb1224d75687
+      internalID: 1727217290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_12
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcd8b41c354ed074c8390751a288d326
+      internalID: 41359052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_13
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 243
+        width: 42
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c63976994e08e4f8ef5c3ffdbac71e
+      internalID: -68291364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_14
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 243
+        width: 43
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7dd0b15ff8b0164abefd09f2c2ddd4a
+      internalID: 1503257355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_15
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 243
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 034ceda1d0b520443922d15e23056be9
+      internalID: 1660543728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_16
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e90a42706dbeea4180e7dcf450a3a2a
+      internalID: 1368599907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_17
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b3f8dbab88fd9d489330f537cfae5c4
+      internalID: 583125586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_18
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d890b5e7a40da8f4683e11fe61f158f5
+      internalID: 1627129627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_19
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aec1c6d643c0b954bb4d403b3daaed3e
+      internalID: 381008754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_20
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e0c7d514e07e014f8a7cad4c78a5780
+      internalID: 517857232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_21
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 191
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f4649b363f12a7418bf96a93b02fb08
+      internalID: 907683110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_22
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 191
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd684cc967c819945b118aad0ec1f1d1
+      internalID: -1539555712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_23
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 191
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4d555ee5dc88cd48912162d587a4ef7
+      internalID: -1767809141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_24
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dfbc83f2cecfc64f9f12c391fa4c6b8
+      internalID: 2058967800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_25
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29d7d034835b1804e868b8f7c0da2f7f
+      internalID: 1377777752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_26
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 192
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d31de5f884b8ed34a8fd701f64e95032
+      internalID: -1607104659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_27
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 191
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e2bb075587edc44daee3a994256448b
+      internalID: 1907491773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_28
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 476adbab22d35024fb1fafe48b049335
+      internalID: 1969940677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_29
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 192
+        width: 67
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecb167d5aa8d3c64d835a2c1d27e80bd
+      internalID: 1080004224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_30
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 192
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6625d54338739c34189deac535bdbd02
+      internalID: 2070314875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_31
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5dd9bb86029bbf469e6bf145b17dc9b
+      internalID: 1783003627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_32
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 192
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9b1ccc1ed943b441907b32b8a87c669
+      internalID: -1773917567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_33
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 192
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40be6c4eb6b360046901a1fae9087f70
+      internalID: 842462751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_34
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 193
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3c01e4c4b155f444a7c9ee58dc071ff
+      internalID: -1635108946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_35
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 193
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc5bbd1838d5122419171c720bcb2b97
+      internalID: -1719538215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_36
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 193
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a01831bb03865240906af77c7d3d728
+      internalID: -1845877809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_37
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 146
+        width: 65
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11e88fa92b5ae4841abbe44e95146557
+      internalID: 254655043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_38
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 146
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cf0f0274464d444bbcd7f0b2a076e69
+      internalID: 931224916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_39
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 146
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eff14c7de452eb34c8298d91b72f07d4
+      internalID: 2136749903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_40
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 146
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7349ee7372d265e44ae6b92634dd1c7e
+      internalID: 590426811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_41
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 146
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d43e153ec4baaca4ba2076c1d71f2b1b
+      internalID: -928198593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_42
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 146
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfbd6b1e58b6fd54386329d9366d8056
+      internalID: -379498274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_43
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 146
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aedb71cdb2842b841acbb77be0cc627c
+      internalID: 2019450122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_44
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 146
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afe02c7422564544eb1b9820a7233100
+      internalID: 1670599020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_45
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 146
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07aed91ab3624794fb1fa99db5bd20a0
+      internalID: 1938528299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_46
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 146
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 620380cb0d214da4a8f65cc05ece7563
+      internalID: -388785831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_47
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 146
+        width: 44
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4778dd09d98e202408c310d1b42d6dd5
+      internalID: -1628055510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_48
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 146
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04d21aa1bbf7fb841a7fe32d1e428ac4
+      internalID: -709631769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_49
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 147
+        width: 43
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7288d60befe52e942b9c5e685ab1f27e
+      internalID: -404146574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_50
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 147
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53b505c8b8c10db4fad163f5fbee6d9a
+      internalID: -1067183098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_51
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 147
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c02ee4abb3ecd24fb3d262c680547e8
+      internalID: 863683477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_52
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 147
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8a1dc3d850e7b64eb4a96d8ba8feb24
+      internalID: -1996583668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_53
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 148
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 244bd09480275ac4a967d0f167102457
+      internalID: 767065222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_54
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 147
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebca5e8ebf358634e82814bdeaffc318
+      internalID: 282075493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_55
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 147
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c7feba426e6a8348911de557a94f347
+      internalID: -1391544779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_56
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 147
+        width: 45
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa64757957f84a14c87b2404e85b75ce
+      internalID: -309111580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_57
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 99
+        width: 43
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 883fef97222b1d944be4b8b7b5caee0e
+      internalID: -41519323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_58
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 100
+        width: 82
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60ddc2956cd68934dbd55708851a1c45
+      internalID: -216175991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_59
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 625c07289d64a474ca31241b95dbc985
+      internalID: 294371938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_60
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc2f552e03742b443997f38982e83f80
+      internalID: 1971353910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_61
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad60ddd6d0599d640b6bd3699109a97a
+      internalID: 168425438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_62
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0363421ffbf6c3f49b95674e885b583a
+      internalID: 338605306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_63
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d6abe59a66ff694689531b2c929cae8
+      internalID: 379943097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_64
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 99
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8606d24f675a2f34b9ede419b1484a7b
+      internalID: 544899842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_65
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c10c31774d94d1a459e37d52c3975155
+      internalID: -1066701867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_66
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 97
+        width: 42
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0637b86e42b09e5428bbd2decb5f1e6d
+      internalID: -1813532862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_67
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b36be3077b2615b4f9ba33ec8c130df9
+      internalID: 1429819395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_68
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ae9aaa2d44723459a19ac2b05bedd1
+      internalID: 2079449835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_69
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5173088b0d0a954d9f37419be3ea437
+      internalID: -865981750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_70
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 99
+        width: 96
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f1722587a96ee248a1c339119ac3632
+      internalID: 483203875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_71
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 98
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f30058301c7a4e3439ed6f5a85709d57
+      internalID: -992580259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_72
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 98
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f176e5812b635a46822787503abbaa3
+      internalID: -1368682779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_73
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 98
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c84c9be389f742a4fabc255673428ba8
+      internalID: 246154984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_74
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 53
+        width: 110
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28a9ea681dad52b4db5c7d1e175e422e
+      internalID: 899468859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_75
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 53
+        width: 44
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9336d75d18b9854db2a9b5148b2bd66
+      internalID: -814149250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_76
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05c977702703a984d9bbbc585c9309f9
+      internalID: 1556806270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_77
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 53
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23db7689d8a55d649b4ac8fdf5ff39cb
+      internalID: 1673354917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_78
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 53
+        width: 44
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 896b9b47c205e1e4d828a1ac7c96229b
+      internalID: -1096410062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_79
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d03b942f01dc3dc49b6eea34662bcce8
+      internalID: -1288468662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_80
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9d2fe6c85f71334e8263e7607eeea77
+      internalID: -1263764809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_81
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6801217de5ee5d74ba5956496509ae1b
+      internalID: -1800508823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_82
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c79210e47d21db41a8f4ea095a235c9
+      internalID: -1314364812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_83
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 155f0289c1b2d3e48944cdbbcf61d63e
+      internalID: 774014701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_84
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 495c5e8a0a6f7184e815e614363995fb
+      internalID: 1841101553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_85
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 53
+        width: 110
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1b535674f11c4a47b2848a383b4b1a2
+      internalID: -1961171932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_86
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 53
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1618c7bdf6ce3e47b3555af4eb9aeb3
+      internalID: 1787990979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_87
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 53
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285a2c80625d8724693e37732edebcb2
+      internalID: -401017680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_88
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 53
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f2001c243bd3444685eeeb9f2200161
+      internalID: -253828688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_89
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 53
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9741b96baf23d504e9209396c2f77507
+      internalID: 236395717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_90
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 8
+        width: 44
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dcb6d86eb8450742bb7e7dfb3724c5e
+      internalID: 1452215313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_91
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 73
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdc48a75dcb5c0547a05ede71bfdcd5a
+      internalID: 947345267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_92
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 8
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c66bcbb63280798418ff32d8dfba6eda
+      internalID: -894310569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_93
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 8
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 620f73c5ed2fee04b8cd7ecaea05a1ad
+      internalID: 1442159505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_94
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 8
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58c0b814ce60d5f48aadd9c7cf5a58da
+      internalID: -2033507567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_95
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 8
+        width: 275
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8edbbc79ce6f8449b9c0c06e2475630
+      internalID: 581729132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_96
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 8
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ab72acee9e8ed14cba05cc4fd3f58b6
+      internalID: 2140273637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_97
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 8
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 413dea1e1653e984ebea7356fd7e1dfc
+      internalID: 1334394572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_98
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 8
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc3ce48e6ea13146b5ddf20c3054b7d
+      internalID: -617438874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_99
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 8
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4e4bd5faebc71a4bade0240b8f1f68e
+      internalID: 1444446445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_100
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 8
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 462e3bf420da73b4c946c55d2ce5ca21
+      internalID: -398388904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_101
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 8
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 192c761f9ed7bfd4abc7c7b87c73eaf0
+      internalID: -520393151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_102
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 8
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38b86bc03cbce4f4cb27940f3d743c1f
+      internalID: -886153765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_103
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 8
+        width: 93
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1466b6cc25856c348ab36a1e6a3401d9
+      internalID: -1829223975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_keys_cut_104
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 8
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50549a2bda8eadb4e9300ffba5984c3b
+      internalID: -2125915360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9f17c3c3bd2763d4ba5e662f5bfc61b8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      keyboard_keys_cut_0: -1120004686152373851
+      keyboard_keys_cut_1: -2121554126
+      keyboard_keys_cut_10: 1337240762
+      keyboard_keys_cut_100: -398388904
+      keyboard_keys_cut_101: -520393151
+      keyboard_keys_cut_102: -886153765
+      keyboard_keys_cut_103: -1829223975
+      keyboard_keys_cut_104: -2125915360
+      keyboard_keys_cut_11: 1727217290
+      keyboard_keys_cut_12: 41359052
+      keyboard_keys_cut_13: -68291364
+      keyboard_keys_cut_14: 1503257355
+      keyboard_keys_cut_15: 1660543728
+      keyboard_keys_cut_16: 1368599907
+      keyboard_keys_cut_17: 583125586
+      keyboard_keys_cut_18: 1627129627
+      keyboard_keys_cut_19: 381008754
+      keyboard_keys_cut_2: -571926271
+      keyboard_keys_cut_20: 517857232
+      keyboard_keys_cut_21: 907683110
+      keyboard_keys_cut_22: -1539555712
+      keyboard_keys_cut_23: -1767809141
+      keyboard_keys_cut_24: 2058967800
+      keyboard_keys_cut_25: 1377777752
+      keyboard_keys_cut_26: -1607104659
+      keyboard_keys_cut_27: 1907491773
+      keyboard_keys_cut_28: 1969940677
+      keyboard_keys_cut_29: 1080004224
+      keyboard_keys_cut_3: -1386016661
+      keyboard_keys_cut_30: 2070314875
+      keyboard_keys_cut_31: 1783003627
+      keyboard_keys_cut_32: -1773917567
+      keyboard_keys_cut_33: 842462751
+      keyboard_keys_cut_34: -1635108946
+      keyboard_keys_cut_35: -1719538215
+      keyboard_keys_cut_36: -1845877809
+      keyboard_keys_cut_37: 254655043
+      keyboard_keys_cut_38: 931224916
+      keyboard_keys_cut_39: 2136749903
+      keyboard_keys_cut_4: 1280971879
+      keyboard_keys_cut_40: 590426811
+      keyboard_keys_cut_41: -928198593
+      keyboard_keys_cut_42: -379498274
+      keyboard_keys_cut_43: 2019450122
+      keyboard_keys_cut_44: 1670599020
+      keyboard_keys_cut_45: 1938528299
+      keyboard_keys_cut_46: -388785831
+      keyboard_keys_cut_47: -1628055510
+      keyboard_keys_cut_48: -709631769
+      keyboard_keys_cut_49: -404146574
+      keyboard_keys_cut_5: 968412967
+      keyboard_keys_cut_50: -1067183098
+      keyboard_keys_cut_51: 863683477
+      keyboard_keys_cut_52: -1996583668
+      keyboard_keys_cut_53: 767065222
+      keyboard_keys_cut_54: 282075493
+      keyboard_keys_cut_55: -1391544779
+      keyboard_keys_cut_56: -309111580
+      keyboard_keys_cut_57: -41519323
+      keyboard_keys_cut_58: -216175991
+      keyboard_keys_cut_59: 294371938
+      keyboard_keys_cut_6: 1590481709
+      keyboard_keys_cut_60: 1971353910
+      keyboard_keys_cut_61: 168425438
+      keyboard_keys_cut_62: 338605306
+      keyboard_keys_cut_63: 379943097
+      keyboard_keys_cut_64: 544899842
+      keyboard_keys_cut_65: -1066701867
+      keyboard_keys_cut_66: -1813532862
+      keyboard_keys_cut_67: 1429819395
+      keyboard_keys_cut_68: 2079449835
+      keyboard_keys_cut_69: -865981750
+      keyboard_keys_cut_7: 337494835
+      keyboard_keys_cut_70: 483203875
+      keyboard_keys_cut_71: -992580259
+      keyboard_keys_cut_72: -1368682779
+      keyboard_keys_cut_73: 246154984
+      keyboard_keys_cut_74: 899468859
+      keyboard_keys_cut_75: -814149250
+      keyboard_keys_cut_76: 1556806270
+      keyboard_keys_cut_77: 1673354917
+      keyboard_keys_cut_78: -1096410062
+      keyboard_keys_cut_79: -1288468662
+      keyboard_keys_cut_8: -678068735
+      keyboard_keys_cut_80: -1263764809
+      keyboard_keys_cut_81: -1800508823
+      keyboard_keys_cut_82: -1314364812
+      keyboard_keys_cut_83: 774014701
+      keyboard_keys_cut_84: 1841101553
+      keyboard_keys_cut_85: -1961171932
+      keyboard_keys_cut_86: 1787990979
+      keyboard_keys_cut_87: -401017680
+      keyboard_keys_cut_88: -253828688
+      keyboard_keys_cut_89: 236395717
+      keyboard_keys_cut_9: 1779832216
+      keyboard_keys_cut_90: 1452215313
+      keyboard_keys_cut_91: 947345267
+      keyboard_keys_cut_92: -894310569
+      keyboard_keys_cut_93: 1442159505
+      keyboard_keys_cut_94: -2033507567
+      keyboard_keys_cut_95: 581729132
+      keyboard_keys_cut_96: 2140273637
+      keyboard_keys_cut_97: 1334394572
+      keyboard_keys_cut_98: -617438874
+      keyboard_keys_cut_99: 1444446445
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
