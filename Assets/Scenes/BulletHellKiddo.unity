@@ -4015,6 +4015,18 @@ PrefabInstance:
       propertyPath: m_text
       value: TITLE
       objectReference: {fileID: 0}
+    - target: {fileID: 5503620627563019451, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
+    - target: {fileID: 5503620627563019451, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 5847501144347381412, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
+    - target: {fileID: 5503620627563019451, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5533662030191400322, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
       value: 0
