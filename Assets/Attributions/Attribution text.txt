@@ -115,20 +115,20 @@ Breviceps
 Acid activation
 https://freesound.org/people/Breviceps/sounds/447930/
 
-bubbles.loop.ogg
-xUMR
+Dissolving pill
+Dev-16
 Acid cloud loop
-https://freesound.org/people/xUMR/sounds/478652/
+https://freesound.org/people/Dev-16/sounds/826379/
 
-SFX_STICKERRIPPER_clingWrapButtons_01.wav
-MrFossy
+Sticky Gross Squeeze.mp3
+DARTEKZ_GAMEZ
 Gumball sticking
-https://freesound.org/people/MrFossy/sounds/590265/
+https://freesound.org/people/DARTEKZ_GAMEZ/sounds/649362/
 
-Sports Tennis Ball Bouncing
-amsaenz03
+boing.wav
+BranRainey
 Tennis bounce
-https://freesound.org/people/amsaenz03/sounds/788264/
+https://freesound.org/people/BranRainey/sounds/108737/
 
 Slime Squish
 qubodup
