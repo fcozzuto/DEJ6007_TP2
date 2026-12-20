@@ -3756,11 +3756,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 643643147535403533, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.0026855
+      value: -0.0026855469
       objectReference: {fileID: 0}
     - target: {fileID: 643643147535403533, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.0061646
+      value: 0.006164551
       objectReference: {fileID: 0}
     - target: {fileID: 726337783021552660, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_text
@@ -3825,7 +3825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1360522239725756538, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1661597788712459959, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_Pivot.x
@@ -4088,11 +4088,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7709133279433835298, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.0024414
+      value: -0.0024414062
       objectReference: {fileID: 0}
     - target: {fileID: 7709133279433835298, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.0062866
+      value: 0.006286621
       objectReference: {fileID: 0}
     - target: {fileID: 7709147133952607506, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_SizeDelta.x
@@ -10087,6 +10087,10 @@ MonoBehaviour:
   hurtSoundCooldown: 0.35
   distancePerMovementSound: 1.5
   movementAudibleDistance: 15
+  attackSound: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: 92560e13476390440b4a20f91d08dac6, type: 3}
+  attackVolume: 0.5
+  deathVolume: 0.7
 --- !u!82 &741344764
 AudioSource:
   m_ObjectHideFlags: 0
@@ -24721,7 +24725,6 @@ GameObject:
   - component: {fileID: 2042407955}
   - component: {fileID: 2042407957}
   - component: {fileID: 2042407954}
-  - component: {fileID: 2042407956}
   m_Layer: 5
   m_Name: StatusHUD
   m_TagString: Untagged
@@ -24759,6 +24762,7 @@ MonoBehaviour:
   pulseSpeed: 1
   respawn: {fileID: 1677001021}
   player: {fileID: 741344751}
+  deathPoseHold: 1
 --- !u!224 &2042407955
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24781,18 +24785,6 @@ RectTransform:
   m_AnchoredPosition: {x: 15, y: -15}
   m_SizeDelta: {x: 360, y: 116}
   m_Pivot: {x: 0, y: 1}
---- !u!114 &2042407956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2042407953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c1c61dea7167c54dbed75a5e0824fe4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthDisplay
 --- !u!222 &2042407957
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -25651,6 +25643,14 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 0945304c9783ac44d952996bf26ecf87, type: 2}
+    - target: {fileID: 9036980633323257398, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9036980633323257398, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9105106661575754179, guid: 2dfbb63c9cdf7504faf4ff26b0581598, type: 3}
       propertyPath: m_Layer
       value: 3

@@ -428,6 +428,9 @@ public class EnemyCombat : MonoBehaviour
             return;
         }
 
+        if (TryGetComponent(out CharacterAudio characterAudio))
+            characterAudio.PlayAttack();
+
         if (pattern == EnemyFirePattern.RadialBurst)
         {
             int count = Mathf.Max(1, stats.BulletAmount);

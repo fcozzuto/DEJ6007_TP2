@@ -1218,7 +1218,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 0
   MinDistance: 4
-  MaxDistance: 25
+  MaxDistance: 35
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -1309,11 +1309,15 @@ MonoBehaviour:
   movementSound: {fileID: 8300000, guid: 0d26ffe124be58e4a8cfecbb003a8072, type: 3}
   dashSound: {fileID: 0}
   hurtVolume: 0.5
-  movementVolume: 0.1
+  movementVolume: 0.5
   dashVolume: 0.4
   hurtSoundCooldown: 0.6
   distancePerMovementSound: 1.5
-  movementAudibleDistance: 15
+  movementAudibleDistance: 35
+  attackSound: {fileID: 8300000, guid: 6d987c63f9db12e49a85bb14cd8cc7a7, type: 3}
+  deathSound: {fileID: 8300000, guid: 3d4f94227e366d44b98da58b0e7f18f1, type: 3}
+  attackVolume: 0.5
+  deathVolume: 0.7
 --- !u!1 &4879707677834721064
 GameObject:
   m_ObjectHideFlags: 0
