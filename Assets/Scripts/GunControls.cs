@@ -14,7 +14,10 @@ public class GunControls : MonoBehaviour
     public bool IsBurstRunning { get; private set; }
 
     private bool shotReleased;
-    
+
+    private AudioSource firingAudio;
+    private float nextFireSoundTime;
+
     [Serializable]
     private class WeaponSetup
     {
@@ -22,6 +25,12 @@ public class GunControls : MonoBehaviour
         public GameObject model;
         public GameObject muzzle;
         public Rigidbody projectile;
+
+        public AudioClip fireSound;
+
+        [Range(0f, 1f)] public float fireVolume = 0.5f;
+
+        [Min(0.01f)] public float minimumSoundInterval = 0.05f;
     }
 
     [SerializeField] private WeaponSetup[] weapons;
@@ -39,6 +48,11 @@ public class GunControls : MonoBehaviour
 
     private void Awake()
     {
+        firingAudio = GetComponent<AudioSource>();
+
+        if (firingAudio != null)
+            firingAudio.ignoreListenerPause = false;
+
         unlockedWeapons = new bool[weapons.Length];
 
         // Element 0 is Banana.
@@ -83,6 +97,7 @@ public class GunControls : MonoBehaviour
     {
         IsBurstRunning = true;
         float nextBulletTime = Time.time;
+        nextFireSoundTime = Time.time;
 
         for (int i = 0; i < equipedGun.BulletAmount; i++)
         {
@@ -124,7 +139,8 @@ public class GunControls : MonoBehaviour
                 launchVelocity = Quaternion.AngleAxis(offset, spreadAxis) * launchVelocity;
             }
 
-            Rigidbody bullet = Instantiate( bulletPrefab, muzzlePosition, Quaternion.LookRotation(launchVelocity));
+            Rigidbody bullet = Instantiate(bulletPrefab, muzzlePosition, Quaternion.LookRotation(launchVelocity));
+            PlayFiringSound();
 
             bullet.useGravity = equipedGun.UseGravity;
             bullet.linearVelocity = launchVelocity;
@@ -306,5 +322,24 @@ public class GunControls : MonoBehaviour
         {
             weapons[i].model.SetActive(visible && i == SelectedWeaponIndex);
         }
+    }
+
+    private void PlayFiringSound()
+    {
+        if (firingAudio == null || SelectedWeaponIndex < 0 || SelectedWeaponIndex >= weapons.Length)
+        {
+            return;
+        }
+
+        WeaponSetup settings = weapons[SelectedWeaponIndex];
+
+        if (settings.fireSound == null || Time.time < nextFireSoundTime)
+        {
+            return;
+        }
+
+        firingAudio.PlayOneShot(settings.fireSound, settings.fireVolume);
+
+        nextFireSoundTime = Time.time + Mathf.Max(0.01f, settings.minimumSoundInterval);
     }
 }

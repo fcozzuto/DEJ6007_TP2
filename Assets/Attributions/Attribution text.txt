@@ -1,3 +1,190 @@
-1) Crosshair image - https://opengameart.org/content/3-fps-crosshairs
-2) Acid gun - https://thepolynestlabstudio.itch.io/cosmic-retro-energy-blasters-sector-alpha-free-demo
-3) Laser Gun - https://thepolynestlabstudio.itch.io/cosmic-retro-energy-blasters-sector-gamma-free-demo
+BULLET HELL KIDDO
+
+
+DEVELOPED BY
+
+Fabio Cozzuto
+Samuel de Montigny
+
+
+CHARACTERS AND ANIMATIONS
+
+RPG Tiny Hero Duo PBR Polyart
+Dungeon Mason
+https://assetstore.unity.com/packages/3d/characters/humanoids/rpg-tiny-hero-duo-pbr-polyart-225148
+Standard Unity Asset Store EULA
+
+RPG Monster Duo PBR Polyart
+Dungeon Mason
+BlueSlime and StarFish models and animations
+https://assetstore.unity.com/packages/3d/characters/creatures/rpg-monster-duo-pbr-polyart-157762
+Standard Unity Asset Store EULA
+
+
+ENVIRONMENT
+
+RPG Tiny Fantasy Forest PBR
+Dungeon Mason
+https://assetstore.unity.com/packages/3d/environments/fantasy/rpg-tiny-fantasy-forest-pbr-309458
+Standard Unity Asset Store EULA
+
+Crystal KIT
+Aparicio Silva
+Crystal models and broken crystal pieces
+https://assetstore.unity.com/packages/3d/props/crystal-kit-315960
+Standard Unity Asset Store EULA
+
+
+WEAPONS AND ITEMS
+
+Funny Weapons Free - Low Poly 3D Models Pack
+ithappy / ITHappy Studios
+Banana Gun, Tennis Cannon, Gumball Cannon,
+Toy Hammer and Toilet Seat models
+https://ithappystudios.com/free/funny-weapons-free/
+
+Cosmic Retro - Energy Blasters Sector Alpha FREE Demo
+PolynestLab Studio
+Acid gun model
+https://thepolynestlabstudio.itch.io/cosmic-retro-energy-blasters-sector-alpha-free-demo
+PolynestLab Studio Asset License
+
+Cosmic Retro - Energy Blasters Sector Gamma FREE Demo
+PolynestLab Studio
+Laser gun model
+https://thepolynestlabstudio.itch.io/cosmic-retro-energy-blasters-sector-gamma-free-demo
+PolynestLab Studio Asset License
+
+3D Low Poly Potions and Flasks (3 Color variations)
+GualtierisGG
+Healing and Speed Boost potion models
+https://gualtierisgg.itch.io/3d-low-poly-potions-and-flasks
+CC0 1.0 Universal
+
+
+INTERFACE
+
+3 Fps Crosshairs
+Lucian Pavel
+https://opengameart.org/content/3-fps-crosshairs
+CC0 1.0 Universal
+
+
+SOUND EFFECTS
+
+All sounds below are distributed under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Throw/Swipe
+mrickey13
+Banana firing
+https://freesound.org/people/mrickey13/sounds/515625/
+
+Splat!.wav
+Whiprealgood
+Banana impact
+https://freesound.org/people/Whiprealgood/sounds/87535/
+
+Hit a ball
+Breviceps
+Tennis firing
+https://freesound.org/people/Breviceps/sounds/457039/
+
+bubble pop 1
+nomentero
+Gumball firing
+https://freesound.org/people/nomentero/sounds/744139/
+
+Lazer shot - 2
+colorsCrimsonTears
+Laser firing
+https://freesound.org/people/colorsCrimsonTears/sounds/580308/
+
+Water Squirt
+qubodup
+Acid firing
+https://freesound.org/people/qubodup/sounds/737235/
+
+Sizzle.wav
+connersaw8
+Laser impact
+https://freesound.org/people/connersaw8/sounds/124110/
+
+Step on a slug (Splat!) 2
+Breviceps
+Acid activation
+https://freesound.org/people/Breviceps/sounds/447930/
+
+bubbles.loop.ogg
+xUMR
+Acid cloud loop
+https://freesound.org/people/xUMR/sounds/478652/
+
+SFX_STICKERRIPPER_clingWrapButtons_01.wav
+MrFossy
+Gumball sticking
+https://freesound.org/people/MrFossy/sounds/590265/
+
+Sports Tennis Ball Bouncing
+amsaenz03
+Tennis bounce
+https://freesound.org/people/amsaenz03/sounds/788264/
+
+Slime Squish
+qubodup
+BlueSlime hurt
+https://freesound.org/people/qubodup/sounds/442772/
+
+Cute Monster Wiggle
+qubodup
+StarFish hurt
+https://freesound.org/people/qubodup/sounds/442880/
+
+male_hurt3.ogg
+micahlg
+Player hurt
+https://freesound.org/people/micahlg/sounds/413177/
+
+Whoosh / Dash
+Kastenfrosch
+Player dash
+https://freesound.org/people/Kastenfrosch/sounds/521999/
+
+Footstep on Stone
+sgossner
+Player footsteps
+https://freesound.org/people/sgossner/sounds/197778/
+
+Slime Jump 1
+qubodup
+BlueSlime movement
+https://freesound.org/people/qubodup/sounds/751341/
+
+Slime Jump 2
+qubodup
+StarFish movement
+https://freesound.org/people/qubodup/sounds/751342/
+
+
+MUSIC
+
+All music below is distributed under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Hyperactive chiptune loop
+Rolly-SFX
+Gameplay music
+https://freesound.org/people/Rolly-SFX/sounds/626274/
+
+Simple Game Music Loop
+Seth_Makes_Sounds
+Menu music
+https://freesound.org/people/Seth_Makes_Sounds/sounds/684511/
+
+Chippy Song Thing
+Seth_Makes_Sounds
+Credits music
+https://freesound.org/people/Seth_Makes_Sounds/sounds/663445/
+
+
+THANK YOU FOR PLAYING
