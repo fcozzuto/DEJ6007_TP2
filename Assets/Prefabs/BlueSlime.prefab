@@ -1563,6 +1563,7 @@ GameObject:
   - component: {fileID: 8752216887422389665}
   - component: {fileID: 2753175507651776631}
   - component: {fileID: 4389469193785717010}
+  - component: {fileID: 1258195098289049201}
   m_Layer: 0
   m_Name: BlueSlime
   m_TagString: Untagged
@@ -1720,8 +1721,41 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8355981570880719365, guid: 43776e9df3b2ce84a8c70f0058e0f868, type: 3}
   muzzle: {fileID: 624420757109696614}
   crystalTargets: []
+  targetCheckInterval: 1
+  playerPriorityRange: 10
+  movementStyle: 0
+  playerMovementRange: 10
+  chaseStoppingDistance: 0.6
+  retreatStepDistance: 3
   burstCooldown: 1.5
   damageMultiplier: 1
+--- !u!54 &1258195098289049201
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823828909011901912}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &6933038076415810744
 GameObject:
   m_ObjectHideFlags: 0

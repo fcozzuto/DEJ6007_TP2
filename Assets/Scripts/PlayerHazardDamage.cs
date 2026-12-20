@@ -1,0 +1,69 @@
+using UnityEngine;
+
+[RequireComponent(typeof(HealthManager), typeof(CharacterController))]
+public class PlayerHazardDamage : MonoBehaviour
+{
+    [SerializeField, Min(0.05f)] private float contactInterval = 1f;
+
+    private HealthManager health;
+    private PlayerShield shield;
+    private int waterLayer;
+
+    private float nextContactTime;
+    private int lastWaterKillFrame = -1;
+
+    private void Awake()
+    {
+        health = GetComponent<HealthManager>();
+        shield = GetComponent<PlayerShield>();
+        waterLayer = LayerMask.NameToLayer("Water");
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        HandleHazard(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        HandleHazard(other);
+    }
+
+    private void HandleHazard(Collider other)
+    {
+        if (health.CurrentHP <= 0f)
+            return;
+
+        // Water bypasses Shield and the contact timer.
+        if (other.gameObject.layer == waterLayer)
+        {
+            // Avoid duplicate deaths from callbacks during respawning.
+            if (lastWaterKillFrame == Time.frameCount)
+                return;
+
+            lastWaterKillFrame = Time.frameCount;
+            nextContactTime = Time.time + contactInterval;
+
+            health.InflictDamage(health.CurrentHP);
+            return;
+        }
+
+        if (Time.time < nextContactTime || (shield != null && shield.IsInvulnerable))
+        {
+            return;
+        }
+
+        EnemyCombat enemy = other.GetComponentInParent<EnemyCombat>();
+
+        if (enemy == null)
+            return;
+
+        float damage = enemy.ContactDamage;
+
+        if (damage <= 0f)
+            return;
+
+        nextContactTime = Time.time + contactInterval;
+        health.InflictDamage(damage);
+    }
+}

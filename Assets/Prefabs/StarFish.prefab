@@ -1159,6 +1159,12 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8355981570880719365, guid: 43776e9df3b2ce84a8c70f0058e0f868, type: 3}
   muzzle: {fileID: 4442973161894280604}
   crystalTargets: []
+  targetCheckInterval: 1
+  playerPriorityRange: 10
+  movementStyle: 1
+  playerMovementRange: 10
+  chaseStoppingDistance: 0.6
+  retreatStepDistance: 3
   burstCooldown: 1.5
   damageMultiplier: 1
 --- !u!54 &2805199936988694341

@@ -7,6 +7,12 @@ public enum EnemyFirePattern
     RadialBurst
 }
 
+public enum EnemyMovementStyle
+{
+    ChasePlayer,
+    KeepDistance
+}
+
 [RequireComponent(typeof(NavMeshAgent), typeof(EnemyFreeze), typeof(HealthManager))]
 public class EnemyCombat : MonoBehaviour
 {
@@ -15,6 +21,22 @@ public class EnemyCombat : MonoBehaviour
     [SerializeField] private EnemyProjectile projectilePrefab;
     [SerializeField] private Transform muzzle;
     [SerializeField] private Transform[] crystalTargets;
+    [SerializeField, Min(0.1f)] private float targetCheckInterval = 1f;
+    [SerializeField, Min(0f)] private float playerPriorityRange = 10f;
+
+    [Header("Player movement reaction")]
+    [SerializeField] private EnemyMovementStyle movementStyle;
+    [SerializeField, Min(0.1f)] private float playerMovementRange = 10f;
+    [SerializeField, Min(0f)] private float chaseStoppingDistance = 0.6f;
+    [SerializeField, Min(0.1f)] private float retreatStepDistance = 3f;
+
+    private float crystalStoppingDistance;
+    private bool reactingToPlayer;
+
+    private Transform player;
+    private Transform shootTarget;
+
+    private float nextTargetCheck;
 
     [SerializeField, Min(0.1f)] private float burstCooldown = 1.5f;
     [SerializeField, Min(0f)] private float damageMultiplier = 1f;
@@ -39,12 +61,20 @@ public class EnemyCombat : MonoBehaviour
     private bool hitAnimationPlaying;
     private int hitAnimationStartFrame;
 
+    public float ContactDamage => stats != null && health != null && health.CurrentHP > 0f ? Mathf.Max(0f, stats.BulletDamage * damageMultiplier) : 0f;
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         freeze = GetComponent<EnemyFreeze>();
         health = GetComponent<HealthManager>();
         animator = GetComponentInChildren<Animator>();
+        GameObject playerObject = GameObject.FindWithTag("Player");
+
+        if (playerObject != null)
+            player = playerObject.transform;
+        else
+            Debug.LogError("No active object tagged Player was found.", this);
 
         if (!MonsterClass.MonsterDictionary.TryGetValue(monsterKey, out stats))
         {
@@ -54,7 +84,10 @@ public class EnemyCombat : MonoBehaviour
             return;
         }
 
-        agent.stoppingDistance = Mathf.Max(0.1f, stats.MonsterDetectionRange * 0.8f);
+        crystalStoppingDistance = Mathf.Max(0.1f, stats.MonsterDetectionRange * 0.8f);
+
+        agent.stoppingDistance = crystalStoppingDistance;
+        cooldownRemaining = burstCooldown;
     }
 
     private void Start()
@@ -85,78 +118,147 @@ public class EnemyCombat : MonoBehaviour
 
     private void ChooseTarget()
     {
-        target = null;
+        nextTargetCheck = Time.time + targetCheckInterval;
+
+        if (!agent.enabled || !agent.isOnNavMesh)
+            return;
+
+        Transform closestCrystal = null;
+        float shortestDistance = Mathf.Infinity;
+
+        NavMeshQueryFilter filter = new NavMeshQueryFilter
+        {
+            agentTypeID = agent.agentTypeID,
+            areaMask = agent.areaMask
+        };
+
+        if (crystalTargets != null)
+        {
+            foreach (Transform crystal in crystalTargets)
+            {
+                if (!IsValidTarget(crystal))
+                    continue;
+
+                // Find nearby NavMesh automatically.
+                if (!NavMesh.SamplePosition(crystal.position, out NavMeshHit hit, 2f, filter))
+                {
+                    continue;
+                }
+
+                NavMeshPath path = new NavMeshPath();
+
+                if (!agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete)
+                {
+                    continue;
+                }
+
+                float distance = 0f;
+                Vector3[] corners = path.corners;
+
+                for (int i = 1; i < corners.Length; i++)
+                {
+                    distance += Vector3.Distance(corners[i - 1], corners[i]);
+                }
+
+                if (distance < shortestDistance)
+                {
+                    shortestDistance = distance;
+                    closestCrystal = crystal;
+                }
+            }
+        }
+
+        // Keep the current attack and timers if the target hasn't changed.
+        if (closestCrystal == target)
+            return;
+
+        target = closestCrystal;
+
+        // Cancel an attack aimed at the previous crystal.
         waitingForAttackRelease = false;
+        attackAnimationPlaying = false;
+        shotsRemaining = 0;
+        shotDelayRemaining = 0f;
+
+        nextPathUpdate = 0f;
 
         if (animator != null)
             animator.SetFloat("AttackSpeed", 1f);
-        shotsRemaining = 0;
-        cooldownRemaining = 0f;
-        shotDelayRemaining = 0f;
-        nextPathUpdate = 0f;
-
-        if (crystalTargets == null || crystalTargets.Length == 0)
-            return;
-
-        int start = Random.Range(0, crystalTargets.Length);
-
-        for (int i = 0; i < crystalTargets.Length; i++)
-        {
-            Transform candidate = crystalTargets[(start + i) % crystalTargets.Length];
-
-            if (IsValidTarget(candidate))
-            {
-                target = candidate;
-                return;
-            }
-        }
     }
 
     private void Update()
     {
-        if (health.CurrentHP <= 0f)
+        if (health.CurrentHP <= 0f || freeze.IsFrozen || hitAnimationPlaying)
         {
             StopMoving();
             return;
         }
 
-        // Movement and attack timers both pause here.
-        if (freeze.IsFrozen)
-            return;
-
-        if (hitAnimationPlaying)
-        {
-            StopMoving();
-            return;
-        }
-
-        if (!IsValidTarget(target))
+        if (!IsValidTarget(target) || (!attackAnimationPlaying && Time.time >= nextTargetCheck))
             ChooseTarget();
 
-        if (target == null)
+        if (!IsValidTarget(target))
         {
             StopMoving();
+            return;
+        }
+
+        // Stay stopped until this attack finishes.
+        if (attackAnimationPlaying)
+        {
+            StopMoving();
+
+            if (!IsValidTarget(shootTarget))
+            {
+                waitingForAttackRelease = false;
+                attackAnimationPlaying = false;
+                shotsRemaining = 0;
+                shotDelayRemaining = 0f;
+                cooldownRemaining = burstCooldown;
+
+                if (animator != null)
+                    animator.SetFloat("AttackSpeed", 1f);
+
+                return;
+            }
+
+            FaceShootTarget();
+            UpdateAttack();
             return;
         }
 
         Vector3 offset = target.position - transform.position;
         offset.y = 0f;
 
-        if (offset.magnitude > stats.MonsterDetectionRange)
+        bool nearCrystal = offset.magnitude <= stats.MonsterDetectionRange;
+        cooldownRemaining -= Time.deltaTime;
+
+        if (cooldownRemaining <= 0f && muzzle != null && projectilePrefab != null)
         {
-            MoveToTarget();
+            bool playerNearby = IsValidTarget(player) && Vector3.Distance(transform.position, player.position) <= playerPriorityRange;
+
+            // Travelling: shoot the player.
+            // At the crystal: favour the crystal unless the player is nearby.
+            shootTarget = nearCrystal && !playerNearby ? target : player;
+
+            if (IsValidTarget(shootTarget))
+            {
+                StopMoving();
+
+                if (FaceShootTarget())
+                    PlayAttackAnimation();
+
+                return;
+            }
+        }
+
+        if (HandlePlayerMovement())
             return;
-        }
 
-        StopMoving();
-
-        if (offset.sqrMagnitude > 0.0001f)
-        {
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(offset), 360f * Time.deltaTime);
-        }
-
-        if (muzzle != null && projectilePrefab != null)
-            UpdateAttack();
+        if (nearCrystal)
+            StopMoving();
+        else
+            MoveToTarget();
     }
 
     private void MoveToTarget()
@@ -164,6 +266,7 @@ public class EnemyCombat : MonoBehaviour
         if (!agent.enabled || !agent.isOnNavMesh)
             return;
 
+        agent.stoppingDistance = crystalStoppingDistance;
         agent.isStopped = false;
 
         if (Time.time >= nextPathUpdate)
@@ -181,31 +284,21 @@ public class EnemyCombat : MonoBehaviour
 
     private Vector3 GetAimPoint()
     {
-        Collider targetCollider = target.GetComponentInChildren<Collider>();
+        if (shootTarget == null)
+            return transform.position + transform.forward;
 
-        return targetCollider != null ? targetCollider.bounds.center : target.position + Vector3.up * 0.5f;
+        Collider targetCollider = shootTarget.GetComponentInChildren<Collider>();
+
+        return targetCollider != null ? targetCollider.bounds.center : shootTarget.position + Vector3.up * 0.5f;
     }
 
     private void UpdateAttack()
     {
-        // The animation has started, but its release event hasn't happened.
         if (waitingForAttackRelease)
             return;
 
-        // Continue an aimed burst that was started by the animation event.
         if (shotsRemaining > 0)
-        {
             UpdateAimedBurst(Time.deltaTime);
-            return;
-        }
-
-        cooldownRemaining -= Time.deltaTime;
-
-        // Let both the cooldown and the previous animation finish.
-        if (cooldownRemaining > 0f || attackAnimationPlaying)
-            return;
-
-        PlayAttackAnimation();
     }
 
     private void Fire(Vector3 direction)
@@ -219,7 +312,9 @@ public class EnemyCombat : MonoBehaviour
 
         EnemyProjectile shot = Instantiate(projectilePrefab, muzzle.position, Quaternion.LookRotation(direction));
 
-        float lifetime = Mathf.Max(5f, stats.MonsterDetectionRange / speed + 2f);
+        float distanceToTarget = Vector3.Distance(muzzle.position, GetAimPoint());
+
+        float lifetime = Mathf.Max(5f, distanceToTarget / speed + 2f);
 
         shot.Initialize(gameObject, direction * speed, stats.BulletDamage * damageMultiplier, stats.UseGravity, lifetime);
     }
@@ -327,7 +422,7 @@ public class EnemyCombat : MonoBehaviour
         // Consume this release so it cannot fire the burst twice.
         waitingForAttackRelease = false;
 
-        if (!IsValidTarget(target) || muzzle == null || projectilePrefab == null)
+        if (!IsValidTarget(shootTarget) || muzzle == null || projectilePrefab == null)
         {
             cooldownRemaining = burstCooldown;
             return;
@@ -338,7 +433,6 @@ public class EnemyCombat : MonoBehaviour
             int count = Mathf.Max(1, stats.BulletAmount);
 
             Vector3 forward = GetAimPoint() - muzzle.position;
-            forward.y = 0f;
 
             if (forward.sqrMagnitude < 0.0001f)
                 forward = transform.forward;
@@ -424,5 +518,136 @@ public class EnemyCombat : MonoBehaviour
         hitAnimationStartFrame = Time.frameCount;
 
         PlayAnimation(stats.HitAnimation, true);
+    }
+
+    private bool FaceShootTarget()
+    {
+        Vector3 direction = GetAimPoint() - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.0001f)
+            return true;
+
+        Quaternion desiredRotation = Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredRotation, 360f * Time.deltaTime);
+
+        return Quaternion.Angle(transform.rotation, desiredRotation) <= 10f;
+    }
+
+    private bool HandlePlayerMovement()
+    {
+        if (!agent.enabled || !agent.isOnNavMesh)
+            return false;
+
+        float distanceToPlayer = IsValidTarget(player) ? Vector3.Distance(transform.position, player.position) : Mathf.Infinity;
+
+        // A small buffer prevents rapid switching at the range boundary.
+        float reactionRange = playerMovementRange + (reactingToPlayer ? 1f : 0f);
+
+        if (distanceToPlayer > reactionRange)
+        {
+            if (reactingToPlayer)
+                nextPathUpdate = 0f;
+
+            reactingToPlayer = false;
+            return false;
+        }
+
+        if (!reactingToPlayer)
+        {
+            reactingToPlayer = true;
+            nextPathUpdate = 0f;
+        }
+
+        if (Time.time < nextPathUpdate)
+            return true;
+
+        nextPathUpdate = Time.time + 0.5f;
+
+        if (movementStyle == EnemyMovementStyle.ChasePlayer)
+        {
+            if (!TryMoveToPosition(player.position, chaseStoppingDistance, false))
+            {
+                StopMoving();
+            }
+
+            return true;
+        }
+
+        Vector3 away = transform.position - player.position;
+        away.y = 0f;
+
+        if (away.sqrMagnitude < 0.001f)
+            away = -transform.forward;
+
+        away.Normalize();
+
+        // Try directly away, then two alternative directions.
+        foreach (float angle in new[] { 0f, 60f, -60f })
+        {
+            Vector3 direction = Quaternion.AngleAxis(angle, Vector3.up) * away;
+
+            Vector3 destination = transform.position + direction * retreatStepDistance;
+
+            if (TryMoveToPosition(destination, 0.2f, true))
+                return true;
+        }
+
+        // No suitable retreat route: stay here and keep attacking.
+        StopMoving();
+        return true;
+    }
+
+    private bool TryMoveToPosition(Vector3 destination, float stoppingDistance, bool retreat)
+    {
+        NavMeshQueryFilter filter = new NavMeshQueryFilter
+        {
+            agentTypeID = agent.agentTypeID,
+            areaMask = agent.areaMask
+        };
+
+        if (!NavMesh.SamplePosition(destination, out NavMeshHit hit, 1f, filter))
+        {
+            return false;
+        }
+
+        if (retreat)
+        {
+            float currentDistance = Vector3.Distance(transform.position, player.position);
+
+            float destinationDistance = Vector3.Distance(hit.position, player.position);
+
+            if (destinationDistance <= currentDistance + 0.25f)
+                return false;
+        }
+
+        NavMeshPath path = new NavMeshPath();
+
+        if (!agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete)
+        {
+            return false;
+        }
+
+        if (retreat)
+        {
+            float length = 0f;
+            Vector3[] corners = path.corners;
+
+            for (int i = 1; i < corners.Length; i++)
+                length += Vector3.Distance(corners[i - 1], corners[i]);
+
+            // Reject a long detour to a retreat point across a gap.
+            if (length > retreatStepDistance * 2f)
+                return false;
+        }
+
+        agent.stoppingDistance = stoppingDistance;
+
+        if (!agent.SetPath(path))
+            return false;
+
+        agent.isStopped = false;
+        return true;
     }
 }
