@@ -44,6 +44,13 @@ public class ScreenManager : MonoBehaviour
         victoryScreen.SetActive(true);
     }
 
+    public void ActivateDefeat()
+    {
+        MenuMouseMode = true;
+        mouseControls.MouseOnScreen = true;
+        defeatScreen.SetActive(true);
+    }
+
     public void ReloadCurrentScene()
     {
         // Reloads the active scene using its build index
