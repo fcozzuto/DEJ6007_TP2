@@ -1,0 +1,80 @@
+using UnityEngine;
+
+[RequireComponent(typeof(AudioSource))]
+public class CharacterAudio : MonoBehaviour
+{
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private AudioClip movementSound;
+    [SerializeField] private AudioClip dashSound;
+    [SerializeField, Range(0f, 1f)] private float hurtVolume = 0.5f;
+    [SerializeField, Range(0f, 1f)] private float movementVolume = 0.15f;
+    [SerializeField, Range(0f, 1f)] private float dashVolume = 0.4f;
+    [SerializeField, Min(0.05f)] private float hurtSoundCooldown = 0.35f;
+    [SerializeField, Min(0.1f)] private float distancePerMovementSound = 1.5f;
+    [SerializeField, Min(1f)] private float movementAudibleDistance = 15f;
+
+    private AudioSource source;
+    private HealthManager health;
+    private CharacterController controller;
+    private PlayerDash dash;
+    private EnemyFreeze freeze;
+    private Vector3 previousPosition;
+    private float accumulatedDistance;
+    private float nextHurtTime;
+
+    private void Awake()
+    {
+        source = GetComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.loop = false;
+        source.ignoreListenerPause = false;
+        health = GetComponent<HealthManager>();
+        controller = GetComponent<CharacterController>();
+        dash = GetComponent<PlayerDash>();
+        freeze = GetComponent<EnemyFreeze>();
+        previousPosition = transform.position;
+    }
+
+    private void LateUpdate()
+    {
+        Vector3 movement = transform.position - previousPosition;
+        previousPosition = transform.position;
+        movement.y = 0f;
+        float distance = movement.magnitude;
+
+        if ((health != null && health.CurrentHP <= 0f) || (controller != null && !controller.isGrounded) || (dash != null && dash.IsDashing) || (freeze != null && freeze.IsFrozen) || distance > 3f)
+        {
+            accumulatedDistance = 0f;
+            return;
+        }
+
+        accumulatedDistance += distance;
+        if (accumulatedDistance < distancePerMovementSound)
+            return;
+
+        accumulatedDistance = 0f;
+        Camera listenerCamera = Camera.main;
+        if (listenerCamera != null && Vector3.Distance(transform.position, listenerCamera.transform.position) > movementAudibleDistance)
+        {
+            return;
+        }
+
+        if (movementSound != null)
+            source.PlayOneShot(movementSound, movementVolume);
+    }
+
+    public void PlayHurt()
+    {
+        if (hurtSound == null || Time.time < nextHurtTime)
+            return;
+
+        nextHurtTime = Time.time + hurtSoundCooldown;
+        source.PlayOneShot(hurtSound, hurtVolume);
+    }
+
+    public void PlayDash()
+    {
+        if (dashSound != null)
+            source.PlayOneShot(dashSound, dashVolume);
+    }
+}

@@ -148,6 +148,11 @@ public class GunControls : MonoBehaviour
             // Curved shots need time to complete their flight
             float lifetime = equipedGun.UseGravity ? 8f : equipedGun.GunRange / equipedGun.ProjectileSpeed;
 
+            PlayerProjectile projectile = bullet.GetComponent<PlayerProjectile>();
+            if (projectile != null)
+                projectile.Initialize(equipedGun.BulletDamage, lifetime);
+
+
             Destroy(bullet.gameObject, lifetime);
 
             // This marks the target, not the curved flight path

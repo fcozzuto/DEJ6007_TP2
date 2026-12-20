@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 8512771003653525002}
   - component: {fileID: -8673247425229370643}
   - component: {fileID: -7318456441539039650}
+  - component: {fileID: 8995040367868381356}
+  - component: {fileID: 4032191713056779020}
   m_Layer: 6
   m_Name: TennisBullet
   m_TagString: PlayerBullet
@@ -101,7 +103,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7679904305100710220}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b99435a617f6c234092e9a4b02954118, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -149,12 +151,49 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7679904305100710220}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d0d459db251a074aaf4ee87050f7acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   destroyBulletTimer: 3
+  bulletEffect: {fileID: 0}
+--- !u!114 &8995040367868381356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7679904305100710220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8db572fa6838715418796c82145c064b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
+  impactMode: 1
+  repeatHitInterval: 0.15
+  cloudRadius: 2
+  cloudDamagePerTick: 4
+  cloudTickInterval: 0.5
+  cloudLoop: {fileID: 0}
+  cloudLoopVolume: 0.05
+--- !u!114 &4032191713056779020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7679904305100710220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00317640fa357a04da7466a58d67877d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileImpactAudio
+  impactSound: {fileID: 8300000, guid: b8b0fbd1975b8a545bf0c86dfc2e338e, type: 3}
+  volume: 0.3
+  minDistance: 8
+  maxDistance: 40
+  minimumImpactInterval: 0.08
 --- !u!1001 &5760496201670360453
 PrefabInstance:
   m_ObjectHideFlags: 0

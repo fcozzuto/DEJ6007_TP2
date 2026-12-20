@@ -1564,6 +1564,8 @@ GameObject:
   - component: {fileID: 2753175507651776631}
   - component: {fileID: 4389469193785717010}
   - component: {fileID: 1258195098289049201}
+  - component: {fileID: 4020072806726597542}
+  - component: {fileID: 746003824327618981}
   m_Layer: 0
   m_Name: BlueSlime
   m_TagString: Untagged
@@ -1669,6 +1671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   max_HP: 40
   HealthDisplay: {fileID: 4872529816238361694}
+  receivePlayerBulletDamage: 1
 --- !u!195 &8752216887422389665
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1756,6 +1759,124 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!82 &4020072806726597542
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823828909011901912}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 4
+  MaxDistance: 25
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &746003824327618981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823828909011901912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d453e8d292479f4e8e3ce3acff96ff2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAudio
+  hurtSound: {fileID: 8300000, guid: 76c30ea8c0014e7489322e6f9b9b265e, type: 3}
+  movementSound: {fileID: 8300000, guid: 858abe13f784cff45a1959f17ab75091, type: 3}
+  dashSound: {fileID: 0}
+  hurtVolume: 0.5
+  movementVolume: 0.1
+  dashVolume: 0.4
+  hurtSoundCooldown: 0.35
+  distancePerMovementSound: 1.5
+  movementAudibleDistance: 15
 --- !u!1 &6933038076415810744
 GameObject:
   m_ObjectHideFlags: 0
@@ -2124,7 +2245,6 @@ MonoBehaviour:
   normalBorderColor: {r: 0.2, g: 0.22, b: 0.25, a: 1}
   rotation_speed: 100
   death_timer: 1
-  weaponPickupPrefab: {fileID: 0}
 --- !u!223 &6930273624055280257
 Canvas:
   m_ObjectHideFlags: 0

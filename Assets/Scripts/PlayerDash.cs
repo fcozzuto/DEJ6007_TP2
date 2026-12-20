@@ -34,6 +34,8 @@ public class PlayerDash : MonoBehaviour
         dashDirection = direction.normalized;
         dashEndTime = Time.time + dashDuration;
         nextDashTime = Time.time + dashCooldown;
+        if (TryGetComponent(out CharacterAudio characterAudio))
+            characterAudio.PlayDash();
     }
 
     private void OnDisable()

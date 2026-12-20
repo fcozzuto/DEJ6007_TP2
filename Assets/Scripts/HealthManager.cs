@@ -20,12 +20,14 @@ public class HealthManager : MonoBehaviour
             HealthDisplay.SetHealth(current_HP, max_HP);
     }
 
-    public void InflictDamage(float damage)
+    public void InflictDamage(float damage, bool playHitReaction = true)
     {
         if (damage <= 0f || current_HP <= 0f)
             return;
 
         current_HP = Mathf.Max(0f, current_HP - damage);
+        if (TryGetComponent(out CharacterAudio characterAudio))
+            characterAudio.PlayHurt();
 
         if (HealthDisplay != null)
             HealthDisplay.SetHealth(current_HP, max_HP);
@@ -40,13 +42,16 @@ public class HealthManager : MonoBehaviour
         }
 
         // Only objects with EnemyCombat receive this reaction.
-        if (TryGetComponent(out EnemyCombat enemy))
+        if (playHitReaction && TryGetComponent(out EnemyCombat enemy))
             enemy.PlayHitAnimation();
     }
 
     private void OnTriggerEnter(Collider collision)
     {
         if (!receivePlayerBulletDamage)
+            return;
+
+        if (collision.GetComponentInParent<PlayerProjectile>() != null)
             return;
 
         if (collision.gameObject.tag == "PlayerBullet")

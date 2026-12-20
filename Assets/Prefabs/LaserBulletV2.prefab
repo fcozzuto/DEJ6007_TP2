@@ -102,6 +102,8 @@ GameObject:
   - component: {fileID: 2083782412785571700}
   - component: {fileID: 8889039980445452770}
   - component: {fileID: 8608274611822974251}
+  - component: {fileID: 8702357832529113463}
+  - component: {fileID: 7088112987647643765}
   m_Layer: 6
   m_Name: LaserBulletV2
   m_TagString: PlayerBullet
@@ -182,9 +184,46 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1530159417194313618}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d0d459db251a074aaf4ee87050f7acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyBullet
   destroyBulletTimer: 3
+  bulletEffect: {fileID: 0}
+--- !u!114 &8702357832529113463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530159417194313618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8db572fa6838715418796c82145c064b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
+  impactMode: 0
+  repeatHitInterval: 0.15
+  cloudRadius: 2
+  cloudDamagePerTick: 4
+  cloudTickInterval: 0.5
+  cloudLoop: {fileID: 0}
+  cloudLoopVolume: 0.05
+--- !u!114 &7088112987647643765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530159417194313618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00317640fa357a04da7466a58d67877d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileImpactAudio
+  impactSound: {fileID: 8300000, guid: 82b15e3e93a48a6499ba7d89a0bfb1bf, type: 3}
+  volume: 0.35
+  minDistance: 8
+  maxDistance: 40
+  minimumImpactInterval: 0.08

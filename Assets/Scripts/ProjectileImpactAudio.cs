@@ -1,52 +1,32 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ProjectileImpactAudio : MonoBehaviour
 {
     [SerializeField] private AudioClip impactSound;
-
     [SerializeField, Range(0f, 1f)] private float volume = 0.6f;
-
     [SerializeField, Min(0.01f)] private float minDistance = 8f;
-
     [SerializeField, Min(0.01f)] private float maxDistance = 40f;
+    [SerializeField, Min(0.01f)] private float minimumImpactInterval = 0.08f;
 
-    private bool hasPlayed;
+    private float nextImpactTime;
+    private const int MaximumImpactVoices = 8;
+    private static readonly List<AudioSource> activeSources = new List<AudioSource>();
 
-    private void OnCollisionEnter(Collision collision)
+    public void PlayImpact(Vector3 position)
     {
-        Vector3 position = collision.contactCount > 0 ? collision.GetContact(0).point : transform.position;
-
-        PlayImpact(collision.collider, position);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        PlayImpact(other, transform.position);
-    }
-
-    private void PlayImpact(Collider other, Vector3 position)
-    {
-        if (hasPlayed || impactSound == null)
+        if (impactSound == null || Time.time < nextImpactTime)
             return;
 
-        // Ignore the player and other projectiles.
-        if (other.GetComponentInParent<PlayerMovement>() != null || other.GetComponentInParent<EnemyProjectile>() != null || other.gameObject.layer == gameObject.layer)
-        {
-            return;
-        }
+        nextImpactTime = Time.time + minimumImpactInterval;
+        activeSources.RemoveAll(voice => voice == null || !voice.isPlaying);
 
-        // Enemy hitboxes count; unrelated trigger volumes do not.
-        if (other.isTrigger && other.GetComponentInParent<EnemyCombat>() == null)
-        {
+        // Many gumballs may hit together. Limit audio voices, not gameplay hits.
+        if (activeSources.Count >= MaximumImpactVoices)
             return;
-        }
-
-        hasPlayed = true;
 
         GameObject soundObject = new GameObject("Projectile Impact Audio");
-
         soundObject.transform.position = position;
-
         AudioSource source = soundObject.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.clip = impactSound;
@@ -57,9 +37,8 @@ public class ProjectileImpactAudio : MonoBehaviour
         source.maxDistance = Mathf.Max(minDistance + 0.01f, maxDistance);
         source.dopplerLevel = 0f;
         source.ignoreListenerPause = false;
-
         source.Play();
-
+        activeSources.Add(source);
         Destroy(soundObject, impactSound.length);
     }
 }

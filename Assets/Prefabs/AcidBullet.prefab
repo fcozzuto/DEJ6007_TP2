@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 8512771003653525002}
   - component: {fileID: -8673247425229370643}
   - component: {fileID: -7318456441539039650}
+  - component: {fileID: 7377876177293439563}
+  - component: {fileID: 925219779932370946}
   m_Layer: 6
   m_Name: AcidBullet
   m_TagString: PlayerBullet
@@ -148,9 +150,46 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7679904305100710220}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d0d459db251a074aaf4ee87050f7acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   destroyBulletTimer: 3
+  bulletEffect: {fileID: 0}
+--- !u!114 &7377876177293439563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7679904305100710220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00317640fa357a04da7466a58d67877d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileImpactAudio
+  impactSound: {fileID: 8300000, guid: 312b8053a9ed71b499e5a3b431f16293, type: 3}
+  volume: 0.3
+  minDistance: 8
+  maxDistance: 40
+  minimumImpactInterval: 0.08
+--- !u!114 &925219779932370946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7679904305100710220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8db572fa6838715418796c82145c064b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
+  impactMode: 3
+  repeatHitInterval: 0.15
+  cloudRadius: 2
+  cloudDamagePerTick: 4
+  cloudTickInterval: 0.5
+  cloudLoop: {fileID: 8300000, guid: f98e9756828c86f4fa807aa73da0aec9, type: 3}
+  cloudLoopVolume: 0.05
