@@ -79,7 +79,7 @@ public class MonsterInitializer : MonoBehaviour
 
         Debug.Log("All 5 waves cleared!", this);
 
-        // Later: activate the Victory screen here.
+        // SAM: activate the Victory screen here.
     }
 
     private bool PrepareWaves()
