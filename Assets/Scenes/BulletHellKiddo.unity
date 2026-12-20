@@ -10197,7 +10197,6 @@ Transform:
   - {fileID: 223971116}
   - {fileID: 1971653241}
   - {fileID: 529840488}
-  - {fileID: 1558369903}
   - {fileID: 1305298617}
   - {fileID: 1677001022}
   m_Father: {fileID: 0}
@@ -15294,7 +15293,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1044578393}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1558369904
 MonoBehaviour:
@@ -15308,6 +15307,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 814005f3269f7db408e23947019cd5e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterInitializer
+  batchesPerWave: 3
+  batchDelay: 5
   portal1: {fileID: 711944455}
   portal2: {fileID: 391472978}
   portal3: {fileID: 164214397}
@@ -20883,6 +20884,7 @@ SceneRoots:
   - {fileID: 572236044}
   - {fileID: 791596080}
   - {fileID: 741344761}
+  - {fileID: 1558369903}
   - {fileID: 2019142754}
   - {fileID: 2005667604}
   - {fileID: 1695463020}

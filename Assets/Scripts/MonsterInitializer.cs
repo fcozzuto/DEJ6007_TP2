@@ -7,6 +7,10 @@ public class MonsterInitializer : MonoBehaviour
 {
     private const int WaveCount = 5;
 
+    [Header("Wave reinforcements")]
+    [SerializeField, Min(1)] private int batchesPerWave = 2;
+    [SerializeField, Min(0f)] private float batchDelay = 3f;
+
     [System.Serializable]
     private class WaveSettings
     {
@@ -63,13 +67,36 @@ public class MonsterInitializer : MonoBehaviour
             WaveSettings wave = waves[waveIndex];
             int waveNumber = waveIndex + 1;
 
-            if (!SpawnWave(wave, waveNumber))
-                yield break;
+            currentEnemies.Clear();
 
-            Debug.Log($"Wave {waveNumber}/{WaveCount} started: " + $"{wave.blueSlimes} BlueSlime, {wave.starfish} StarFish.", this);
+            for (int batchIndex = 0; batchIndex < batchesPerWave; batchIndex++)
+            {
+                // Wait before spawning each reinforcement batch.
+                if (batchIndex > 0)
+                {
+                    float remaining = batchDelay;
 
-            // HealthManager sets the new enemies' HP in Start().
-            yield return null;
+                    while (remaining > 0f)
+                    {
+                        if (CheckForDefeat())
+                            yield break;
+
+                        remaining -= Time.deltaTime;
+                        yield return null;
+                    }
+                }
+
+                if (CheckForDefeat())
+                    yield break;
+
+                if (!SpawnWave(wave, waveNumber))
+                    yield break;
+
+                Debug.Log($"Wave {waveNumber}/{WaveCount}, " + $"batch {batchIndex + 1}/{batchesPerWave}: " + $"{wave.blueSlimes} BlueSlime, {wave.starfish} StarFish.",this);
+
+                // Let the newly spawned enemies initialize their HP.
+                yield return null;
+            }
 
             // Wait for the wave to end, checking defeat every frame.
             while (true)
@@ -191,8 +218,6 @@ public class MonsterInitializer : MonoBehaviour
 
     private bool SpawnWave(WaveSettings wave, int waveNumber)
     {
-        currentEnemies.Clear();
-
         List<GameObject> availablePortals = new List<GameObject>(spawnPoints);
 
         // Shuffle the portals so each enemy gets a different one.
