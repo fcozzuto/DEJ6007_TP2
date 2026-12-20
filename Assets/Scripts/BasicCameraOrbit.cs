@@ -4,12 +4,7 @@ using UnityEngine.InputSystem;
 public class BasicCameraOrbit : MonoBehaviour
 {
     [SerializeField] private float mouseSensitivity = 0.30f;
-
-    private void Start()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
+    public bool MouseOnScreen;
 
     private void Update()
     {
@@ -18,8 +13,7 @@ public class BasicCameraOrbit : MonoBehaviour
         // Release the mouse to be able to interact with Unity
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            MouseOnScreen = true;
         }
 
         Mouse mouse = Mouse.current;
@@ -27,18 +21,15 @@ public class BasicCameraOrbit : MonoBehaviour
         if (mouse == null)
             return;
 
-        // Click to resume mouse-look after releasing the cursor
-        if (Cursor.lockState != CursorLockMode.Locked)
+        if (!MouseOnScreen)
         {
-            if (mouse.leftButton.wasPressedThisFrame)
-            {
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
-            }
-            else
-            {
-                return;
-            }
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         Vector2 mouseMovement = mouse.delta.ReadValue();
@@ -56,9 +47,9 @@ public class BasicCameraOrbit : MonoBehaviour
         );
     }
 
-    private void OnDisable()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-    }
+    //private void OnDisable()
+    //{
+    //    Cursor.lockState = CursorLockMode.None;
+    //    Cursor.visible = true;
+    //}
 }

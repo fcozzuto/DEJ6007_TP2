@@ -42,10 +42,10 @@ public class MonsterInitializer : MonoBehaviour
     [SerializeField] private WaveSettings[] waves =
     {
         new WaveSettings { blueSlimes = 2, starfish = 0 },
-        new WaveSettings { blueSlimes = 2, starfish = 1 },
-        new WaveSettings { blueSlimes = 3, starfish = 1 },
-        new WaveSettings { blueSlimes = 3, starfish = 2 },
-        new WaveSettings { blueSlimes = 4, starfish = 2 }
+        //new WaveSettings { blueSlimes = 2, starfish = 1 },
+        //new WaveSettings { blueSlimes = 3, starfish = 1 },
+        //new WaveSettings { blueSlimes = 3, starfish = 2 },
+        //new WaveSettings { blueSlimes = 4, starfish = 2 }
     };
 
     private readonly List<GameObject> spawnPoints = new List<GameObject>();
@@ -53,6 +53,7 @@ public class MonsterInitializer : MonoBehaviour
     private readonly List<HealthManager> currentEnemies = new List<HealthManager>();
 
     private Transform[] crystalTargets;
+    public ScreenManager screenManager;
 
     private IEnumerator Start()
     {
@@ -128,6 +129,7 @@ public class MonsterInitializer : MonoBehaviour
             waveHUD.HideAnnouncement();
 
         // SAM: activate the Victory screen here.
+        screenManager.ActivateVictory();
     }
 
     private bool CheckForDefeat()
@@ -150,6 +152,7 @@ public class MonsterInitializer : MonoBehaviour
             waveHUD.HideAnnouncement();
 
         // SAM: Activate Game Over screen here
+        screenManager.ActivateVictory();
 
         return true;
     }
