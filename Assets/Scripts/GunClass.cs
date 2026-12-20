@@ -50,16 +50,16 @@ public class GunClass
         }
     },
     {
-        "Tennis", new GunClass("Tennis", 3, 0.2f, 20, 5, 3)
+        "Tennis", new GunClass("Tennis", 3, 0.2f, 20, 5, 4)
         {
             UseGravity = true,
             ShootAnimation = "TennisShot"
         }
     },
     {
-        "Gumball", new GunClass("Gumball", 20, 0.01f, 30, 5, 1)
+        "Gumball", new GunClass("Gumball", 50, 0.005f, 30, 5, 3)
         {
-            ProjectileSpeed = 40f,
+            ProjectileSpeed = 10f,
             //ShootAnimation = "GumballShot"
             ShootAnimation = "RotatingShot",
             SpreadAngle = 180f
@@ -73,7 +73,7 @@ public class GunClass
         }
     },
     {
-        "Acid", new GunClass("Acid", 5, 0f, 8, 40, 4)
+        "Acid", new GunClass("Acid", 5, 0f, 8, 40, 6)
         {
             UseGravity = true,
             HighArc = true,
