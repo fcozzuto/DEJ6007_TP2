@@ -20,6 +20,13 @@ public class MonsterHealthBar : HealthDisplay
     [SerializeField] private GameObject weaponPickupPrefab;
 
     private bool hasDied;
+    private Canvas healthCanvas;
+
+    private void Awake()
+    {
+        healthCanvas = GetComponent<Canvas>();
+        healthCanvas.enabled = false;
+    }
 
     void Update()
     {
@@ -55,6 +62,9 @@ public class MonsterHealthBar : HealthDisplay
     public override void SetHealth(float current, float maximum)
     {
         healthFill = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
+
+        if (current > 0f && current < maximum)
+            healthCanvas.enabled = true;
     }
 
     public override void Die()
