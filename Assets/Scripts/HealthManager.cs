@@ -9,11 +9,15 @@ public class HealthManager : MonoBehaviour
     public HealthDisplay HealthDisplay;
     public GunClass GunUsed;
     private string strTEST;
+    [SerializeField] private bool receivePlayerBulletDamage = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         current_HP = max_HP;
+
+        if (HealthDisplay != null)
+            HealthDisplay.SetHealth(current_HP, max_HP);
     }
 
     public void InflictDamage(float damage)
@@ -42,6 +46,9 @@ public class HealthManager : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
+        if (!receivePlayerBulletDamage)
+            return;
+
         if (collision.gameObject.tag == "PlayerBullet")
         {
             foreach (var key in GunClass.GunDictionary.Keys)

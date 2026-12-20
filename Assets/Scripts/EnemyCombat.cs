@@ -316,7 +316,7 @@ public class EnemyCombat : MonoBehaviour
 
         float lifetime = Mathf.Max(5f, distanceToTarget / speed + 2f);
 
-        shot.Initialize(gameObject, direction * speed, stats.BulletDamage * damageMultiplier, stats.UseGravity, lifetime);
+        shot.Initialize(gameObject, direction * speed, stats.BulletDamage * damageMultiplier, stats.UseGravity, lifetime, stats.MonsterDetectionRange);
     }
 
     private void PlayAnimation(string stateName, bool restart = false)

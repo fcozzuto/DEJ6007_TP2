@@ -6,11 +6,15 @@ public class EnemyProjectile : MonoBehaviour
     private Transform owner;
     private float damage;
     private bool spent;
+    private Vector3 firingPosition;
+    private float crystalDamageRange;
 
-    public void Initialize(GameObject source, Vector3 velocity, float shotDamage, bool useGravity, float lifetime)
+    public void Initialize(GameObject source, Vector3 velocity, float shotDamage, bool useGravity, float lifetime, float crystalAttackRange)
     {
         owner = source.transform;
         damage = shotDamage;
+        firingPosition = source.transform.position;
+        crystalDamageRange = Mathf.Max(0f, crystalAttackRange);
 
         Collider ownCollider = GetComponent<Collider>();
 
@@ -51,6 +55,20 @@ public class EnemyProjectile : MonoBehaviour
         if (receiver != null)
         {
             spent = true;
+
+            if (receiver.GetComponent<CrystalHealthDisplay>() != null)
+            {
+                Vector3 offset = receiver.transform.position - firingPosition;
+
+                // Match EnemyCombat's horizontal crystal range check.
+                offset.y = 0f;
+
+                if (offset.sqrMagnitude > crystalDamageRange * crystalDamageRange)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+            }
 
             PlayerShield shield = receiver.GetComponent<PlayerShield>();
 

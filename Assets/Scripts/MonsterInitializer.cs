@@ -57,6 +57,9 @@ public class MonsterInitializer : MonoBehaviour
 
         for (int waveIndex = 0; waveIndex < WaveCount; waveIndex++)
         {
+            if (CheckForDefeat())
+                yield break;
+
             WaveSettings wave = waves[waveIndex];
             int waveNumber = waveIndex + 1;
 
@@ -68,9 +71,18 @@ public class MonsterInitializer : MonoBehaviour
             // HealthManager sets the new enemies' HP in Start().
             yield return null;
 
-            // Wait until every enemy from this wave is dead or destroyed.
-            while (currentEnemies.Exists(enemy => enemy != null && enemy.CurrentHP > 0f))
+            // Wait for the wave to end, checking defeat every frame.
+            while (true)
             {
+                // Check defeat before deciding whether the wave was cleared.
+                if (CheckForDefeat())
+                    yield break;
+
+                bool enemiesAlive = currentEnemies.Exists(enemy => enemy != null && enemy.CurrentHP > 0f);
+
+                if (!enemiesAlive)
+                    break;
+
                 yield return null;
             }
 
@@ -80,6 +92,27 @@ public class MonsterInitializer : MonoBehaviour
         Debug.Log("All 5 waves cleared!", this);
 
         // SAM: activate the Victory screen here.
+    }
+
+    private bool CheckForDefeat()
+    {
+        foreach (Transform crystal in crystalTargets)
+        {
+            if (crystal == null)
+                continue;
+
+            HealthManager health = crystal.GetComponent<HealthManager>();
+
+            // One surviving crystal means the game continues.
+            if (health != null && health.CurrentHP > 0f)
+                return false;
+        }
+
+        Debug.Log("All crystals destroyed. Game Over!", this);
+
+        // SAM: Activate Game Over screen here
+
+        return true;
     }
 
     private bool PrepareWaves()
