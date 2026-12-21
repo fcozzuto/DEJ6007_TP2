@@ -11,6 +11,10 @@ public class GrabbableObject : MonoBehaviour
     [SerializeField] private float lostBelowY = -20f;
     [SerializeField] private float currentHP;
 
+    [Header("Break visual")]
+    [SerializeField] private GameObject brokenVisualTemplate;
+    [SerializeField, Min(0.1f)] private float brokenVisualLifetime = 3f;
+
     public event Action Broken;
 
     public bool CanBeGrabbed => !broken && !isHeld && !isThrown;
@@ -28,10 +32,13 @@ public class GrabbableObject : MonoBehaviour
 
     private readonly Dictionary<int, float> nextContactTimes = new Dictionary<int, float>();
 
+    private int waterLayer;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         hitbox = GetComponent<BoxCollider>();
+        waterLayer = LayerMask.NameToLayer("Water");
 
         originalConstraints = body.constraints;
         currentHP = maxHP;
@@ -101,14 +108,24 @@ public class GrabbableObject : MonoBehaviour
 
     private void HandleContact(Collider other)
     {
-        if (broken || isHeld || IsIgnoredContact(other))
+        if (broken)
+            return;
+
+        // Water breaks the object even while it is being carried.
+        if (other.gameObject.layer == waterLayer)
+        {
+            BreakObject();
+            return;
+        }
+
+        if (isHeld || IsIgnoredContact(other))
             return;
 
         EnemyCombat enemy = other.GetComponentInParent<EnemyCombat>();
 
         if (isThrown)
         {
-            // Ordinary trigger volumes do not count as impacts.
+            // Other ordinary trigger volumes do not count as impacts.
             if (other.isTrigger && enemy == null)
                 return;
 
@@ -178,6 +195,16 @@ public class GrabbableObject : MonoBehaviour
         broken = true;
         currentHP = 0f;
         hitbox.enabled = false;
+
+        if (brokenVisualTemplate != null)
+        {
+            GameObject pieces = Instantiate(brokenVisualTemplate, transform.position, transform.rotation);
+
+            pieces.transform.localScale = Vector3.Scale(brokenVisualTemplate.transform.localScale, transform.lossyScale);
+
+            pieces.SetActive(true);
+            Destroy(pieces, brokenVisualLifetime);
+        }
 
         Broken?.Invoke();
         Destroy(gameObject);

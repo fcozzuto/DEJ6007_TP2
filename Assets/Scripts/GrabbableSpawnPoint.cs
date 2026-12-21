@@ -3,8 +3,8 @@ using UnityEngine;
 public class GrabbableSpawnPoint : MonoBehaviour
 {
     [SerializeField] private GrabbableObject objectPrefab;
-    [SerializeField, Min(0f)] private float respawnDelay = 20f;
-    [SerializeField, Min(0.1f)] private float clearanceRadius = 0.75f;
+    [SerializeField, Min(0f)] private float respawnDelay = 5f;
+    [SerializeField, Min(0.1f)] private float clearanceRadius = 1f;
 
     private GrabbableObject currentObject;
     private float nextSpawnTime;

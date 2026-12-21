@@ -14,7 +14,7 @@ public class ObjectGrabber : MonoBehaviour
     [SerializeField]
     private LayerMask interactionLayers = Physics.DefaultRaycastLayers;
 
-    [SerializeField, Min(0.1f)] private float pickupRange = 3f;
+    [SerializeField, Min(0.1f)] private float pickupRange = 5f;
 
     [Header("Carrying")]
     [SerializeField, Min(0.1f)] private float holdDistance = 2f;
@@ -23,7 +23,7 @@ public class ObjectGrabber : MonoBehaviour
     [SerializeField, Min(0.1f)] private float maximumCarryError = 5f;
 
     [Header("Throwing")]
-    [SerializeField, Min(0.1f)] private float throwSpeed = 16f;
+    [SerializeField, Min(0.1f)] private float throwSpeed = 20f;
 
     private CharacterController controller;
     private HealthManager health;
