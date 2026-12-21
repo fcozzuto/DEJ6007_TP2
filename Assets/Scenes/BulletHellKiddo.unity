@@ -2682,6 +2682,7 @@ RectTransform:
   - {fileID: 1785962992}
   - {fileID: 1942200708}
   - {fileID: 311473044}
+  - {fileID: 621319062}
   - {fileID: 1820343245}
   - {fileID: 1020571556}
   m_Father: {fileID: 792506551}
@@ -4669,7 +4670,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5090112317323160399, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5267710346388801832, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
@@ -5966,14 +5967,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 342903179}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40.63, y: 0, z: -20}
+  m_LocalRotation: {x: -0, y: 0.12182878, z: -0, w: 0.99255115}
+  m_LocalPosition: {x: 44.245617, y: 0, z: 0.63175106}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 811445468}
   m_Father: {fileID: 1020233327}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 13.995, z: 0}
 --- !u!114 &342903181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9173,6 +9174,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f0b5e389deab254082473dae555ef68, type: 3}
+--- !u!1 &621319061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 621319062}
+  - component: {fileID: 621319064}
+  - component: {fileID: 621319063}
+  m_Layer: 5
+  m_Name: E
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &621319062
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621319061}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 166809791}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -562.7, y: 46.829}
+  m_SizeDelta: {x: 46.559, y: 54.927}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &621319063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621319061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.98490566, g: 0.70237356, b: 0.005574857, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 590426811, guid: 2c901235a61094d48816f913d1697f1d, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &621319064
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621319061}
+  m_CullTransparentMesh: 1
 --- !u!1001 &628698080
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10114,7 +10190,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MOUSE\t\tMove Camera\nLEFT CLICK\tShoot\nRIGHT CLICK\tShield"
+  m_text: "MOUSE\t\tMove Camera\nLEFT CLICK\tShoot\nRIGHT CLICK\tGrab Barrel"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
   m_sharedMaterial: {fileID: 5847501144347381412, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
@@ -15611,7 +15687,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 630, y: -55.998}
+  m_AnchoredPosition: {x: 642, y: -55.997}
   m_SizeDelta: {x: 148.522, y: 220.552}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1152867126
@@ -25780,7 +25856,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -265.48, y: 218.435}
+  m_AnchoredPosition: {x: -287, y: 274}
   m_SizeDelta: {x: 690.96, y: 263.123}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1822536306
@@ -25804,7 +25880,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "ESC\t\t\tUnlock mouse\nNUMBERS \t\tChange weapon\nWASD\t\tMove\nF\t\t\tUse
-    consumable\nLEFT SHIFT \tDash\t"
+    consumable\nE\t\t\tShield\nLEFT SHIFT \tDash\t\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
   m_sharedMaterial: {fileID: 5847501144347381412, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
@@ -28414,14 +28490,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2091345989}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 42.74, y: 0, z: -20.56}
+  m_LocalRotation: {x: -0, y: 0.12182878, z: -0, w: 0.99255115}
+  m_LocalPosition: {x: 46.15751, y: 0, z: -0.42190742}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1661051057}
   m_Father: {fileID: 1020233327}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 13.995, z: 0}
 --- !u!114 &2091345991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28532,14 +28608,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2109229977}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40.62, y: 0, z: -22.34}
+  m_LocalRotation: {x: -0, y: 0.12182878, z: -0, w: 0.99255115}
+  m_LocalPosition: {x: 43.67, y: 0, z: -1.6363659}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1410243659}
   m_Father: {fileID: 1020233327}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 13.995, z: 0}
 --- !u!114 &2109229979
 MonoBehaviour:
   m_ObjectHideFlags: 0

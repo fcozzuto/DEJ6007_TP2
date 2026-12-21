@@ -70,7 +70,7 @@ public class ObjectGrabber : MonoBehaviour
 
         if (IsHolding)
         {
-            if (!keyboard.eKey.isPressed)
+            if (!Mouse.current.rightButton.isPressed)
             {
                 Release(Vector3.zero);
             }
@@ -82,7 +82,7 @@ public class ObjectGrabber : MonoBehaviour
         }
 
         // A new press is required after throwing or dropping.
-        if (!keyboard.eKey.wasPressedThisFrame)
+        if (!Mouse.current.rightButton.wasPressedThisFrame)
             return;
 
         if (weaponController != null && (weaponController.IsBusy || weaponController.IsBurstRunning))
