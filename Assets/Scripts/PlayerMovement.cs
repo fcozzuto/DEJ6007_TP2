@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
 
     private float speedBoostMultiplier = 1f;
     private float speedBoostEndTime;
+    public bool LockedMvt;
 
     private void Awake()
     {
@@ -34,97 +35,100 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
-        Mouse mouse = Mouse.current;
-
-        if (keyboard == null)
-            return;
-
-        float horizontal = 0f;
-        float vertical = 0f;
-
-        if (keyboard.wKey.isPressed) vertical += 1f;
-        if (keyboard.sKey.isPressed) vertical -= 1f;
-        if (keyboard.dKey.isPressed) horizontal += 1f;
-        if (keyboard.aKey.isPressed) horizontal -= 1f;
-
-
-        Quaternion cameraYaw = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
-
-        Vector3 direction = cameraYaw * new Vector3(horizontal, 0f, vertical);
-
-        direction = Vector3.ClampMagnitude(direction, 1f);
-        
-        if (keyboard.leftShiftKey.wasPressedThisFrame)
+        if (!LockedMvt)
         {
-            playerDash.TryStartDash(direction);
-        }
+            Keyboard keyboard = Keyboard.current;
+            Mouse mouse = Mouse.current;
 
-        if (mouse != null && mouse.rightButton.wasPressedThisFrame)
-        {
-            playerShield.TryActivateShield();
-        }
+            if (keyboard == null)
+                return;
 
-        AnimatorStateInfo currentState = playerAnimator.GetCurrentAnimatorStateInfo(0);
+            float horizontal = 0f;
+            float vertical = 0f;
 
-        // Finish only when both the animation and the burst have ended.
-        if (isShooting && currentState.IsName("Base Layer." + activeShootState) &&
-            currentState.normalizedTime >= 1f && !weaponController.IsBurstRunning)
-        {
-            isShooting = false;
-            weaponController.FinishShot();
-        }
+            if (keyboard.wKey.isPressed) vertical += 1f;
+            if (keyboard.sKey.isPressed) vertical -= 1f;
+            if (keyboard.dKey.isPressed) horizontal += 1f;
+            if (keyboard.aKey.isPressed) horizontal -= 1f;
 
-        // Accept a new click only when the previous firing action is finished.
-        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !isShooting && (consumables == null || !consumables.BlocksGunFire))
-        {
-            activeShootState = weaponController.equipedGun.ShootAnimation;
 
-            isShooting = true;
-            weaponController.BeginShot();
+            Quaternion cameraYaw = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
 
-            playerAnimator.Play("Base Layer." + activeShootState, 0, 0f);
-        }
+            Vector3 direction = cameraYaw * new Vector3(horizontal, 0f, vertical);
 
-        // if no keys are pressed, trigger the idle animation
-        if (!isShooting)
-        {
-            if (horizontal == 0f && vertical == 0f)
+            direction = Vector3.ClampMagnitude(direction, 1f);
+
+            if (keyboard.leftShiftKey.wasPressedThisFrame)
             {
-                playerAnimator.Play("Idle_Battle_SwordAndShield");
+                playerDash.TryStartDash(direction);
             }
-            else if (vertical > 0f)
+
+            if (mouse != null && mouse.rightButton.wasPressedThisFrame)
             {
-                playerAnimator.Play("MoveFWD_Battle_InPlace_SwordAndShield");
+                playerShield.TryActivateShield();
             }
-            else if (vertical < 0f)
+
+            AnimatorStateInfo currentState = playerAnimator.GetCurrentAnimatorStateInfo(0);
+
+            // Finish only when both the animation and the burst have ended.
+            if (isShooting && currentState.IsName("Base Layer." + activeShootState) &&
+                currentState.normalizedTime >= 1f && !weaponController.IsBurstRunning)
             {
-                playerAnimator.Play("MoveBWD_Battle_InPlace_SwordAndShield");
+                isShooting = false;
+                weaponController.FinishShot();
             }
-            else if (horizontal > 0f)
+
+            // Accept a new click only when the previous firing action is finished.
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !isShooting && (consumables == null || !consumables.BlocksGunFire))
             {
-                playerAnimator.Play("MoveRGT_Battle_InPlace_SwordAndShield");
+                activeShootState = weaponController.equipedGun.ShootAnimation;
+
+                isShooting = true;
+                weaponController.BeginShot();
+
+                playerAnimator.Play("Base Layer." + activeShootState, 0, 0f);
             }
-            else if (horizontal < 0f)
+
+            // if no keys are pressed, trigger the idle animation
+            if (!isShooting)
             {
-                playerAnimator.Play("MoveLFT_Battle_InPlace_SwordAndShield");
+                if (horizontal == 0f && vertical == 0f)
+                {
+                    playerAnimator.Play("Idle_Battle_SwordAndShield");
+                }
+                else if (vertical > 0f)
+                {
+                    playerAnimator.Play("MoveFWD_Battle_InPlace_SwordAndShield");
+                }
+                else if (vertical < 0f)
+                {
+                    playerAnimator.Play("MoveBWD_Battle_InPlace_SwordAndShield");
+                }
+                else if (horizontal > 0f)
+                {
+                    playerAnimator.Play("MoveRGT_Battle_InPlace_SwordAndShield");
+                }
+                else if (horizontal < 0f)
+                {
+                    playerAnimator.Play("MoveLFT_Battle_InPlace_SwordAndShield");
+                }
             }
+
+            Vector3 velocity;
+
+            if (playerDash.IsDashing)
+            {
+                velocity = playerDash.Velocity;
+            }
+            else
+            {
+                float multiplier = Time.time < speedBoostEndTime ? speedBoostMultiplier : 1f;
+
+                velocity = direction * moveSpeed * multiplier;
+            }
+
+            controller.SimpleMove(velocity);
         }
-
-        Vector3 velocity;
-
-        if (playerDash.IsDashing)
-        {
-            velocity = playerDash.Velocity;
-        }
-        else
-        {
-            float multiplier = Time.time < speedBoostEndTime ? speedBoostMultiplier : 1f;
-
-            velocity = direction * moveSpeed * multiplier;
-        }
-
-        controller.SimpleMove(velocity);
     }
 
     public void ApplySpeedBoost(float multiplier, float duration)

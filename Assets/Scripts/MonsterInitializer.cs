@@ -129,7 +129,7 @@ public class MonsterInitializer : MonoBehaviour
             waveHUD.HideAnnouncement();
 
         // SAM: activate the Victory screen here.
-        screenManager.ActivateVictory();
+        screenManager.changeMenuPage("Victory");
     }
 
     private bool CheckForDefeat()
@@ -152,7 +152,7 @@ public class MonsterInitializer : MonoBehaviour
             waveHUD.HideAnnouncement();
 
         // SAM: Activate Game Over screen here
-        screenManager.ActivateDefeat();
+        screenManager.changeMenuPage("Defeat");
 
         return true;
     }

@@ -5,6 +5,7 @@ public class BasicCameraOrbit : MonoBehaviour
 {
     [SerializeField] private float mouseSensitivity = 0.30f;
     public bool MouseOnScreen;
+    public bool LockedRotation;
 
     private void Update()
     {
@@ -14,6 +15,7 @@ public class BasicCameraOrbit : MonoBehaviour
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
             MouseOnScreen = true;
+            LockedRotation = true;
         }
 
         Mouse mouse = Mouse.current;
@@ -32,19 +34,22 @@ public class BasicCameraOrbit : MonoBehaviour
             Cursor.visible = true;
         }
 
-        Vector2 mouseMovement = mouse.delta.ReadValue();
+        if (!LockedRotation)
+        {
+            Vector2 mouseMovement = mouse.delta.ReadValue();
 
-        transform.Rotate(
-            Vector3.up,
-            mouseMovement.x * mouseSensitivity,
-            Space.World
-        );
+            transform.Rotate(
+                Vector3.up,
+                mouseMovement.x * mouseSensitivity,
+                Space.World
+            );
 
-        transform.Rotate(
-            Vector3.right,
-            -mouseMovement.y * mouseSensitivity,
-            Space.Self
-        );
+            transform.Rotate(
+                Vector3.right,
+                -mouseMovement.y * mouseSensitivity,
+                Space.Self
+            );
+        }
     }
 
     //private void OnDisable()
