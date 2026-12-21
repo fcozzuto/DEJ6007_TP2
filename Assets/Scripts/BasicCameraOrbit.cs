@@ -1,11 +1,19 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class BasicCameraOrbit : MonoBehaviour
 {
     [SerializeField] private float mouseSensitivity = 0.30f;
     public bool MouseOnScreen;
     public bool LockedRotation;
+    private ScreenManager screenManager;
+    public GameObject screenManagerObject;
+    private void Start()
+    {
+        screenManager = screenManagerObject.GetComponent<ScreenManager>();
+    }
 
     private void Update()
     {
@@ -14,8 +22,8 @@ public class BasicCameraOrbit : MonoBehaviour
         // Release the mouse to be able to interact with Unity
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
-            MouseOnScreen = true;
-            LockedRotation = true;
+            screenManager.changeMenuPage("Pause");
+            screenManager.previousMenuPage = "Pause";
         }
 
         Mouse mouse = Mouse.current;

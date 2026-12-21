@@ -53,10 +53,14 @@ public class MonsterInitializer : MonoBehaviour
     private readonly List<HealthManager> currentEnemies = new List<HealthManager>();
 
     private Transform[] crystalTargets;
-    public ScreenManager screenManager;
+    private ScreenManager screenManager;
+    public GameObject screenManagerObject;
+
 
     private IEnumerator Start()
     {
+        screenManager = screenManagerObject.GetComponent<ScreenManager>();
+
         // Let the existing scene objects finish initializing.
         yield return null;
 
@@ -130,6 +134,7 @@ public class MonsterInitializer : MonoBehaviour
 
         // SAM: activate the Victory screen here.
         screenManager.changeMenuPage("Victory");
+        screenManager.previousMenuPage = "Victory";
     }
 
     private bool CheckForDefeat()

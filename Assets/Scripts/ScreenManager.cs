@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,27 +12,18 @@ public class ScreenManager : MonoBehaviour
     public GameObject mainScreen;
     public GameObject controlsScreen;
     public GameObject enemiesControl;
+    public GameObject pauseScreen;
     public GameObject cameraRig;
     public GameObject player;
     private BasicCameraOrbit mouseControls;
     private PlayerMovement playerMovement;
     private bool menuMouseMode;
-    private string menuPage;
-    private string previousMenuPage;
+    public string previousMenuPage;
     private Dictionary<string, GameObject> MenuPages = new Dictionary<string, GameObject>(){};
     private void Start()
     {
         mouseControls = cameraRig.GetComponent<BasicCameraOrbit>();
         playerMovement = player.GetComponent<PlayerMovement>();
-        //mouseControls.LockedRotation = true;
-        //playerMovement.LockedMvt = true;
-        
-        //mouseControls.MouseOnScreen = false;
-        //menuMouseMode = false;
-
-
-        //menuPage = "Main";
-        //previousMenuPage = "Main";
 
         MenuPages.Add("Main", mainScreen);
         MenuPages.Add("Controls", controlsScreen);
@@ -39,8 +31,10 @@ public class ScreenManager : MonoBehaviour
         MenuPages.Add("Victory", victoryScreen);
         MenuPages.Add("Defeat", defeatScreen);
         MenuPages.Add("Game", enemiesControl);
+        MenuPages.Add("Pause", pauseScreen);
 
         changeMenuPage("Main");
+        previousMenuPage = "Main";
     }
 
     void Update()
@@ -50,35 +44,8 @@ public class ScreenManager : MonoBehaviour
             mouseControls.MouseOnScreen = false;
             mouseControls.LockedRotation = false;
         }
-
-        
-        //if (Keyboard.current.vKey.wasPressedThisFrame)
-        //{
-        //    menuMouseMode = true;
-        //    mouseControls.MouseOnScreen = true;
-        //    victoryScreen.SetActive(true);
-        //    Debug.Log("Screen activation works", this);
-        //}
-        //if (Keyboard.current.bKey.wasPressedThisFrame)
-        //{
-        //    defeatScreen.SetActive(true);
-        //}
-
     }
-    //public void ActivateVictory()
-    //{
-    //    menuMouseMode = true;
-    //    mouseControls.MouseOnScreen = true;
-    //    victoryScreen.SetActive(true);
-    //}
-
-    //public void ActivateDefeat()
-    //{
-    //    menuMouseMode = true;
-    //    mouseControls.MouseOnScreen = true;
-    //    defeatScreen.SetActive(true);
-    //}
-
+    
     public void ReloadCurrentScene()
     {
         // Reloads the active scene using its build index
@@ -93,10 +60,9 @@ public class ScreenManager : MonoBehaviour
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
     }
-
-    public void showCredits()
+    public void returnPreviousPage()
     {
-        creditScreen.SetActive(true);
+        changeMenuPage(previousMenuPage);
     }
 
     public void changeMenuPage(string wantedPage)
@@ -107,6 +73,7 @@ public class ScreenManager : MonoBehaviour
             {
                 if (wantedPage == "Game")
                 {
+                    Time.timeScale = 1.0f;
                     menuMouseMode = false;
                     mouseControls.MouseOnScreen = false;
                     mouseControls.LockedRotation = false;
@@ -114,6 +81,7 @@ public class ScreenManager : MonoBehaviour
                 }
                 else
                 {
+                    Time.timeScale = 0f;
                     menuMouseMode = true;
                     mouseControls.MouseOnScreen = true;
                     mouseControls.LockedRotation = true;
@@ -125,8 +93,13 @@ public class ScreenManager : MonoBehaviour
             }
             else
             {
-                MenuPages.TryGetValue(key, out GameObject notPage);
-                notPage.SetActive(false);
+                
+                if (key != "Game")
+                {
+                    MenuPages.TryGetValue(key, out GameObject notPage);
+                    notPage.SetActive(false);
+                }
+                
             }
         }
     }
