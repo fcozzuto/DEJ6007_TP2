@@ -223,6 +223,21 @@ Creative Commons Attribution 4.0 International (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/
 Playback volume adjusted for the game.
 
+spoon_glass.wav
+estupe
+Crystal hit
+https://freesound.org/people/estupe/sounds/186348/
+
+Glass Break
+unfa
+Crystal piece break
+https://freesound.org/people/unfa/sounds/221528/
+
+bottle break.wav
+DeezSoundzTho
+Crystal destruction
+https://freesound.org/people/DeezSoundzTho/sounds/407431/
+
 
 MUSIC
 

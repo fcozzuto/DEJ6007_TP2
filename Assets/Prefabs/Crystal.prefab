@@ -81,6 +81,15 @@ MonoBehaviour:
     broken: {fileID: 1862310737005244179}
   - intact: {fileID: 3333548633700560044}
     broken: {fileID: 6064883867670247512}
+  hitSound: {fileID: 8300000, guid: f8fe9a0b63692b644825f471b01f3c08, type: 3}
+  pieceBreakSound: {fileID: 8300000, guid: 236aed51018be5a4e946a64d9a82e088, type: 3}
+  destructionSound: {fileID: 8300000, guid: a9c62dcbf2e9dca4ebffcca59a95cf07, type: 3}
+  hitVolume: 0.8
+  pieceBreakVolume: 0.8
+  destructionVolume: 0.8
+  minimumHitInterval: 0.1
+  hitMinDistance: 8
+  hitMaxDistance: 40
 --- !u!1001 &672931746252272569
 PrefabInstance:
   m_ObjectHideFlags: 0
