@@ -97,6 +97,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToiletSeatProjectile
   spinRoot: {fileID: 3893018590501398887}
   spinSpeed: 720
+  freezeSound: {fileID: 8300000, guid: 0a909ecbdca201c40af9f346ae09927b, type: 3}
+  sceneryImpactSound: {fileID: 8300000, guid: 4c40309f3f9151845b0609618ff5ad60, type: 3}
+  freezeVolume: 0.8
+  sceneryImpactVolume: 0.8
+  impactMinDistance: 8
+  impactMaxDistance: 40
 --- !u!1 &5501109910228823170
 GameObject:
   m_ObjectHideFlags: 0

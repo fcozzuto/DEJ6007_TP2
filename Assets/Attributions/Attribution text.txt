@@ -72,7 +72,7 @@ CC0 1.0 Universal
 
 SOUND EFFECTS
 
-All sounds below are distributed under CC0 1.0 Universal.
+Sound effects are distributed under CC0 1.0 Universal unless another license is specified.
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Throw/Swipe
@@ -164,6 +164,64 @@ Slime Jump 2
 qubodup
 StarFish movement
 https://freesound.org/people/qubodup/sounds/751342/
+
+Slime Attack 1
+qubodup
+BlueSlime attack
+https://freesound.org/people/qubodup/sounds/751338/
+
+Slime Death
+qubodup
+BlueSlime death
+https://freesound.org/people/qubodup/sounds/751340/
+
+Swing Woosh
+Jofae
+StarFish attack
+https://freesound.org/people/Jofae/sounds/389590/
+
+Pop 1.ogg
+FourthWoods
+StarFish death
+https://freesound.org/people/FourthWoods/sounds/439184/
+
+male_hurt10.ogg
+micahlg
+Player death
+https://freesound.org/people/micahlg/sounds/413175/
+
+Explosion (Pas).wav
+studiomandragore
+Hammer shockwave
+https://freesound.org/people/studiomandragore/sounds/401628/
+
+Throwing / Whip Effect
+denao270
+Toilet Seat throw
+https://freesound.org/people/denao270/sounds/346373/
+
+Toilet Seat
+gmarchisio
+Toilet Seat imprisonment
+https://freesound.org/people/gmarchisio/sounds/168253/
+
+PlasticImpactB5.wav
+jomse
+Toilet Seat scenery impact
+https://freesound.org/people/jomse/sounds/525105/
+
+PowerUp.wav
+kianda
+Speed Boost activation
+https://freesound.org/people/kianda/sounds/328120/
+
+PotionDrinkLONG.wav
+Jamius
+Healing potion
+https://freesound.org/people/Jamius/sounds/41529/
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Playback volume adjusted for the game.
 
 
 MUSIC

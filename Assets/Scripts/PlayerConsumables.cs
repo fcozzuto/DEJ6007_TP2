@@ -84,6 +84,7 @@ public class PlayerConsumables : MonoBehaviour
         {
             if (seatThrower.Throw(CurrentItem.freezeDuration))
             {
+                PlayUseSound(CurrentItem);
                 ConsumeItem();
                 CancelAim();
             }
@@ -109,7 +110,10 @@ public class PlayerConsumables : MonoBehaviour
 
             case ConsumableType.Healing:
                 if (health != null && health.TryHeal(item.healingAmount))
+                {
+                    PlayUseSound(item);
                     ConsumeItem();
+                }
                 break;
 
             case ConsumableType.SpeedBoost:
@@ -117,6 +121,7 @@ public class PlayerConsumables : MonoBehaviour
                 {
                     movement.ApplySpeedBoost(item.speedMultiplier, item.speedDuration);
 
+                    PlayUseSound(item);
                     ConsumeItem();
                 }
                 break;
@@ -144,6 +149,7 @@ public class PlayerConsumables : MonoBehaviour
         HammerImpactFeedback feedback = Instantiate(hammerFeedbackPrefab, transform.position + Vector3.up * 0.1f, Quaternion.identity);
 
         feedback.Play(item.hammerRadius);
+        PlayUseSound(item);
 
         Collider[] hits = Physics.OverlapSphere(transform.position + Vector3.up, item.hammerRadius, ~0, QueryTriggerInteraction.Ignore);
 
@@ -175,5 +181,14 @@ public class PlayerConsumables : MonoBehaviour
     private void OnDisable()
     {
         CancelAim();
+    }
+
+    private void PlayUseSound(ConsumableData item)
+    {
+        if (item != null &&
+            TryGetComponent(out CharacterAudio characterAudio))
+        {
+            characterAudio.PlayConsumable(item.useSound, item.useVolume);
+        }
     }
 }

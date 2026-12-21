@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConsumableData
   type: 0
   icon: {fileID: 4569043693542570091, guid: 0a2e85433f442244389bc6fb9eaf30f5, type: 3}
+  useSound: {fileID: 8300000, guid: 951e4cae28a5699499d0dcd947c22518, type: 3}
+  useVolume: 0.8
   hammerDamage: 25
   hammerRadius: 10
   freezeDuration: 5

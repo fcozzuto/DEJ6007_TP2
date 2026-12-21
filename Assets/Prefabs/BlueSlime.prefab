@@ -1872,15 +1872,15 @@ MonoBehaviour:
   movementSound: {fileID: 8300000, guid: 858abe13f784cff45a1959f17ab75091, type: 3}
   dashSound: {fileID: 0}
   hurtVolume: 0.5
-  movementVolume: 0.5
+  movementVolume: 0.7
   dashVolume: 0.4
   hurtSoundCooldown: 0.35
   distancePerMovementSound: 1.5
   movementAudibleDistance: 35
   attackSound: {fileID: 8300000, guid: 25be4c8e2c6a4784db9c24e0569b7641, type: 3}
   deathSound: {fileID: 8300000, guid: eed4c4dc8dc97c849b749b3a9836e0b5, type: 3}
-  attackVolume: 0.5
-  deathVolume: 0.7
+  attackVolume: 0.7
+  deathVolume: 1
 --- !u!1 &6933038076415810744
 GameObject:
   m_ObjectHideFlags: 0

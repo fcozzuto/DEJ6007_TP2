@@ -13,6 +13,11 @@ public class ConsumableData : ScriptableObject
 {
     public ConsumableType type;
     public Sprite icon;
+    
+    [Header("Audio")]
+    public AudioClip useSound;
+
+    [Range(0f, 1f)] public float useVolume = 0.8f;
 
     [Header("Hammer")]
     [Min(0f)] public float hammerDamage = 25f;

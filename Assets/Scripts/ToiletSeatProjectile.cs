@@ -6,6 +6,18 @@ public class ToiletSeatProjectile : MonoBehaviour
     [SerializeField] private Transform spinRoot;
     [SerializeField] private float spinSpeed = 720f;
 
+    [Header("Impact audio")]
+    [SerializeField] private AudioClip freezeSound;
+    [SerializeField] private AudioClip sceneryImpactSound;
+
+    [SerializeField, Range(0f, 1f)] private float freezeVolume = 0.8f;
+
+    [SerializeField, Range(0f, 1f)] private float sceneryImpactVolume = 0.8f;
+
+    [SerializeField, Min(0.01f)] private float impactMinDistance = 8f;
+
+    [SerializeField, Min(0.01f)] private float impactMaxDistance = 40f;
+
     private float freezeDuration;
     private GameObject prisonPrefab;
     private bool hasHit;
@@ -47,13 +59,53 @@ public class ToiletSeatProjectile : MonoBehaviour
             return;
 
         hasHit = true;
+
         Debug.Log("Toilet Seat hit: " + collision.collider.name, collision.collider);
 
         EnemyFreeze enemy = collision.collider.GetComponentInParent<EnemyFreeze>();
 
-        if (enemy != null)
+        bool trappedEnemy = false;
+
+        if (enemy != null && enemy.Health != null && enemy.Health.CurrentHP > 0f)
+        {
             enemy.Freeze(freezeDuration, prisonPrefab);
+            trappedEnemy = enemy.IsFrozen;
+        }
+
+        Vector3 impactPosition = collision.contactCount > 0 ? collision.GetContact(0).point : transform.position;
+
+        PlayImpactSound(trappedEnemy ? freezeSound : sceneryImpactSound, impactPosition, trappedEnemy ? freezeVolume : sceneryImpactVolume);
 
         Destroy(gameObject);
+    }
+
+    private void PlayImpactSound(AudioClip clip, Vector3 position, float volume)
+    {
+        if (clip == null)
+            return;
+
+        GameObject audioObject = new GameObject("Toilet Seat Impact Audio");
+
+        audioObject.transform.position = position;
+
+        AudioSource impactSource = audioObject.AddComponent<AudioSource>();
+
+        impactSource.playOnAwake = false;
+        impactSource.loop = false;
+        impactSource.clip = clip;
+        impactSource.volume = Mathf.Clamp01(volume);
+
+        impactSource.spatialBlend = 1f;
+        impactSource.rolloffMode = AudioRolloffMode.Linear;
+        impactSource.minDistance = impactMinDistance;
+        impactSource.maxDistance =
+            Mathf.Max(impactMinDistance + 0.01f, impactMaxDistance);
+
+        impactSource.dopplerLevel = 0f;
+        impactSource.ignoreListenerPause = false;
+
+        impactSource.Play();
+
+        Destroy(audioObject, clip.length);
     }
 }

@@ -123,4 +123,14 @@ public class CharacterAudio : MonoBehaviour
         accumulatedDistance = 0f;
         previousPosition = transform.position;
     }
+
+    public void PlayConsumable(AudioClip clip, float volume)
+    {
+        if (deathPlayed || clip == null || source == null || (health != null && health.CurrentHP <= 0f))
+        {
+            return;
+        }
+
+        source.PlayOneShot(clip, Mathf.Clamp01(volume));
+    }
 }
