@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class WeaponSlotBar : MonoBehaviour
 {
     [SerializeField] private GunControls weaponController;
     [SerializeField] private Image[] icons;
+    [SerializeField] private TMP_Text weaponNameLabel;
 
     [Header("Selection highlight")]
     [SerializeField] private Image[] selectionBorders;
@@ -41,6 +43,9 @@ public class WeaponSlotBar : MonoBehaviour
     {
         if (weaponController == null)
             return;
+
+        if (weaponNameLabel != null)
+            weaponNameLabel.text = weaponController.SelectedWeaponDisplayName;
 
         if (icons != null)
         {
