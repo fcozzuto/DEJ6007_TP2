@@ -34,6 +34,8 @@ public class GunControls : MonoBehaviour
     }
 
     [SerializeField] private WeaponSetup[] weapons;
+    public string SelectedWeaponDisplayName => SelectedWeaponIndex >= 0 && SelectedWeaponIndex < weapons.Length ? weapons[SelectedWeaponIndex].gunName + " Gun" : "";
+
     private bool[] unlockedWeapons;
     private int pendingEquipIndex = -1;
 
@@ -72,9 +74,24 @@ public class GunControls : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale <= 0f || Cursor.lockState != CursorLockMode.Locked || !weaponModelsVisible)
+            return;
+
+        Mouse mouse = Mouse.current;
+
+        if (mouse != null)
+        {
+            float scroll = mouse.scroll.ReadValue().y;
+
+            if (scroll < 0f)
+                CycleWeapon(1);
+            else if (scroll > 0f)
+                CycleWeapon(-1);
+        }
+
         Keyboard keyboard = Keyboard.current;
 
-        if (IsBusy || keyboard == null)
+        if (IsBusy || IsBurstRunning || keyboard == null)
             return;
 
         if (keyboard.digit1Key.wasPressedThisFrame)
@@ -91,6 +108,43 @@ public class GunControls : MonoBehaviour
 
         if (keyboard.digit5Key.wasPressedThisFrame)
             EquipWeapon(4);
+    }
+
+    private void CycleWeapon(int direction)
+    {
+        int count = weapons.Length;
+
+        if (count == 0)
+            return;
+
+        int start = pendingEquipIndex >= 0 ? pendingEquipIndex : SelectedWeaponIndex;
+
+        for (int step = 1; step <= count; step++)
+        {
+            int index = (start + direction * step + count) % count;
+
+            if (!IsWeaponUnlocked(index))
+                continue;
+
+            // Returning to the equipped gun cancels a queued change.
+            if (index == SelectedWeaponIndex)
+            {
+                pendingEquipIndex = -1;
+                return;
+            }
+
+            if (IsBusy || IsBurstRunning)
+            {
+                pendingEquipIndex = index;
+            }
+            else
+            {
+                pendingEquipIndex = -1;
+                EquipWeapon(index);
+            }
+
+            return;
+        }
     }
 
     public IEnumerator BulletDelay()
