@@ -230,7 +230,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00076987344, y: -359.69995}
+  m_AnchoredPosition: {x: 996, y: -359.69995}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6983048
@@ -4504,6 +4504,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 123
       objectReference: {fileID: 0}
+    - target: {fileID: 2978797445677442169, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3025814000257689773, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 328.301
@@ -4703,6 +4707,10 @@ PrefabInstance:
     - target: {fileID: 5301957801211237031, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5357138194989032798, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_text
@@ -4998,6 +5006,736 @@ PrefabInstance:
     - target: {fileID: 8127942047262954724, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_text
+      value: '<size=200%>TOON DEFENCE
+
+        
+
+        
+
+        <color=orange"><size=150%>DEVELOPED
+        BY<size=100%></color>
+
+        
+
+        Fabio Cozzuto
+
+        Samuel
+        de Montigny
+
+        
+
+        
+
+        <color=orange"><size=150%>CHARACTERS
+        AND ANIMATIONS<size=100%></color>
+
+        
+
+        RPG Tiny Hero Duo
+        PBR Polyart
+
+        Dungeon Mason
+
+        https://assetstore.unity.com/packages/3d/characters/humanoids/rpg-tiny-hero-duo-pbr-polyart-225148
+
+        Standard
+        Unity Asset Store EULA
+
+        
+
+        RPG Monster Duo PBR Polyart
+
+        Dungeon
+        Mason
+
+        BlueSlime and StarFish models and animations
+
+        https://assetstore.unity.com/packages/3d/characters/creatures/rpg-monster-duo-pbr-polyart-157762
+
+        Standard
+        Unity Asset Store EULA
+
+        
+
+        
+
+        <color=orange"><size=150%>ENVIRONMENT<size=100%></color>
+
+        
+
+        
+
+        RPG
+        Tiny Fantasy Forest PBR
+
+        Dungeon Mason
+
+        https://assetstore.unity.com/packages/3d/environments/fantasy/rpg-tiny-fantasy-forest-pbr-309458
+
+        Standard
+        Unity Asset Store EULA
+
+        
+
+        Crystal KIT
+
+        Aparicio
+        Silva
+
+        Crystal models and broken crystal pieces
+
+        https://assetstore.unity.com/packages/3d/props/crystal-kit-315960
+
+        Standard
+        Unity Asset Store EULA
+
+        
+
+        3D Low Poly Tools, Weapons &
+        Containers
+
+        NexusArcadeStudios
+
+        Barrel models and fractured
+        barrel pieces
+
+        https://assetstore.unity.com/packages/3d/props/3d-low-poly-tools-weapons-containers-274127
+
+        Standard
+        Unity Asset Store EULA
+
+        
+
+        
+
+        <color=orange"><size=150%>WEAPONS
+        AND ITEMS<size=100%></color>
+
+        
+
+        Funny Weapons Free - Low
+        Poly 3D Models Pack
+
+        ithappy / ITHappy Studios
+
+        Banana
+        Gun, Tennis Cannon, Gumball Cannon,
+
+        Toy Hammer and Toilet Seat
+        models
+
+        https://ithappystudios.com/free/funny-weapons-free/
+
+        
+
+        Cosmic
+        Retro - Energy Blasters Sector Alpha FREE Demo
+
+        PolynestLab Studio
+
+        Acid
+        gun model
+
+        https://thepolynestlabstudio.itch.io/cosmic-retro-energy-blasters-sector-alpha-free-demo
+
+        PolynestLab
+        Studio Asset License
+
+        
+
+        Cosmic Retro - Energy Blasters
+        Sector Gamma FREE Demo
+
+        PolynestLab Studio
+
+        Laser gun model
+
+        https://thepolynestlabstudio.itch.io/cosmic-retro-energy-blasters-sector-gamma-free-demo
+
+        PolynestLab
+        Studio Asset License
+
+        
+
+        3D Low Poly Potions and Flasks
+        (3 Color variations)
+
+        GualtierisGG
+
+        Healing and Speed Boost
+        potion models
+
+        https://gualtierisgg.itch.io/3d-low-poly-potions-and-flasks
+
+        CC0
+        1.0 Universal
+
+        
+
+        
+
+        <color=orange"><size=150%>INTERFACE<size=100%></color>
+
+        
+
+        3
+        Fps Crosshairs
+
+        Lucian Pavel
+
+        https://opengameart.org/content/3-fps-crosshairs
+
+        CC0
+        1.0 Universal
+
+        
+
+        Super Bopstar Font
+
+        NHfonts
+
+        https://www.dafont.com/super-bopstar.font
+
+        
+
+        Pop
+        art comic zooming lines expression white banner design
+
+        muhammad.abdullah
+
+        https://www.magnific.com/free-vector/pop-art-comic-zooming-lines-expression-white-banner-design_342410475.htm#fromView=keyword&page=1&position=1&uuid=7be95a29-6bdd-46d9-80a3-287cf7ecdc72&track=ais_hybrid&query=Emphasis+effect
+
+        
+
+        Black
+        wave halftone background
+
+        alicia_mb
+
+        https://www.magnific.com/free-vector/black-wave-halftone-background_4036848.htm#fromView=keyword&page=1&position=0&uuid=aa965691-ac8a-495d-96dd-8e1f87e366ba&track=ais_hybrid&query=Comic+gradient
+
+        
+
+        
+
+        <color=orange"><size=150%>SOUND
+        EFFECTS<size=100%></color>
+
+        
+
+        Sound effects are distributed
+        under CC0 1.0 Universal unless another license is specified.
+
+        https://creativecommons.org/publicdomain/zero/1.0/
+
+        
+
+        Throw/Swipe
+
+        mrickey13
+
+        Banana
+        firing
+
+        https://freesound.org/people/mrickey13/sounds/515625/
+
+        
+
+        Splat!.wav
+
+        Whiprealgood
+
+        Banana
+        impact
+
+        https://freesound.org/people/Whiprealgood/sounds/87535/
+
+        
+
+        Hit
+        a ball
+
+        Breviceps
+
+        Tennis firing
+
+        https://freesound.org/people/Breviceps/sounds/457039/
+
+        
+
+        bubble
+        pop 1
+
+        nomentero
+
+        Gumball firing
+
+        https://freesound.org/people/nomentero/sounds/744139/
+
+        
+
+        Lazer
+        shot - 2
+
+        colorsCrimsonTears
+
+        Laser firing
+
+        https://freesound.org/people/colorsCrimsonTears/sounds/580308/
+
+        
+
+        Water
+        Squirt
+
+        qubodup
+
+        Acid firing
+
+        https://freesound.org/people/qubodup/sounds/737235/
+
+        
+
+        Sizzle.wav
+
+        connersaw8
+
+        Laser
+        impact
+
+        https://freesound.org/people/connersaw8/sounds/124110/
+
+        
+
+        Step
+        on a slug (Splat!) 2
+
+        Breviceps
+
+        Acid activation
+
+        https://freesound.org/people/Breviceps/sounds/447930/
+
+        
+
+        Dissolving
+        pill
+
+        Dev-16
+
+        Acid cloud loop
+
+        https://freesound.org/people/Dev-16/sounds/826379/
+
+        
+
+        Sticky
+        Gross Squeeze.mp3
+
+        DARTEKZ_GAMEZ
+
+        Gumball sticking
+
+        https://freesound.org/people/DARTEKZ_GAMEZ/sounds/649362/
+
+        
+
+        boing.wav
+
+        BranRainey
+
+        Tennis
+        bounce
+
+        https://freesound.org/people/BranRainey/sounds/108737/
+
+        
+
+        Slime
+        Squish
+
+        qubodup
+
+        BlueSlime hurt
+
+        https://freesound.org/people/qubodup/sounds/442772/
+
+        
+
+        Cute
+        Monster Wiggle
+
+        qubodup
+
+        StarFish hurt
+
+        https://freesound.org/people/qubodup/sounds/442880/
+
+        
+
+        male_hurt3.ogg
+
+        micahlg
+
+        Player
+        hurt
+
+        https://freesound.org/people/micahlg/sounds/413177/
+
+        
+
+        Whoosh
+        / Dash
+
+        Kastenfrosch
+
+        Player dash
+
+        https://freesound.org/people/Kastenfrosch/sounds/521999/
+
+        
+
+        Footstep
+        on Stone
+
+        sgossner
+
+        Player footsteps
+
+        https://freesound.org/people/sgossner/sounds/197778/
+
+        
+
+        Slime
+        Jump 1
+
+        qubodup
+
+        BlueSlime movement
+
+        https://freesound.org/people/qubodup/sounds/751341/
+
+        
+
+        Slime
+        Jump 2
+
+        qubodup
+
+        StarFish movement
+
+        https://freesound.org/people/qubodup/sounds/751342/
+
+        
+
+        Slime
+        Attack 1
+
+        qubodup
+
+        BlueSlime attack
+
+        https://freesound.org/people/qubodup/sounds/751338/
+
+        
+
+        Slime
+        Death
+
+        qubodup
+
+        BlueSlime death
+
+        https://freesound.org/people/qubodup/sounds/751340/
+
+        
+
+        Swing
+        Woosh
+
+        Jofae
+
+        StarFish attack
+
+        https://freesound.org/people/Jofae/sounds/389590/
+
+        
+
+        Pop
+        1.ogg
+
+        FourthWoods
+
+        StarFish death
+
+        https://freesound.org/people/FourthWoods/sounds/439184/
+
+        
+
+        male_hurt10.ogg
+
+        micahlg
+
+        Player
+        death
+
+        https://freesound.org/people/micahlg/sounds/413175/
+
+        
+
+        Explosion
+        (Pas).wav
+
+        studiomandragore
+
+        Hammer shockwave
+
+        https://freesound.org/people/studiomandragore/sounds/401628/
+
+        
+
+        Throwing
+        / Whip Effect
+
+        denao270
+
+        Toilet Seat throw
+
+        https://freesound.org/people/denao270/sounds/346373/
+
+        
+
+        Toilet
+        Seat
+
+        gmarchisio
+
+        Toilet Seat imprisonment
+
+        https://freesound.org/people/gmarchisio/sounds/168253/
+
+        
+
+        PlasticImpactB5.wav
+
+        jomse
+
+        Toilet
+        Seat scenery impact
+
+        https://freesound.org/people/jomse/sounds/525105/
+
+        
+
+        PowerUp.wav
+
+        kianda
+
+        Speed
+        Boost activation
+
+        https://freesound.org/people/kianda/sounds/328120/
+
+        
+
+        PotionDrinkLONG.wav
+
+        Jamius
+
+        Healing
+        potion
+
+        https://freesound.org/people/Jamius/sounds/41529/
+
+        Creative
+        Commons Attribution 4.0 International (CC BY 4.0)
+
+        https://creativecommons.org/licenses/by/4.0/
+
+        Playback
+        volume adjusted for the game.
+
+        
+
+        spoon_glass.wav
+
+        estupe
+
+        Crystal
+        hit
+
+        https://freesound.org/people/estupe/sounds/186348/
+
+        
+
+        Glass
+        Break
+
+        unfa
+
+        Crystal piece break
+
+        https://freesound.org/people/unfa/sounds/221528/
+
+        
+
+        bottle
+        break.wav
+
+        DeezSoundzTho
+
+        Crystal destruction
+
+        https://freesound.org/people/DeezSoundzTho/sounds/407431/
+
+        
+
+        rpgPowerup.wav
+
+        colorsCrimsonTears
+
+        Shield
+        activation
+
+        https://freesound.org/people/colorsCrimsonTears/sounds/577965/
+
+        
+
+        Power
+        down - Rpg
+
+        colorsCrimsonTears
+
+        Shield expiry
+
+        https://freesound.org/people/colorsCrimsonTears/sounds/577960/
+
+        
+
+        Good
+        Phone Notification Sound
+
+        qubodup
+
+        Shield ready
+
+        https://freesound.org/people/qubodup/sounds/782969/
+
+        
+
+        
+
+        Item
+        or Material Pickup Pop 1 of 3
+
+        el_boss
+
+        Consumable pickup
+
+        https://freesound.org/people/el_boss/sounds/665183/
+
+        
+
+        Picking
+        Up A Small Item
+
+        qubodup
+
+        Weapon pickup
+
+        https://freesound.org/people/qubodup/sounds/822565/
+
+        
+
+        <color=orange"><size=150%>MUSIC<size=100%></color>
+
+        
+
+        All
+        music below is distributed under CC0 1.0 Universal.
+
+        https://creativecommons.org/publicdomain/zero/1.0/
+
+        
+
+        Hyperactive
+        chiptune loop
+
+        Rolly-SFX
+
+        Gameplay music
+
+        https://freesound.org/people/Rolly-SFX/sounds/626274/
+
+        
+
+        Simple
+        Game Music Loop
+
+        Seth_Makes_Sounds
+
+        Menu music
+
+        https://freesound.org/people/Seth_Makes_Sounds/sounds/684511/
+
+        
+
+        Chippy
+        Song Thing
+
+        Seth_Makes_Sounds
+
+        Credits music
+
+        https://freesound.org/people/Seth_Makes_Sounds/sounds/663445/
+
+        
+
+
+
+
+
+
+
+
+
+
+
+        
+
+        <color=orange"><size=150%>THANK
+        YOU FOR PLAYING!<size=100%></color>'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_isRightToLeft
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 5847501144347381412, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8459669395807989981, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -10100
       objectReference: {fileID: 0}
     - target: {fileID: 8635485734765939852, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_text
@@ -18477,10 +19215,10 @@ RectTransform:
   - {fileID: 1177481983}
   m_Father: {fileID: 276263623}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0046139, y: -3.4897}
-  m_SizeDelta: {x: 2308.3, y: 905.31}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1333546828
 MonoBehaviour:
