@@ -17,6 +17,8 @@ public class PlayerMovement : MonoBehaviour
     private PlayerShield playerShield;
 
     private PlayerConsumables consumables;
+    
+    private ObjectGrabber objectGrabber;
 
     private float speedBoostMultiplier = 1f;
     private float speedBoostEndTime;
@@ -31,6 +33,8 @@ public class PlayerMovement : MonoBehaviour
         playerShield = GetComponent<PlayerShield>();
 
         consumables = GetComponent<PlayerConsumables>();
+
+        objectGrabber = GetComponent<ObjectGrabber>();
     }
 
     private void Update()
@@ -79,7 +83,7 @@ public class PlayerMovement : MonoBehaviour
             }
 
             // Accept a new click only when the previous firing action is finished.
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !isShooting && (consumables == null || !consumables.BlocksGunFire))
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !isShooting && (consumables == null || !consumables.BlocksGunFire) && (objectGrabber == null || !objectGrabber.BlocksGunFire))
             {
                 activeShootState = weaponController.equipedGun.ShootAnimation;
 

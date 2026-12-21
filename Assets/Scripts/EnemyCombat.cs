@@ -61,11 +61,28 @@ public class EnemyCombat : MonoBehaviour
     private bool hitAnimationPlaying;
     private int hitAnimationStartFrame;
 
+    private Rigidbody physicsBody;
+    private Collider movementCollider;
+    private int grabbableMask;
+    private bool blockedByObject;
+
     public float ContactDamage => stats != null && health != null && health.CurrentHP > 0f ? Mathf.Max(0f, stats.BulletDamage * damageMultiplier) : 0f;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        physicsBody = GetComponent<Rigidbody>();
+        grabbableMask = LayerMask.GetMask("GrabbableObjects");
+
+        foreach (Collider candidate in GetComponentsInChildren<Collider>())
+        {
+            if (candidate.enabled && !candidate.isTrigger)
+            {
+                movementCollider = candidate;
+                break;
+            }
+        }
+
         freeze = GetComponent<EnemyFreeze>();
         health = GetComponent<HealthManager>();
         animator = GetComponentInChildren<Animator>();
@@ -203,6 +220,8 @@ public class EnemyCombat : MonoBehaviour
             return;
         }
 
+        blockedByObject = CheckForBlockingObjects();
+
         // Stay stopped until this attack finishes.
         if (attackAnimationPlaying)
         {
@@ -267,7 +286,7 @@ public class EnemyCombat : MonoBehaviour
             return;
 
         agent.stoppingDistance = crystalStoppingDistance;
-        agent.isStopped = false;
+        agent.isStopped = blockedByObject;
 
         if (Time.time >= nextPathUpdate)
         {
@@ -564,7 +583,12 @@ public class EnemyCombat : MonoBehaviour
         }
 
         if (Time.time < nextPathUpdate)
+        {
+            if (agent.hasPath)
+                agent.isStopped = blockedByObject;
+
             return true;
+        }
 
         nextPathUpdate = Time.time + 0.5f;
 
@@ -650,7 +674,64 @@ public class EnemyCombat : MonoBehaviour
         if (!agent.SetPath(path))
             return false;
 
-        agent.isStopped = false;
+        agent.isStopped = blockedByObject;
         return true;
+    }
+
+    private bool CheckForBlockingObjects()
+    {
+        if (physicsBody == null || movementCollider == null || !agent.enabled || !agent.isOnNavMesh)
+        {
+            return false;
+        }
+
+        Vector3 direction = agent.hasPath ? agent.steeringTarget - transform.position : Vector3.zero;
+
+        direction.y = 0f;
+        direction.Normalize();
+
+        bool blocked = false;
+        Bounds bounds = movementCollider.bounds;
+
+        // Handle a prop dropped into an enemy's existing position.
+        foreach (Collider other in Physics.OverlapBox(bounds.center, bounds.extents + Vector3.one * 0.02f, Quaternion.identity, grabbableMask, QueryTriggerInteraction.Ignore))
+        {
+            if (Physics.ComputePenetration(movementCollider, movementCollider.transform.position, movementCollider.transform.rotation, other, other.transform.position, other.transform.rotation, out _, out _))
+            {
+                blocked |= ContactBlockingObject(other, direction);
+            }
+        }
+
+        if (direction.sqrMagnitude < 0.001f)
+            return blocked;
+
+        // Check the next movement before letting the Agent advance.
+        float distance = 0.03f + agent.speed * Time.deltaTime;
+
+        foreach (RaycastHit hit in physicsBody.SweepTestAll(direction, distance, QueryTriggerInteraction.Ignore))
+        {
+            blocked |= ContactBlockingObject(hit.collider, direction);
+        }
+
+        return blocked;
+    }
+
+    private bool ContactBlockingObject(Collider other, Vector3 direction)
+    {
+        GrabbableObject prop = other.GetComponentInParent<GrabbableObject>();
+
+        if (prop == null || !prop.IsObstacle)
+            return false;
+
+        // A prop behind the enemy must not prevent walking away.
+        if (direction.sqrMagnitude > 0.001f &&
+            Vector3.Dot(other.bounds.center - movementCollider.bounds.center, direction) < 0f)
+        {
+            return false;
+        }
+
+        prop.TakeContactDamage(this);
+
+        return prop.IsObstacle;
     }
 }

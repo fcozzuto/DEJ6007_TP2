@@ -18,6 +18,8 @@ public class PlayerConsumables : MonoBehaviour
     private HealthManager health;
     private int blockedGunFrame = -1;
 
+    private ObjectGrabber objectGrabber;
+
     public bool BlocksGunFire => (seatThrower != null && seatThrower.IsAiming) || blockedGunFrame == Time.frameCount;
 
     private void Awake()
@@ -33,6 +35,8 @@ public class PlayerConsumables : MonoBehaviour
 
         if (seatThrower == null)
             seatThrower = GetComponent<ToiletSeatThrower>();
+
+        objectGrabber = GetComponent<ObjectGrabber>();
     }
 
     public bool TryCollect(ConsumableData item)
@@ -127,6 +131,9 @@ public class PlayerConsumables : MonoBehaviour
                 break;
 
             case ConsumableType.ToiletSeat:
+                if (objectGrabber != null && objectGrabber.BlocksGunFire)
+                    return;
+
                 if (seatThrower == null || weaponController == null)
                     return;
 

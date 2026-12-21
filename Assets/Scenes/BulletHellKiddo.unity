@@ -10139,6 +10139,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 713873373}
   m_CullTransparentMesh: 1
+--- !u!1 &716350010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 716350011}
+  - component: {fileID: 716350012}
+  m_Layer: 0
+  m_Name: PropSpawn_01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &716350011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716350010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1020233327}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &716350012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716350010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ddd4576daeb3fc4d998fc7eaba4a545, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrabbableSpawnPoint
+  objectPrefab: {fileID: 7210817973286878611, guid: bbd2c555aa010a54f8db75053f00143b, type: 3}
+  respawnDelay: 20
+  clearanceRadius: 0.75
 --- !u!1001 &723156918
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10358,6 +10405,7 @@ GameObject:
   - component: {fileID: 741344762}
   - component: {fileID: 741344764}
   - component: {fileID: 741344763}
+  - component: {fileID: 741344765}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -10779,6 +10827,30 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &741344765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 741344751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef9bd4e2569b7a34b9ffc6932a34144d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectGrabber
+  aimCamera: {fileID: 1409835965}
+  weaponController: {fileID: 1746220590}
+  seatThrower: {fileID: 741344755}
+  interactionLayers:
+    serializedVersion: 2
+    m_Bits: 771
+  pickupRange: 3
+  holdDistance: 2
+  followStrength: 12
+  maximumFollowSpeed: 20
+  maximumCarryError: 5
+  throwSpeed: 16
 --- !u!1 &744389806
 GameObject:
   m_ObjectHideFlags: 0
@@ -13136,6 +13208,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1013783904}
   m_CullTransparentMesh: 1
+--- !u!1 &1020233326
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1020233327}
+  m_Layer: 0
+  m_Name: WorldProps
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1020233327
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020233326}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.01, y: 0.5, z: 12.08}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 716350011}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1020571555
 GameObject:
   m_ObjectHideFlags: 0
@@ -21887,7 +21991,7 @@ MonoBehaviour:
   maxAimDistance: 200
   aimLayers:
     serializedVersion: 2
-    m_Bits: 51
+    m_Bits: 563
 --- !u!4 &1746220591
 Transform:
   m_ObjectHideFlags: 0
@@ -27003,3 +27107,4 @@ SceneRoots:
   - {fileID: 386878886}
   - {fileID: 1813057150}
   - {fileID: 1990183826}
+  - {fileID: 1020233327}
