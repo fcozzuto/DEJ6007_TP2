@@ -27,6 +27,10 @@ public class ConsumablePickup : MonoBehaviour
             return;
 
         collected = true;
+
+        if (player.TryGetComponent(out CharacterAudio characterAudio))
+            characterAudio.PlayConsumablePickup();
+
         Destroy(gameObject);
     }
 }

@@ -16,8 +16,14 @@ public class CharacterAudio : MonoBehaviour
     [SerializeField] private AudioClip deathSound;
 
     [SerializeField, Range(0f, 1f)] private float attackVolume = 0.5f;
-
     [SerializeField, Range(0f, 1f)] private float deathVolume = 0.7f;
+
+    [Header("Pickup audio")]
+    [SerializeField] private AudioClip weaponPickupSound;
+    [SerializeField] private AudioClip consumablePickupSound;
+
+    [SerializeField, Range(0f, 1f)] private float weaponPickupVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float consumablePickupVolume = 0.8f;
 
     private bool deathPlayed;
 
@@ -132,5 +138,15 @@ public class CharacterAudio : MonoBehaviour
         }
 
         source.PlayOneShot(clip, Mathf.Clamp01(volume));
+    }
+
+    public void PlayWeaponPickup()
+    {
+        PlayAbility(weaponPickupSound, weaponPickupVolume);
+    }
+
+    public void PlayConsumablePickup()
+    {
+        PlayAbility(consumablePickupSound, consumablePickupVolume);
     }
 }

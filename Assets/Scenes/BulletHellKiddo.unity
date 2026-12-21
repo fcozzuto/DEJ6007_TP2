@@ -10345,6 +10345,10 @@ MonoBehaviour:
   deathSound: {fileID: 8300000, guid: 92560e13476390440b4a20f91d08dac6, type: 3}
   attackVolume: 0.5
   deathVolume: 0.7
+  weaponPickupSound: {fileID: 8300000, guid: 2369c2667982cba41a43f9a72c36d4f7, type: 3}
+  consumablePickupSound: {fileID: 8300000, guid: b8fbb375c16925c4ba2f16ec12de07b7, type: 3}
+  weaponPickupVolume: 0.8
+  consumablePickupVolume: 0.8
 --- !u!82 &741344764
 AudioSource:
   m_ObjectHideFlags: 0

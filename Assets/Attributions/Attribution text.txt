@@ -254,6 +254,16 @@ Shield ready
 https://freesound.org/people/qubodup/sounds/782969/
 
 
+Item or Material Pickup Pop 1 of 3
+el_boss
+Consumable pickup
+https://freesound.org/people/el_boss/sounds/665183/
+
+Picking Up A Small Item
+qubodup
+Weapon pickup
+https://freesound.org/people/qubodup/sounds/822565/
+
 MUSIC
 
 All music below is distributed under CC0 1.0 Universal.

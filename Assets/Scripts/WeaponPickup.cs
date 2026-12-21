@@ -14,7 +14,7 @@ public class WeaponPickup : MonoBehaviour
 
         PlayerMovement player = other.GetComponentInParent<PlayerMovement>();
 
-        if (player == null)
+        if (player == null || !player.isActiveAndEnabled)
             return;
 
         GunControls weaponController = player.GetComponentInChildren<GunControls>();
@@ -26,6 +26,10 @@ public class WeaponPickup : MonoBehaviour
             return;
 
         collected = true;
+
+        if (player.TryGetComponent(out CharacterAudio characterAudio))
+            characterAudio.PlayWeaponPickup();
+
         Destroy(gameObject);
     }
 }
