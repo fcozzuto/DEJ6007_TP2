@@ -34,6 +34,12 @@ Crystal models and broken crystal pieces
 https://assetstore.unity.com/packages/3d/props/crystal-kit-315960
 Standard Unity Asset Store EULA
 
+3D Low Poly Tools, Weapons & Containers
+NexusArcadeStudios
+Barrel models and fractured barrel pieces
+https://assetstore.unity.com/packages/3d/props/3d-low-poly-tools-weapons-containers-274127
+Standard Unity Asset Store EULA
+
 
 WEAPONS AND ITEMS
 
