@@ -10226,6 +10226,12 @@ MonoBehaviour:
   shieldDuration: 3
   shieldCooldown: 5
   shieldVisual: {fileID: 1630715497}
+  activationSound: {fileID: 8300000, guid: b5e611fc3f8c60942a1da3e60db131f0, type: 3}
+  endSound: {fileID: 8300000, guid: f558bbdd1f076274da2847399aeec07f, type: 3}
+  readySound: {fileID: 8300000, guid: dcefda4a74ead3b499df99a5d2d0e64b, type: 3}
+  activationVolume: 0.8
+  endVolume: 0.8
+  readyVolume: 0.8
 --- !u!114 &741344758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10238,7 +10244,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6a75ce5fc88e494799e0daa314cefb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
-  dashDistance: 3
+  dashDistance: 5
   dashDuration: 0.25
   dashCooldown: 1
 --- !u!114 &741344759

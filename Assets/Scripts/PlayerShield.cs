@@ -2,12 +2,26 @@ using UnityEngine;
 
 public class PlayerShield : MonoBehaviour
 {
-    [SerializeField] private float shieldDuration = 3f;
-    [SerializeField] private float shieldCooldown = 5f;
+    [SerializeField, Min(0.01f)] private float shieldDuration = 3f;
+    [SerializeField, Min(0f)] private float shieldCooldown = 5f;
     [SerializeField] private GameObject shieldVisual;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip activationSound;
+    [SerializeField] private AudioClip endSound;
+    [SerializeField] private AudioClip readySound;
+
+    [SerializeField, Range(0f, 1f)] private float activationVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float endVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float readyVolume = 0.8f;
+
+    private CharacterAudio characterAudio;
 
     private float shieldEndTime;
     private float shieldReadyTime;
+
+    private bool endSoundPending;
+    private bool readySoundPending;
 
     public bool IsInvulnerable =>
         isActiveAndEnabled && Time.time < shieldEndTime;
@@ -15,16 +29,12 @@ public class PlayerShield : MonoBehaviour
     public bool IsReady =>
         isActiveAndEnabled && Time.time >= shieldReadyTime;
 
-    public float RemainingDuration =>
-        IsInvulnerable
-            ? Mathf.Max(0f, shieldEndTime - Time.time)
-            : 0f;
+    public float RemainingDuration => IsInvulnerable ? Mathf.Max(0f, shieldEndTime - Time.time) : 0f;
 
     public float CooldownFill
     {
         get
         {
-            // Stay empty while the shield is active.
             if (IsInvulnerable)
                 return 0f;
 
@@ -36,6 +46,11 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        characterAudio = GetComponent<CharacterAudio>();
+    }
+
     private void Start()
     {
         UpdateVisual();
@@ -44,6 +59,18 @@ public class PlayerShield : MonoBehaviour
     private void Update()
     {
         UpdateVisual();
+
+        if (endSoundPending && Time.time >= shieldEndTime)
+        {
+            endSoundPending = false;
+            PlayShieldSound(endSound, endVolume);
+        }
+
+        if (readySoundPending && Time.time >= shieldReadyTime)
+        {
+            readySoundPending = false;
+            PlayShieldSound(readySound, readyVolume);
+        }
     }
 
     public void TryActivateShield()
@@ -54,7 +81,11 @@ public class PlayerShield : MonoBehaviour
         shieldEndTime = Time.time + shieldDuration;
         shieldReadyTime = shieldEndTime + shieldCooldown;
 
+        endSoundPending = true;
+        readySoundPending = true;
+
         UpdateVisual();
+        PlayShieldSound(activationSound, activationVolume);
     }
 
     private void UpdateVisual()
@@ -68,10 +99,19 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    private void PlayShieldSound(AudioClip clip, float volume)
+    {
+        if (characterAudio != null)
+            characterAudio.PlayAbility(clip, volume);
+    }
+
     private void OnDisable()
     {
         shieldEndTime = 0f;
         shieldReadyTime = 0f;
+
+        endSoundPending = false;
+        readySoundPending = false;
 
         if (shieldVisual != null)
             shieldVisual.SetActive(false);

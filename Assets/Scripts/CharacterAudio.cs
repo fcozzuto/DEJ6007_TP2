@@ -124,7 +124,7 @@ public class CharacterAudio : MonoBehaviour
         previousPosition = transform.position;
     }
 
-    public void PlayConsumable(AudioClip clip, float volume)
+    public void PlayAbility(AudioClip clip, float volume)
     {
         if (deathPlayed || clip == null || source == null || (health != null && health.CurrentHP <= 0f))
         {

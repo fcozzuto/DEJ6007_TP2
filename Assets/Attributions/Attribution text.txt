@@ -238,6 +238,21 @@ DeezSoundzTho
 Crystal destruction
 https://freesound.org/people/DeezSoundzTho/sounds/407431/
 
+rpgPowerup.wav
+colorsCrimsonTears
+Shield activation
+https://freesound.org/people/colorsCrimsonTears/sounds/577965/
+
+Power down - Rpg
+colorsCrimsonTears
+Shield expiry
+https://freesound.org/people/colorsCrimsonTears/sounds/577960/
+
+Good Phone Notification Sound
+qubodup
+Shield ready
+https://freesound.org/people/qubodup/sounds/782969/
+
 
 MUSIC
 

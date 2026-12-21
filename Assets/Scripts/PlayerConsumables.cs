@@ -188,7 +188,7 @@ public class PlayerConsumables : MonoBehaviour
         if (item != null &&
             TryGetComponent(out CharacterAudio characterAudio))
         {
-            characterAudio.PlayConsumable(item.useSound, item.useVolume);
+            characterAudio.PlayAbility(item.useSound, item.useVolume);
         }
     }
 }
