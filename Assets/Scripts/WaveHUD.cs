@@ -65,6 +65,7 @@ public class WaveHUD : MonoBehaviour
         }
         if (remainingTime == 0)
         {
+            remainingTimeLabel.gameObject.SetActive(false);
             hideAnnouncementAt = Time.time + announcementDuration;
         }
         
