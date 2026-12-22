@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -47,7 +48,7 @@ public class MonsterInitializer : MonoBehaviour
         new WaveSettings { blueSlimes = 3, starfish = 2 },
         new WaveSettings { blueSlimes = 4, starfish = 2 }
     };
-
+    [SerializeField] private int WavePreparationTimer = 60;
     private readonly List<GameObject> spawnPoints = new List<GameObject>();
 
     private readonly List<HealthManager> currentEnemies = new List<HealthManager>();
@@ -69,9 +70,11 @@ public class MonsterInitializer : MonoBehaviour
 
         for (int waveIndex = 0; waveIndex < WaveCount; waveIndex++)
         {
+            
+            
             if (CheckForDefeat())
                 yield break;
-
+            
             WaveSettings wave = waves[waveIndex];
             int waveNumber = waveIndex + 1;
 
@@ -79,6 +82,13 @@ public class MonsterInitializer : MonoBehaviour
                 waveHUD.ShowWave(waveNumber, WaveCount);
 
             currentEnemies.Clear();
+            int waveTimer = WavePreparationTimer;
+            while (waveTimer >= 0)
+            {
+                waveHUD.ShowWaveTimer(waveTimer);
+                waveTimer--;
+                yield return new WaitForSeconds(1);
+            }
 
             for (int batchIndex = 0; batchIndex < batchesPerWave; batchIndex++)
             {
@@ -294,4 +304,5 @@ public class MonsterInitializer : MonoBehaviour
 
         return true;
     }
+
 }

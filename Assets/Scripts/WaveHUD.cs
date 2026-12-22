@@ -10,6 +10,7 @@ public class WaveHUD : MonoBehaviour
     [SerializeField] private GameObject announcementPanel;
     [SerializeField] private GameObject missionLabel;
     [SerializeField] private TMP_Text incomingWaveLabel;
+    [SerializeField] private TMP_Text remainingTimeLabel;
     [SerializeField] private GameObject lastWaveLabel;
 
     [SerializeField, Min(0f)] private float announcementDuration = 5f;
@@ -52,9 +53,22 @@ public class WaveHUD : MonoBehaviour
             lastWaveLabel.SetActive(isLastWave);
 
         announcementPanel.SetActive(true);
-        hideAnnouncementAt = Time.time + announcementDuration;
+        
     }
 
+    public void ShowWaveTimer(int remainingTime)
+    {
+        if (remainingTimeLabel != null)
+        {
+            remainingTimeLabel.text = $"{remainingTime}";
+            remainingTimeLabel.gameObject.SetActive(true);
+        }
+        if (remainingTime == 0)
+        {
+            hideAnnouncementAt = Time.time + announcementDuration;
+        }
+        
+    }
     public void HideAnnouncement()
     {
         hideAnnouncementAt = -1f;
