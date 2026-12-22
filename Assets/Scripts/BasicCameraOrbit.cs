@@ -20,7 +20,7 @@ public class BasicCameraOrbit : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
 
         // Release the mouse to be able to interact with Unity
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !screenManager.menuMouseMode)
         {
             screenManager.changeMenuPage("Pause");
             screenManager.previousMenuPage = "Pause";

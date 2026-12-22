@@ -17,7 +17,7 @@ public class ScreenManager : MonoBehaviour
     public GameObject player;
     private BasicCameraOrbit mouseControls;
     private PlayerMovement playerMovement;
-    private bool menuMouseMode;
+    public bool menuMouseMode;
     public string previousMenuPage;
     private Dictionary<string, GameObject> MenuPages = new Dictionary<string, GameObject>(){};
     private void Start()
