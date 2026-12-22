@@ -32,6 +32,8 @@ public class WaveHUD : MonoBehaviour
 
     public void ShowWave(int waveNumber, int totalWaves)
     {
+        hideAnnouncementAt = -1f;
+
         if (waveCount != null)
             waveCount.text = $"{waveNumber}/{totalWaves}";
 
@@ -60,16 +62,14 @@ public class WaveHUD : MonoBehaviour
     {
         if (remainingTimeLabel != null)
         {
-            remainingTimeLabel.text = $"{remainingTime}";
-            remainingTimeLabel.gameObject.SetActive(true);
+            remainingTimeLabel.text = remainingTime.ToString();
+            remainingTimeLabel.gameObject.SetActive(remainingTime > 0);
         }
-        if (remainingTime == 0)
-        {
-            remainingTimeLabel.gameObject.SetActive(false);
+
+        if (remainingTime <= 0)
             hideAnnouncementAt = Time.time + announcementDuration;
-        }
-        
     }
+
     public void HideAnnouncement()
     {
         hideAnnouncementAt = -1f;

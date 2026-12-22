@@ -82,13 +82,21 @@ public class MonsterInitializer : MonoBehaviour
                 waveHUD.ShowWave(waveNumber, WaveCount);
 
             currentEnemies.Clear();
-            int waveTimer = WavePreparationTimer;
-            while (waveTimer >= 0)
+            yield return new WaitUntil(() => Time.timeScale > 0f);
+
+            int waveTimer = Mathf.Max(0, WavePreparationTimer);
+
+            while (waveTimer > 0)
             {
-                waveHUD.ShowWaveTimer(waveTimer);
+                if (waveHUD != null)
+                    waveHUD.ShowWaveTimer(waveTimer);
+
+                yield return new WaitForSeconds(1f);
                 waveTimer--;
-                yield return new WaitForSeconds(1);
             }
+
+            if (waveHUD != null)
+                waveHUD.ShowWaveTimer(0);
 
             for (int batchIndex = 0; batchIndex < batchesPerWave; batchIndex++)
             {
