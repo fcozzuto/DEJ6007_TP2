@@ -19,6 +19,6 @@ MonoBehaviour:
   hammerDamage: 25
   hammerRadius: 3
   freezeDuration: 5
-  healingAmount: 25
-  speedMultiplier: 1.5
+  healingAmount: 50
+  speedMultiplier: 3
   speedDuration: 5

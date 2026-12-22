@@ -12390,7 +12390,7 @@ Transform:
   m_GameObject: {fileID: 741344751}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.66, y: 0.99, z: 7.71}
+  m_LocalPosition: {x: -2.42, y: 0.99, z: 7.71}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23399,7 +23399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterInitializer
   waveHUD: {fileID: 572236048}
-  batchesPerWave: 6
+  batchesPerWave: 5
   batchDelay: 10
   portal1: {fileID: 711944455}
   portal2: {fileID: 391472978}
@@ -24562,7 +24562,7 @@ Transform:
   m_GameObject: {fileID: 1677001021}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -6.41, y: 0.024643531, z: 8.12}
+  m_LocalPosition: {x: -3.74, y: 0.76, z: 8.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
