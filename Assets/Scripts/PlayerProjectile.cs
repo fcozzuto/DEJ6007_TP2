@@ -15,6 +15,10 @@ public class PlayerProjectile : MonoBehaviour
     [SerializeField] private ProjectileImpactMode impactMode;
     [SerializeField, Min(0.01f)] private float repeatHitInterval = 0.15f;
 
+    [Header("Impact visuals")]
+    [SerializeField] private GameObject impactVfxPrefab;
+    [SerializeField, Min(0.1f)] private float impactVfxLifetime = 1.2f;
+
     [Header("Acid cloud settings")]
     [SerializeField] private AcidCloud cloudPrefab;
     [SerializeField] private LayerMask cloudGroundLayers = 1;
@@ -77,6 +81,8 @@ public class PlayerProjectile : MonoBehaviour
         if (!continuesBouncing)
             endedFlight = true;
 
+        PlayImpactVfx(other, point, normal);
+
         EnemyCombat enemy = other.GetComponentInParent<EnemyCombat>();
         if (enemy != null)
         {
@@ -111,6 +117,34 @@ public class PlayerProjectile : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+
+    private void PlayImpactVfx(Collider other, Vector3 point, Vector3 normal)
+    {
+        if (impactVfxPrefab == null)
+            return;
+
+        // Trigger hits provide no contact point. Find the enemy's surface
+        // before damage can disable its hurtbox.
+        if (other.isTrigger)
+        {
+            Vector3 direction = body.linearVelocity.sqrMagnitude > 0.001f ? body.linearVelocity.normalized : transform.forward;
+
+            float reach = other.bounds.size.magnitude + 1f;
+            Ray ray = new Ray(transform.position - direction * reach, direction);
+
+            normal = -direction;
+
+            if (other.Raycast(ray, out RaycastHit hit, reach * 2f))
+            {
+                point = hit.point;
+                normal = hit.normal;
+            }
+        }
+
+        GameObject effect = Instantiate(impactVfxPrefab, point + normal * 0.05f, Quaternion.FromToRotation(Vector3.forward, normal));
+
+        Destroy(effect, impactVfxLifetime);
     }
 
     private bool TryGetCloudGround(Vector3 point, Vector3 normal, out RaycastHit groundHit)

@@ -189,6 +189,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
   impactMode: 0
   repeatHitInterval: 0.15
+  impactVfxPrefab: {fileID: 3492948358390434470, guid: 896f56bf74ada3f4e96797ed39707bf5, type: 3}
+  impactVfxLifetime: 1.2
+  cloudPrefab: {fileID: 0}
+  cloudGroundLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  cloudGroundSearchDistance: 30
   cloudRadius: 2
   cloudDamagePerTick: 4
   cloudTickInterval: 0.5

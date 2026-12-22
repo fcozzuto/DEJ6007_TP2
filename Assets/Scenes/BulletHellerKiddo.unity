@@ -8717,6 +8717,7 @@ MonoBehaviour:
   pauseScreen: {fileID: 2040777261}
   cameraRig: {fileID: 266261515}
   player: {fileID: 741344751}
+  menuMouseMode: 0
   previousMenuPage: 
 --- !u!1 &510022237
 GameObject:
@@ -19481,6 +19482,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 529840488}
     m_Modifications:
+    - target: {fileID: 4771202237305655488, guid: 2466f7ac31946b44f8198e445a71744c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8249845288584127115, guid: 2466f7ac31946b44f8198e445a71744c, type: 3}
       propertyPath: m_Name
       value: LM20
@@ -19539,7 +19544,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8734316102664648753, guid: 2466f7ac31946b44f8198e445a71744c, type: 3}
       insertIndex: 1
       addedObject: {fileID: 952877121}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8249845288584127115, guid: 2466f7ac31946b44f8198e445a71744c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1452276334}
   m_SourcePrefab: {fileID: 100100000, guid: 2466f7ac31946b44f8198e445a71744c, type: 3}
 --- !u!4 &1310235364 stripped
 Transform:
@@ -21420,6 +21428,32 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1971653241}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!1 &1452276331 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8249845288584127115, guid: 2466f7ac31946b44f8198e445a71744c, type: 3}
+  m_PrefabInstance: {fileID: 1310235363}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1452276334
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452276331}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1457565157
 PrefabInstance:
   m_ObjectHideFlags: 0
