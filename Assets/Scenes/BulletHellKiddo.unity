@@ -3144,7 +3144,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.31
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3152,7 +3152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.03
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5145,40 +5145,39 @@ PrefabInstance:
       propertyPath: m_text
       value: '<size=200%>TOON DEFENCE
 
-        
 
-        
+
+
 
         <color=orange"><size=150%>DEVELOPED
         BY<size=100%></color>
 
-        
+
 
         Fabio Cozzuto
 
-        Samuel
-        de Montigny
+        Samuel de Montigny
 
-        
 
-        
+
+
 
         <color=orange"><size=150%>CHARACTERS
         AND ANIMATIONS<size=100%></color>
 
-        
 
-        RPG Tiny Hero Duo
-        PBR Polyart
 
-        Dungeon Mason
+        RPG Tiny Hero Duo PBR Polyart
+
+        Dungeon
+        Mason
 
         https://assetstore.unity.com/packages/3d/characters/humanoids/rpg-tiny-hero-duo-pbr-polyart-225148
 
         Standard
         Unity Asset Store EULA
 
-        
+
 
         RPG Monster Duo PBR Polyart
 
@@ -5192,15 +5191,15 @@ PrefabInstance:
         Standard
         Unity Asset Store EULA
 
-        
 
-        
+
+
 
         <color=orange"><size=150%>ENVIRONMENT<size=100%></color>
 
-        
 
-        
+
+
 
         RPG
         Tiny Fantasy Forest PBR
@@ -5212,58 +5211,56 @@ PrefabInstance:
         Standard
         Unity Asset Store EULA
 
-        
+
 
         Crystal KIT
 
-        Aparicio
-        Silva
+        Aparicio Silva
 
-        Crystal models and broken crystal pieces
+        Crystal
+        models and broken crystal pieces
 
         https://assetstore.unity.com/packages/3d/props/crystal-kit-315960
 
         Standard
         Unity Asset Store EULA
 
-        
 
-        3D Low Poly Tools, Weapons &
-        Containers
+
+        3D Low Poly Tools, Weapons & Containers
 
         NexusArcadeStudios
 
-        Barrel models and fractured
-        barrel pieces
+        Barrel
+        models and fractured barrel pieces
 
         https://assetstore.unity.com/packages/3d/props/3d-low-poly-tools-weapons-containers-274127
 
         Standard
         Unity Asset Store EULA
 
-        
 
-        
 
-        <color=orange"><size=150%>WEAPONS
-        AND ITEMS<size=100%></color>
 
-        
 
-        Funny Weapons Free - Low
-        Poly 3D Models Pack
+        <color=orange"><size=150%>WEAPONS AND
+        ITEMS<size=100%></color>
+
+
+
+        Funny Weapons Free - Low Poly 3D Models
+        Pack
 
         ithappy / ITHappy Studios
 
-        Banana
-        Gun, Tennis Cannon, Gumball Cannon,
+        Banana Gun, Tennis Cannon,
+        Gumball Cannon,
 
-        Toy Hammer and Toilet Seat
-        models
+        Toy Hammer and Toilet Seat models
 
         https://ithappystudios.com/free/funny-weapons-free/
 
-        
+
 
         Cosmic
         Retro - Energy Blasters Sector Alpha FREE Demo
@@ -5278,10 +5275,10 @@ PrefabInstance:
         PolynestLab
         Studio Asset License
 
-        
 
-        Cosmic Retro - Energy Blasters
-        Sector Gamma FREE Demo
+
+        Cosmic Retro - Energy Blasters Sector Gamma
+        FREE Demo
 
         PolynestLab Studio
 
@@ -5292,28 +5289,27 @@ PrefabInstance:
         PolynestLab
         Studio Asset License
 
-        
 
-        3D Low Poly Potions and Flasks
-        (3 Color variations)
+
+        3D Low Poly Potions and Flasks (3 Color variations)
 
         GualtierisGG
 
-        Healing and Speed Boost
-        potion models
+        Healing
+        and Speed Boost potion models
 
         https://gualtierisgg.itch.io/3d-low-poly-potions-and-flasks
 
         CC0
         1.0 Universal
 
-        
 
-        
+
+
 
         <color=orange"><size=150%>INTERFACE<size=100%></color>
 
-        
+
 
         3
         Fps Crosshairs
@@ -5325,7 +5321,7 @@ PrefabInstance:
         CC0
         1.0 Universal
 
-        
+
 
         Super Bopstar Font
 
@@ -5333,7 +5329,7 @@ PrefabInstance:
 
         https://www.dafont.com/super-bopstar.font
 
-        
+
 
         Pop
         art comic zooming lines expression white banner design
@@ -5342,7 +5338,7 @@ PrefabInstance:
 
         https://www.magnific.com/free-vector/pop-art-comic-zooming-lines-expression-white-banner-design_342410475.htm#fromView=keyword&page=1&position=1&uuid=7be95a29-6bdd-46d9-80a3-287cf7ecdc72&track=ais_hybrid&query=Emphasis+effect
 
-        
+
 
         Black
         wave halftone background
@@ -5351,21 +5347,21 @@ PrefabInstance:
 
         https://www.magnific.com/free-vector/black-wave-halftone-background_4036848.htm#fromView=keyword&page=1&position=0&uuid=aa965691-ac8a-495d-96dd-8e1f87e366ba&track=ais_hybrid&query=Comic+gradient
 
-        
 
-        
+
+
 
         <color=orange"><size=150%>SOUND
         EFFECTS<size=100%></color>
 
-        
 
-        Sound effects are distributed
-        under CC0 1.0 Universal unless another license is specified.
+
+        Sound effects are distributed under
+        CC0 1.0 Universal unless another license is specified.
 
         https://creativecommons.org/publicdomain/zero/1.0/
 
-        
+
 
         Throw/Swipe
 
@@ -5376,7 +5372,7 @@ PrefabInstance:
 
         https://freesound.org/people/mrickey13/sounds/515625/
 
-        
+
 
         Splat!.wav
 
@@ -5387,7 +5383,7 @@ PrefabInstance:
 
         https://freesound.org/people/Whiprealgood/sounds/87535/
 
-        
+
 
         Hit
         a ball
@@ -5398,7 +5394,7 @@ PrefabInstance:
 
         https://freesound.org/people/Breviceps/sounds/457039/
 
-        
+
 
         bubble
         pop 1
@@ -5409,7 +5405,7 @@ PrefabInstance:
 
         https://freesound.org/people/nomentero/sounds/744139/
 
-        
+
 
         Lazer
         shot - 2
@@ -5420,7 +5416,7 @@ PrefabInstance:
 
         https://freesound.org/people/colorsCrimsonTears/sounds/580308/
 
-        
+
 
         Water
         Squirt
@@ -5431,7 +5427,7 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/737235/
 
-        
+
 
         Sizzle.wav
 
@@ -5442,7 +5438,7 @@ PrefabInstance:
 
         https://freesound.org/people/connersaw8/sounds/124110/
 
-        
+
 
         Step
         on a slug (Splat!) 2
@@ -5453,7 +5449,7 @@ PrefabInstance:
 
         https://freesound.org/people/Breviceps/sounds/447930/
 
-        
+
 
         Dissolving
         pill
@@ -5464,7 +5460,7 @@ PrefabInstance:
 
         https://freesound.org/people/Dev-16/sounds/826379/
 
-        
+
 
         Sticky
         Gross Squeeze.mp3
@@ -5475,7 +5471,7 @@ PrefabInstance:
 
         https://freesound.org/people/DARTEKZ_GAMEZ/sounds/649362/
 
-        
+
 
         boing.wav
 
@@ -5486,7 +5482,7 @@ PrefabInstance:
 
         https://freesound.org/people/BranRainey/sounds/108737/
 
-        
+
 
         Slime
         Squish
@@ -5497,7 +5493,7 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/442772/
 
-        
+
 
         Cute
         Monster Wiggle
@@ -5508,7 +5504,7 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/442880/
 
-        
+
 
         male_hurt3.ogg
 
@@ -5519,7 +5515,7 @@ PrefabInstance:
 
         https://freesound.org/people/micahlg/sounds/413177/
 
-        
+
 
         Whoosh
         / Dash
@@ -5530,7 +5526,7 @@ PrefabInstance:
 
         https://freesound.org/people/Kastenfrosch/sounds/521999/
 
-        
+
 
         Footstep
         on Stone
@@ -5541,7 +5537,7 @@ PrefabInstance:
 
         https://freesound.org/people/sgossner/sounds/197778/
 
-        
+
 
         Slime
         Jump 1
@@ -5552,7 +5548,7 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/751341/
 
-        
+
 
         Slime
         Jump 2
@@ -5563,7 +5559,7 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/751342/
 
-        
+
 
         Slime
         Attack 1
@@ -5574,7 +5570,7 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/751338/
 
-        
+
 
         Slime
         Death
@@ -5585,7 +5581,7 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/751340/
 
-        
+
 
         Swing
         Woosh
@@ -5596,7 +5592,7 @@ PrefabInstance:
 
         https://freesound.org/people/Jofae/sounds/389590/
 
-        
+
 
         Pop
         1.ogg
@@ -5607,7 +5603,7 @@ PrefabInstance:
 
         https://freesound.org/people/FourthWoods/sounds/439184/
 
-        
+
 
         male_hurt10.ogg
 
@@ -5618,7 +5614,7 @@ PrefabInstance:
 
         https://freesound.org/people/micahlg/sounds/413175/
 
-        
+
 
         Explosion
         (Pas).wav
@@ -5629,7 +5625,7 @@ PrefabInstance:
 
         https://freesound.org/people/studiomandragore/sounds/401628/
 
-        
+
 
         Throwing
         / Whip Effect
@@ -5640,7 +5636,7 @@ PrefabInstance:
 
         https://freesound.org/people/denao270/sounds/346373/
 
-        
+
 
         Toilet
         Seat
@@ -5651,7 +5647,7 @@ PrefabInstance:
 
         https://freesound.org/people/gmarchisio/sounds/168253/
 
-        
+
 
         PlasticImpactB5.wav
 
@@ -5662,7 +5658,7 @@ PrefabInstance:
 
         https://freesound.org/people/jomse/sounds/525105/
 
-        
+
 
         PowerUp.wav
 
@@ -5673,7 +5669,7 @@ PrefabInstance:
 
         https://freesound.org/people/kianda/sounds/328120/
 
-        
+
 
         PotionDrinkLONG.wav
 
@@ -5692,7 +5688,7 @@ PrefabInstance:
         Playback
         volume adjusted for the game.
 
-        
+
 
         spoon_glass.wav
 
@@ -5703,7 +5699,7 @@ PrefabInstance:
 
         https://freesound.org/people/estupe/sounds/186348/
 
-        
+
 
         Glass
         Break
@@ -5714,7 +5710,7 @@ PrefabInstance:
 
         https://freesound.org/people/unfa/sounds/221528/
 
-        
+
 
         bottle
         break.wav
@@ -5725,7 +5721,7 @@ PrefabInstance:
 
         https://freesound.org/people/DeezSoundzTho/sounds/407431/
 
-        
+
 
         rpgPowerup.wav
 
@@ -5736,7 +5732,7 @@ PrefabInstance:
 
         https://freesound.org/people/colorsCrimsonTears/sounds/577965/
 
-        
+
 
         Power
         down - Rpg
@@ -5747,7 +5743,7 @@ PrefabInstance:
 
         https://freesound.org/people/colorsCrimsonTears/sounds/577960/
 
-        
+
 
         Good
         Phone Notification Sound
@@ -5758,9 +5754,9 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/782969/
 
-        
 
-        
+
+
 
         Item
         or Material Pickup Pop 1 of 3
@@ -5771,7 +5767,7 @@ PrefabInstance:
 
         https://freesound.org/people/el_boss/sounds/665183/
 
-        
+
 
         Picking
         Up A Small Item
@@ -5782,18 +5778,18 @@ PrefabInstance:
 
         https://freesound.org/people/qubodup/sounds/822565/
 
-        
+
 
         <color=orange"><size=150%>MUSIC<size=100%></color>
 
-        
+
 
         All
         music below is distributed under CC0 1.0 Universal.
 
         https://creativecommons.org/publicdomain/zero/1.0/
 
-        
+
 
         Hyperactive
         chiptune loop
@@ -5804,7 +5800,7 @@ PrefabInstance:
 
         https://freesound.org/people/Rolly-SFX/sounds/626274/
 
-        
+
 
         Simple
         Game Music Loop
@@ -5815,7 +5811,7 @@ PrefabInstance:
 
         https://freesound.org/people/Seth_Makes_Sounds/sounds/684511/
 
-        
+
 
         Chippy
         Song Thing
@@ -5826,7 +5822,6 @@ PrefabInstance:
 
         https://freesound.org/people/Seth_Makes_Sounds/sounds/663445/
 
-        
 
 
 
@@ -5838,7 +5833,8 @@ PrefabInstance:
 
 
 
-        
+
+
 
         <color=orange"><size=150%>THANK
         YOU FOR PLAYING!<size=100%></color>'
@@ -7880,7 +7876,7 @@ Transform:
   m_GameObject: {fileID: 435784231}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -26.13, y: 1.23, z: -52.87}
+  m_LocalPosition: {x: -25.97, y: 0.75, z: -60.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16266,7 +16262,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.31
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalPosition.y
@@ -16274,7 +16270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.03
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2781958926580516835, guid: 95ff53a536ac15246892596bb0b68e88, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24248,14 +24244,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1635795148}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -31.51, y: 1.23, z: -51.71}
+  m_LocalRotation: {x: 0.13052616, y: 0, z: 0, w: 0.9914449}
+  m_LocalPosition: {x: -33.32, y: 0.89, z: -51.260002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1119700566}
   m_Father: {fileID: 1020233327}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 15, y: 0, z: 0}
 --- !u!114 &1635795150
 MonoBehaviour:
   m_ObjectHideFlags: 0
