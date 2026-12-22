@@ -4905,7 +4905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5503620627563019451, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_text
-      value: Toon Defence
+      value: Toon Defense
       objectReference: {fileID: 0}
     - target: {fileID: 5503620627563019451, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_fontSize
