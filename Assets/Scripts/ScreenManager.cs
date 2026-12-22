@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ScreenManager : MonoBehaviour
 {
@@ -15,6 +15,8 @@ public class ScreenManager : MonoBehaviour
     public GameObject pauseScreen;
     public GameObject cameraRig;
     public GameObject player;
+    private string currentMenuPage;
+    private bool isQuitting;
     private BasicCameraOrbit mouseControls;
     private PlayerMovement playerMovement;
     public bool menuMouseMode;
@@ -45,9 +47,11 @@ public class ScreenManager : MonoBehaviour
             mouseControls.LockedRotation = false;
         }
     }
-    
+
     public void ReloadCurrentScene()
     {
+        MenuAudio.Instance?.PlayClick();
+
         // Reloads the active scene using its build index
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         menuMouseMode = false;
@@ -55,11 +59,25 @@ public class ScreenManager : MonoBehaviour
 
     public void QuitGame()
     {
+        if (isQuitting)
+            return;
+
+        isQuitting = true;
+        MenuAudio.Instance?.PlayClick();
+        StartCoroutine(QuitAfterClick());
+    }
+
+    private IEnumerator QuitAfterClick()
+    {
+        yield return new WaitForSecondsRealtime(0.1f);
+
         Application.Quit();
+
         #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
+                UnityEditor.EditorApplication.isPlaying = false;
         #endif
     }
+
     public void returnPreviousPage()
     {
         changeMenuPage(previousMenuPage);
@@ -67,6 +85,19 @@ public class ScreenManager : MonoBehaviour
 
     public void changeMenuPage(string wantedPage)
     {
+        if (!MenuPages.ContainsKey(wantedPage))
+            return;
+
+        if (wantedPage != currentMenuPage)
+        {
+            bool playNavigationSound = !string.IsNullOrEmpty(currentMenuPage) && wantedPage != "Victory" && wantedPage != "Defeat";
+
+            if (playNavigationSound)
+                MenuAudio.Instance?.PlayClick();
+
+            currentMenuPage = wantedPage;
+        }
+
         foreach (var key in MenuPages.Keys)
         {
             if (key == wantedPage)
