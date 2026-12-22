@@ -2849,7 +2849,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -97.00079, y: -115.001305}
+  m_AnchoredPosition: {x: -168.0008, y: -115.001305}
   m_SizeDelta: {x: 2502, y: 828.77}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &169895889
@@ -3112,7 +3112,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -267, y: -93}
+  m_AnchoredPosition: {x: -338, y: -93}
   m_SizeDelta: {x: 1215.838, y: 396.277}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &200950209
@@ -4835,7 +4835,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5090112317323160399, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5267710346388801832, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
@@ -11261,7 +11261,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 714, y: 185.84}
+  m_AnchoredPosition: {x: 679.5, y: 300}
   m_SizeDelta: {x: 690.96, y: 263.123}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &683612020
@@ -11284,7 +11284,19 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MOUSE\t\tMove Camera\nLEFT CLICK\tShoot\nRIGHT CLICK\tGrab Barrel"
+  m_text: 'MOUSE - Look around
+
+    LEFT CLICK - Shoot / throw
+
+    HOLD RIGHT CLICK
+    - Carry barrel
+
+    RELEASE RIGHT CLICK - Drop barrel
+
+    WHEEL DOWN - Next
+    unlocked gun
+
+    WHEEL UP - Previous unlocked gun'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
   m_sharedMaterial: {fileID: 5847501144347381412, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
@@ -27845,7 +27857,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -287, y: 274}
+  m_AnchoredPosition: {x: -358, y: 306.26}
   m_SizeDelta: {x: 690.96, y: 263.123}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1822536306
@@ -27868,8 +27880,23 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "ESC\t\t\tPause Game\nNUMBERS \t\tChange weapon\nWASD\t\tMove\nF\t\t\tUse
-    consumable\nE\t\t\tShield\nLEFT SHIFT \tDash\t\n"
+  m_text: 'WASD - Move
+
+    LEFT SHIFT - Dash
+
+    E - Shield
+
+    1-5 - Select unlocked
+    gun
+
+    F - Use item / aim Toilet Prison
+
+    F AGAIN - Cancel Toilet Prison
+    aim
+
+    ESC - Pause / Resume
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
   m_sharedMaterial: {fileID: 5847501144347381412, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
