@@ -180,6 +180,7 @@ public class PlayerHUD : HealthDisplay
             controller.enabled = false;
 
         player.transform.position = respawn.transform.position;
+        player.transform.rotation = respawn.transform.rotation;
 
         if (controller != null)
             controller.enabled = controllerWasEnabled;
