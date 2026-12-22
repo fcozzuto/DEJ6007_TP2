@@ -7,6 +7,7 @@ using UnityEngine.AI;
 public class MonsterInitializer : MonoBehaviour
 {
     private const int WaveCount = 5;
+    [SerializeField, Range(1, WaveCount)] private int wavesToPlay = WaveCount;
 
     [Header("Wave HUD")]
     [SerializeField] private WaveHUD waveHUD;
@@ -68,7 +69,7 @@ public class MonsterInitializer : MonoBehaviour
         if (!PrepareWaves())
             yield break;
 
-        for (int waveIndex = 0; waveIndex < WaveCount; waveIndex++)
+        for (int waveIndex = 0; waveIndex < wavesToPlay; waveIndex++)
         {
             
             
@@ -79,7 +80,7 @@ public class MonsterInitializer : MonoBehaviour
             int waveNumber = waveIndex + 1;
 
             if (waveHUD != null)
-                waveHUD.ShowWave(waveNumber, WaveCount);
+                waveHUD.ShowWave(waveNumber, wavesToPlay);
 
             currentEnemies.Clear();
             yield return new WaitUntil(() => Time.timeScale > 0f);
@@ -145,7 +146,7 @@ public class MonsterInitializer : MonoBehaviour
             Debug.Log($"Wave {waveNumber}/{WaveCount} cleared.", this);
         }
 
-        Debug.Log("All 5 waves cleared!", this);
+        Debug.Log($"All {wavesToPlay} waves cleared!", this);
 
         if (waveHUD != null)
             waveHUD.HideAnnouncement();
