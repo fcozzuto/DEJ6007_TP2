@@ -19,11 +19,10 @@ public class BasicCameraOrbit : MonoBehaviour
     {
         Keyboard keyboard = Keyboard.current;
 
-        // Release the mouse to be able to interact with Unity
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !screenManager.menuMouseMode)
+        // Toggle between gameplay and the Pause menu.
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
-            screenManager.changeMenuPage("Pause");
-            screenManager.previousMenuPage = "Pause";
+            screenManager.TogglePause();
         }
 
         Mouse mouse = Mouse.current;

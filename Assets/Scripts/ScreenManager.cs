@@ -78,6 +78,22 @@ public class ScreenManager : MonoBehaviour
         #endif
     }
 
+    public void TogglePause()
+    {
+        if (isQuitting)
+            return;
+
+        if (currentMenuPage == "Game")
+        {
+            previousMenuPage = "Pause";
+            changeMenuPage("Pause");
+        }
+        else if (currentMenuPage == "Pause")
+        {
+            changeMenuPage("Game");
+        }
+    }
+
     public void returnPreviousPage()
     {
         changeMenuPage(previousMenuPage);
