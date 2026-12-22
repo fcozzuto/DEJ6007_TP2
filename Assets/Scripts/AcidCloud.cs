@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class AcidCloud : MonoBehaviour
 {
+    [Header("Visuals")]
+    [SerializeField] private Transform visualRoot;
+    [SerializeField] private LineRenderer boundary;
+    [SerializeField, Min(0.01f)] private float boundaryWidth = 0.08f;
+
     private float radius;
     private float damagePerTick;
     private float tickInterval;
@@ -19,6 +24,7 @@ public class AcidCloud : MonoBehaviour
         expiresAt = originalExpiryTime;
         nextTickTime = Time.time + tickInterval;
         initialized = true;
+        ConfigureVisuals();
 
         if (loopClip != null && Time.time < expiresAt)
         {
@@ -34,6 +40,34 @@ public class AcidCloud : MonoBehaviour
             source.dopplerLevel = 0f;
             source.ignoreListenerPause = false;
             source.Play();
+        }
+    }
+
+    private void ConfigureVisuals()
+    {
+        // The prefab is built with a one-unit radius.
+        if (visualRoot != null)
+            visualRoot.localScale = Vector3.one * radius;
+
+        if (boundary == null)
+            return;
+
+        const int segments = 64;
+
+        boundary.useWorldSpace = false;
+        boundary.loop = true;
+        boundary.alignment = LineAlignment.TransformZ;
+        boundary.positionCount = segments;
+        boundary.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 1f);
+        boundary.widthMultiplier = boundaryWidth;
+        boundary.startColor = Color.white;
+        boundary.endColor = Color.white;
+
+        for (int i = 0; i < segments; i++)
+        {
+            float angle = i * Mathf.PI * 2f / segments;
+
+            boundary.SetPosition(i, new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f));
         }
     }
 

@@ -16,6 +16,9 @@ public class PlayerProjectile : MonoBehaviour
     [SerializeField, Min(0.01f)] private float repeatHitInterval = 0.15f;
 
     [Header("Acid cloud settings")]
+    [SerializeField] private AcidCloud cloudPrefab;
+    [SerializeField] private LayerMask cloudGroundLayers = 1;
+    [SerializeField, Min(0.1f)] private float cloudGroundSearchDistance = 30f;
     [SerializeField, Min(0.01f)] private float cloudRadius = 2f;
     [SerializeField, Min(0f)] private float cloudDamagePerTick = 4f;
     [SerializeField, Min(0.05f)] private float cloudTickInterval = 0.5f;
@@ -48,17 +51,19 @@ public class PlayerProjectile : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         Vector3 point = collision.contactCount > 0 ? collision.GetContact(0).point : transform.position;
-        HandleImpact(collision.collider, point);
+        Vector3 normal = collision.contactCount > 0 ? collision.GetContact(0).normal : Vector3.up;
+
+        HandleImpact(collision.collider, point, normal);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         // Enemy hurtboxes count. Pickup, water-kill and other trigger volumes do not.
         if (other.GetComponentInParent<EnemyCombat>() != null)
-            HandleImpact(other, transform.position);
+            HandleImpact(other, transform.position, Vector3.up);
     }
 
-    private void HandleImpact(Collider other, Vector3 point)
+    private void HandleImpact(Collider other, Vector3 point, Vector3 normal)
     {
         if (!initialized || endedFlight)
             return;
@@ -98,15 +103,42 @@ public class PlayerProjectile : MonoBehaviour
             return;
         }
 
-        if (impactMode == ProjectileImpactMode.AcidCloud && Time.time < expiresAt)
+        if (impactMode == ProjectileImpactMode.AcidCloud && Time.time < expiresAt && cloudPrefab != null && TryGetCloudGround(point, normal, out RaycastHit groundHit))
         {
-            GameObject cloudObject = new GameObject("Acid Cloud");
-            cloudObject.transform.position = point;
-            AcidCloud cloud = cloudObject.AddComponent<AcidCloud>();
+            AcidCloud cloud = Instantiate(cloudPrefab, groundHit.point + groundHit.normal * 0.01f, Quaternion.FromToRotation(Vector3.up, groundHit.normal));
+
             cloud.Initialize(cloudRadius, cloudDamagePerTick, cloudTickInterval, expiresAt, cloudLoop, cloudLoopVolume);
         }
 
         Destroy(gameObject);
+    }
+
+    private bool TryGetCloudGround(Vector3 point, Vector3 normal, out RaycastHit groundHit)
+    {
+        groundHit = default;
+
+        Vector3 origin = point + normal * 0.05f + Vector3.up * 0.1f;
+
+        RaycastHit[] hits = Physics.RaycastAll(origin, Vector3.down, cloudGroundSearchDistance, cloudGroundLayers, QueryTriggerInteraction.Ignore);
+
+        float nearestDistance = float.PositiveInfinity;
+        bool found = false;
+
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.normal.y < 0.5f || hit.distance >= nearestDistance)
+                continue;
+
+            // Ignore characters and crystals when finding the floor.
+            if (hit.collider.GetComponentInParent<HealthManager>() != null || hit.collider.GetComponentInParent<PlayerMovement>() != null)
+                continue;
+
+            nearestDistance = hit.distance;
+            groundHit = hit;
+            found = true;
+        }
+
+        return found;
     }
 
     private void StopPhysics()
