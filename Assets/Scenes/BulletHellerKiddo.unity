@@ -4835,7 +4835,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5090112317323160399, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5267710346388801832, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
@@ -8764,6 +8764,7 @@ MonoBehaviour:
   pauseScreen: {fileID: 2040777261}
   cameraRig: {fileID: 266261515}
   player: {fileID: 741344751}
+  musicController: {fileID: 607080804}
   menuMouseMode: 0
   previousMenuPage: 
 --- !u!1 &510022237
@@ -10036,6 +10037,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8734316102664648753, guid: 2466f7ac31946b44f8198e445a71744c, type: 3}
   m_PrefabInstance: {fileID: 596382589}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &607080801 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5541616870368847925, guid: 8c09e715b6a6b8c4c9b8b4d02dc2ccbf, type: 3}
+  m_PrefabInstance: {fileID: 376872932385911434}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &607080804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607080801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c791ce60d761e7044a67f6426f8e19be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicController
+  menuMusic: {fileID: 8300000, guid: b5d2e3d7f5c71ae47914741cd1b05b37, type: 3}
+  gameplayMusic: {fileID: 8300000, guid: fb630b4ecc2b63d40819c9ac537c60e0, type: 3}
+  creditsMusic: {fileID: 8300000, guid: dfffaebe82e22d548a64d56aa738233c, type: 3}
+  victorySound: {fileID: 8300000, guid: 60e55082d9fbb62488d74ea2196918a8, type: 3}
+  defeatSound: {fileID: 8300000, guid: 6f745abf5ea455e40bc472f19797e0c2, type: 3}
+  musicVolume: 0.5
+  resultVolume: 0.8
 --- !u!1001 &612192442
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31791,7 +31816,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5541616870368847925, guid: 8c09e715b6a6b8c4c9b8b4d02dc2ccbf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 607080804}
   m_SourcePrefab: {fileID: 100100000, guid: 8c09e715b6a6b8c4c9b8b4d02dc2ccbf, type: 3}
 --- !u!1001 &1367692457341709673
 PrefabInstance:

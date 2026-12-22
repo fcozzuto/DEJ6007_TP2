@@ -15,6 +15,7 @@ public class ScreenManager : MonoBehaviour
     public GameObject pauseScreen;
     public GameObject cameraRig;
     public GameObject player;
+    [SerializeField] private MusicController musicController;
     private string currentMenuPage;
     private bool isQuitting;
     private BasicCameraOrbit mouseControls;
@@ -114,6 +115,9 @@ public class ScreenManager : MonoBehaviour
             currentMenuPage = wantedPage;
         }
 
+        AudioListener.pause = wantedPage != "Game";
+        musicController?.PlayForPage(wantedPage, previousMenuPage);
+
         foreach (var key in MenuPages.Keys)
         {
             if (key == wantedPage)
@@ -149,5 +153,10 @@ public class ScreenManager : MonoBehaviour
                 
             }
         }
+    }
+
+    private void OnDestroy()
+    {
+        AudioListener.pause = false;
     }
 }

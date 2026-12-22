@@ -333,6 +333,16 @@ Menu hover
 https://freesound.org/people/plasterbrain/sounds/237422/
 
 
+Game Success Fanfare
+el_boss
+Victory cue
+https://freesound.org/people/el_boss/sounds/677859/
+
+Game Fail Fanfare
+el_boss
+Game Over cue
+https://freesound.org/people/el_boss/sounds/677855/
+
 MUSIC
 
 All music below is distributed under CC0 1.0 Universal.
