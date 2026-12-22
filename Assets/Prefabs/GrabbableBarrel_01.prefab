@@ -394,7 +394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8386b323b771bca4ea23d9f523cdcb07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabbableObject
-  maxHP: 50
+  maxHP: 40
   throwDamage: 25
   contactInterval: 1
   lostBelowY: -20

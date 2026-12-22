@@ -55,7 +55,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e31dea9d91f8fb64db7af0c48b8bfdde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
-  max_HP: 1000
+  max_HP: 1300
   HealthDisplay: {fileID: 6925532571725673950}
   receivePlayerBulletDamage: 0
 --- !u!114 &6925532571725673950
