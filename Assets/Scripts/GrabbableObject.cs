@@ -11,6 +11,21 @@ public class GrabbableObject : MonoBehaviour
     [SerializeField] private float lostBelowY = -20f;
     [SerializeField] private float currentHP;
 
+    [Header("Barrel audio")]
+    [SerializeField] private AudioClip grabSound;
+    [SerializeField] private AudioClip throwSound;
+    [SerializeField] private AudioClip landingSound;
+    [SerializeField] private AudioClip breakSound;
+
+    [SerializeField, Range(0f, 1f)] private float grabVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float throwVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float landingVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float breakVolume = 0.8f;
+
+    [Header("Water splash audio")]
+    [SerializeField] private AudioClip waterSplashSound;
+    [SerializeField, Range(0f, 1f)] private float waterSplashVolume = 0.8f;
+
     [Header("Break visual")]
     [SerializeField] private GameObject brokenVisualTemplate;
     [SerializeField, Min(0.1f)] private float brokenVisualLifetime = 3f;
@@ -29,6 +44,7 @@ public class GrabbableObject : MonoBehaviour
     private bool isThrown;
     private bool broken;
     private bool settled;
+    private bool landingSoundPending;
 
     private readonly Dictionary<int, float> nextContactTimes = new Dictionary<int, float>();
 
@@ -58,7 +74,10 @@ public class GrabbableObject : MonoBehaviour
 
         isHeld = true;
         settled = false;
+        landingSoundPending = false;
         body.constraints = originalConstraints;
+
+        OneShotSfx.Play(grabSound, transform.position, grabVolume, is2D: true);
 
         return true;
     }
@@ -68,8 +87,14 @@ public class GrabbableObject : MonoBehaviour
         isHeld = false;
         isThrown = thrown;
         settled = false;
+        landingSoundPending = !thrown;
 
         body.constraints = originalConstraints;
+
+        if (thrown)
+        {
+            OneShotSfx.Play(throwSound, transform.position, throwVolume, is2D: true);
+        }
     }
 
     public void TakeContactDamage(EnemyCombat enemy)
@@ -114,6 +139,8 @@ public class GrabbableObject : MonoBehaviour
         // Water breaks the object even while it is being carried.
         if (other.gameObject.layer == waterLayer)
         {
+            OneShotSfx.Play(waterSplashSound, transform.position, waterSplashVolume);
+
             BreakObject();
             return;
         }
@@ -183,6 +210,14 @@ public class GrabbableObject : MonoBehaviour
             body.constraints = RigidbodyConstraints.FreezeAll;
 
             settled = true;
+
+            if (landingSoundPending)
+            {
+                landingSoundPending = false;
+
+                OneShotSfx.Play(landingSound, transform.position, landingVolume);
+            }
+
             break;
         }
     }
@@ -193,6 +228,10 @@ public class GrabbableObject : MonoBehaviour
             return;
 
         broken = true;
+        landingSoundPending = false;
+
+        OneShotSfx.Play(breakSound, transform.position, breakVolume);
+
         currentHP = 0f;
         hitbox.enabled = false;
 

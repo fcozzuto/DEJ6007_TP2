@@ -36,11 +36,14 @@ public class PlayerHUD : HealthDisplay
 
     [SerializeField] private Color lowHealthColor = Color.red;
 
-    [SerializeField, Min(0.01f)]
-    private float pulseSpeed = 1f;
+    [SerializeField, Min(0.01f)] private float pulseSpeed = 1f;
     public GameObject respawn;
     public GameObject player;
     [SerializeField, Min(0f)] private float deathPoseHold = 1f;
+
+    [Header("Respawn audio")]
+    [SerializeField] private AudioClip respawnSound;
+    [SerializeField, Range(0f, 1f)] private float respawnVolume = 0.8f;
 
     private bool isRespawning;
 
@@ -192,6 +195,8 @@ public class PlayerHUD : HealthDisplay
 
         if (characterAudio != null)
             characterAudio.ResetAfterRespawn();
+
+        OneShotSfx.Play(respawnSound, player.transform.position, respawnVolume, is2D: true);
 
         if (animator != null)
             animator.Play("Base Layer.Idle_Battle_SwordAndShield", 0, 0f);

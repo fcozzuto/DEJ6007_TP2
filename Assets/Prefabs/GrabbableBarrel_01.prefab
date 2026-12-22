@@ -291,7 +291,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2781958926580516835}
-  - component: {fileID: 4499313367849899788}
   - component: {fileID: 2801939385018178493}
   - component: {fileID: 8726773986731011385}
   - component: {fileID: 8000610882607492571}
@@ -319,21 +318,6 @@ Transform:
   - {fileID: 1233194549765420035}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4499313367849899788
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1773533084949674274}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 801749713056f8440a155203e8259c6e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  wholeObject: {fileID: 5646960403914091413}
-  fracturedObject: {fileID: 1233194549765420035}
-  isCyclic: 0
 --- !u!54 &2801939385018178493
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -399,6 +383,16 @@ MonoBehaviour:
   contactInterval: 1
   lostBelowY: -20
   currentHP: 0
+  grabSound: {fileID: 8300000, guid: 04efd4d2166c9a840b2a20beb6d45bb6, type: 3}
+  throwSound: {fileID: 8300000, guid: 2a5bda65dc2f44249aba7c6052e12abe, type: 3}
+  landingSound: {fileID: 8300000, guid: 84f8b14aa3d671847b18ff42e0a1faf1, type: 3}
+  breakSound: {fileID: 8300000, guid: 8bfeea5c31384724980be53691828194, type: 3}
+  grabVolume: 0.8
+  throwVolume: 0.8
+  landingVolume: 0.8
+  breakVolume: 0.8
+  waterSplashSound: {fileID: 8300000, guid: a0bc62710f9df364cb628f22a9945630, type: 3}
+  waterSplashVolume: 0.8
   brokenVisualTemplate: {fileID: 1897984962100424377}
   brokenVisualLifetime: 3
 --- !u!1 &1897984962100424377

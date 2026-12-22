@@ -18,6 +18,10 @@ public class GunControls : MonoBehaviour
     private AudioSource firingAudio;
     private float nextFireSoundTime;
 
+    [Header("Weapon switching audio")]
+    [SerializeField] private AudioClip weaponSwitchSound;
+    [SerializeField, Range(0f, 1f)] private float weaponSwitchVolume = 0.8f;
+
     [Serializable]
     private class WeaponSetup
     {
@@ -259,6 +263,10 @@ public class GunControls : MonoBehaviour
         if (!weaponModelsVisible || !IsWeaponUnlocked(index) || IsBusy || IsBurstRunning)
             return;
 
+        bool playSwitchSound =
+            SelectedWeaponIndex >= 0 &&
+            SelectedWeaponIndex != index;
+
         WeaponSetup selectedWeapon = weapons[index];
 
         for (int i = 0; i < weapons.Length; i++)
@@ -273,6 +281,11 @@ public class GunControls : MonoBehaviour
 
         SelectedWeaponIndex = index;
         SelectionChanged?.Invoke();
+
+        if (playSwitchSound && firingAudio != null && weaponSwitchSound != null)
+        {
+            firingAudio.PlayOneShot(weaponSwitchSound, weaponSwitchVolume);
+        }
     }
 
     private Vector3 GetAimPoint()

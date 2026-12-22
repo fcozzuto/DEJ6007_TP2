@@ -15,6 +15,13 @@ public class PlayerShield : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float endVolume = 0.8f;
     [SerializeField, Range(0f, 1f)] private float readyVolume = 0.8f;
 
+    [Header("Shield hit audio")]
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.8f;
+    [SerializeField, Min(0.05f)] private float hitSoundInterval = 0.15f;
+
+    private float nextHitSoundTime;
+
     private CharacterAudio characterAudio;
 
     private float shieldEndTime;
@@ -99,6 +106,15 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    public void PlayHitSound()
+    {
+        if (!IsInvulnerable || hitSound == null || Time.time < nextHitSoundTime)
+            return;
+
+        nextHitSoundTime = Time.time + hitSoundInterval;
+        PlayShieldSound(hitSound, hitVolume);
+    }
+
     private void PlayShieldSound(AudioClip clip, float volume)
     {
         if (characterAudio != null)
@@ -109,6 +125,7 @@ public class PlayerShield : MonoBehaviour
     {
         shieldEndTime = 0f;
         shieldReadyTime = 0f;
+        nextHitSoundTime = 0f;
 
         endSoundPending = false;
         readySoundPending = false;

@@ -72,9 +72,16 @@ public class EnemyProjectile : MonoBehaviour
 
             PlayerShield shield = receiver.GetComponent<PlayerShield>();
 
-            if (damage > 0f && receiver.CurrentHP > 0f && (shield == null || !shield.IsInvulnerable))
+            if (damage > 0f && receiver.CurrentHP > 0f)
             {
-                receiver.InflictDamage(damage);
+                if (shield != null && shield.IsInvulnerable)
+                {
+                    shield.PlayHitSound();
+                }
+                else
+                {
+                    receiver.InflictDamage(damage);
+                }
             }
 
             Destroy(gameObject);

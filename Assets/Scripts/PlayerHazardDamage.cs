@@ -5,6 +5,10 @@ public class PlayerHazardDamage : MonoBehaviour
 {
     [SerializeField, Min(0.05f)] private float contactInterval = 1f;
 
+    [Header("Water splash audio")]
+    [SerializeField] private AudioClip waterSplashSound;
+    [SerializeField, Range(0f, 1f)] private float waterSplashVolume = 0.8f;
+
     private HealthManager health;
     private PlayerShield shield;
     private int waterLayer;
@@ -43,6 +47,8 @@ public class PlayerHazardDamage : MonoBehaviour
 
             lastWaterKillFrame = Time.frameCount;
             nextContactTime = Time.time + contactInterval;
+
+            OneShotSfx.Play(waterSplashSound, transform.position, waterSplashVolume, is2D: true);
 
             health.InflictDamage(health.CurrentHP);
             return;

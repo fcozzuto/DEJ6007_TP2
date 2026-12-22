@@ -12325,6 +12325,9 @@ MonoBehaviour:
   activationVolume: 0.8
   endVolume: 0.8
   readyVolume: 0.8
+  hitSound: {fileID: 8300000, guid: d038e8901ddf5da4892fdefcd1ecf647, type: 3}
+  hitVolume: 0.8
+  hitSoundInterval: 0.15
 --- !u!114 &741344758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12414,6 +12417,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHazardDamage
   contactInterval: 1
+  waterSplashSound: {fileID: 8300000, guid: a0bc62710f9df364cb628f22a9945630, type: 3}
+  waterSplashVolume: 0.8
 --- !u!114 &741344763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25480,6 +25485,8 @@ MonoBehaviour:
   bulletPrefab: {fileID: -8673247425229370643, guid: 2672038e73c9ea145a81c06084342c83, type: 3}
   gunPoint: {fileID: 2012611991}
   bulletTarget: {fileID: 0}
+  weaponSwitchSound: {fileID: 8300000, guid: 474835402dfbddc4a90743121c1b87b4, type: 3}
+  weaponSwitchVolume: 0.8
   weapons:
   - gunName: Banana
     model: {fileID: 744980919}
@@ -30177,6 +30184,8 @@ MonoBehaviour:
   respawn: {fileID: 1677001021}
   player: {fileID: 741344751}
   deathPoseHold: 1
+  respawnSound: {fileID: 8300000, guid: 470b61c1a72de304ba0312aefd575c60, type: 3}
+  respawnVolume: 0.8
 --- !u!224 &2042407955
 RectTransform:
   m_ObjectHideFlags: 0

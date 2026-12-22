@@ -282,6 +282,57 @@ qubodup
 Weapon pickup
 https://freesound.org/people/qubodup/sounds/822565/
 
+stick.wav
+herraportti
+Weapon switching
+https://freesound.org/people/herraportti/sounds/436668/
+
+Shield Hit
+JustInvoke
+Shield absorbing a projectile
+https://freesound.org/people/JustInvoke/sounds/138487/
+
+Big Water Splash
+qubodup
+Water splash
+https://freesound.org/people/qubodup/sounds/442773/
+
+Teleport
+Fupicat
+Player respawn
+https://freesound.org/people/Fupicat/sounds/538154/
+
+Grab 1
+ihitokage
+Barrel grab
+https://freesound.org/people/ihitokage/sounds/395328/
+
+Swosh / Whoosh / Air Cut
+qubodup
+Barrel throw
+https://freesound.org/people/qubodup/sounds/60030/
+
+wooden-crate-impact2.wav
+DeltaCode
+Dropped barrel impact
+https://freesound.org/people/DeltaCode/sounds/667654/
+
+Barrel Break 4.wav
+kevinkace
+Barrel breaking
+https://freesound.org/people/kevinkace/sounds/66772/
+
+menu click
+Leszek_Szary
+Menu clicks, Back, Pause and Resume
+https://freesound.org/people/Leszek_Szary/sounds/146722/
+
+Hover 1
+plasterbrain
+Menu hover
+https://freesound.org/people/plasterbrain/sounds/237422/
+
+
 MUSIC
 
 All music below is distributed under CC0 1.0 Universal.
