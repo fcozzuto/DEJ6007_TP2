@@ -22,6 +22,7 @@ public class ToiletSeatProjectile : MonoBehaviour
     private GameObject prisonPrefab;
     private bool hasHit;
 
+    // Sets up the throw and freeze effect, ignoring the owner's colliders during flight.
     public void Launch(Vector3 velocity, GameObject owner, float duration, GameObject visualPrefab)
     {
         freezeDuration = duration;
@@ -45,6 +46,7 @@ public class ToiletSeatProjectile : MonoBehaviour
         Destroy(gameObject, 8f);
     }
 
+    // Spins the visible seat without changing its flight direction or collider.
     private void Update()
     {
         if (spinRoot != null)
@@ -53,6 +55,7 @@ public class ToiletSeatProjectile : MonoBehaviour
         }
     }
 
+    // Freezes a living enemy on the first impact, plays the matching sound and removes the seat.
     private void OnCollisionEnter(Collision collision)
     {
         if (hasHit)
@@ -79,6 +82,7 @@ public class ToiletSeatProjectile : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // Plays a positional impact clip on a temporary object so the sound outlasts the seat.
     private void PlayImpactSound(AudioClip clip, Vector3 position, float volume)
     {
         if (clip == null)

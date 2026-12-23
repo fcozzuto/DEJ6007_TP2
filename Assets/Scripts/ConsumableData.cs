@@ -8,6 +8,7 @@ public enum ConsumableType
     SpeedBoost
 }
 
+// Inspector-editable settings shared by a consumable pickup and its effect.
 [CreateAssetMenu(menuName = "TP2/Consumable")]
 public class ConsumableData : ScriptableObject
 {

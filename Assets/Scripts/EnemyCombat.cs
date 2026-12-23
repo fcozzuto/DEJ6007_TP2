@@ -66,8 +66,10 @@ public class EnemyCombat : MonoBehaviour
     private int grabbableMask;
     private bool blockedByObject;
 
+    // Returns this living enemy's contact damage, including its damage multiplier.
     public float ContactDamage => stats != null && health != null && health.CurrentHP > 0f ? Mathf.Max(0f, stats.BulletDamage * damageMultiplier) : 0f;
 
+    // Loads the monster stats, finds the player and sets up navigation and combat references.
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -107,6 +109,7 @@ public class EnemyCombat : MonoBehaviour
         cooldownRemaining = burstCooldown;
     }
 
+    // Starts the idle animation and chooses a crystal if none has been assigned yet.
     private void Start()
     {
         PlayAnimation(stats.IdleAnimation);
@@ -115,12 +118,14 @@ public class EnemyCombat : MonoBehaviour
             ChooseTarget();
     }
 
+    // Receives the scene's crystal targets from the spawner and chooses a destination.
     public void Initialize(Transform[] targets)
     {
         crystalTargets = targets;
         ChooseTarget();
     }
 
+    // Checks that a target still exists, is active and has HP remaining if it uses health.
     private bool IsValidTarget(Transform candidate)
     {
         if (candidate == null || !candidate.gameObject.activeInHierarchy)
@@ -133,6 +138,7 @@ public class EnemyCombat : MonoBehaviour
         return targetHealth == null || targetHealth.CurrentHP > 0f;
     }
 
+    // Selects the intact crystal with the shortest complete NavMesh route from this enemy.
     private void ChooseTarget()
     {
         nextTargetCheck = Time.time + targetCheckInterval;
@@ -169,6 +175,7 @@ public class EnemyCombat : MonoBehaviour
                     continue;
                 }
 
+                // Measure the walking route instead of straight-line distance across water or gaps.
                 float distance = 0f;
                 Vector3[] corners = path.corners;
 
@@ -203,6 +210,7 @@ public class EnemyCombat : MonoBehaviour
             animator.SetFloat("AttackSpeed", 1f);
     }
 
+    // Coordinates crystal travel, reactions to the nearby player, obstacles and attack timing.
     private void Update()
     {
         if (health.CurrentHP <= 0f || freeze.IsFrozen || hitAnimationPlaying)
@@ -280,6 +288,7 @@ public class EnemyCombat : MonoBehaviour
             MoveToTarget();
     }
 
+    // Moves toward the chosen crystal, refreshing the destination at a short interval.
     private void MoveToTarget()
     {
         if (!agent.enabled || !agent.isOnNavMesh)
@@ -295,12 +304,14 @@ public class EnemyCombat : MonoBehaviour
         }
     }
 
+    // Pauses the NavMeshAgent when it is enabled and placed on a NavMesh.
     private void StopMoving()
     {
         if (agent.enabled && agent.isOnNavMesh)
             agent.isStopped = true;
     }
 
+    // Aims at the shooting target's collider centre, with a fallback for targets without one.
     private Vector3 GetAimPoint()
     {
         if (shootTarget == null)
@@ -311,6 +322,7 @@ public class EnemyCombat : MonoBehaviour
         return targetCollider != null ? targetCollider.bounds.center : shootTarget.position + Vector3.up * 0.5f;
     }
 
+    // Advances an aimed burst after the animation has released its first shot.
     private void UpdateAttack()
     {
         if (waitingForAttackRelease)
@@ -320,6 +332,7 @@ public class EnemyCombat : MonoBehaviour
             UpdateAimedBurst(Time.deltaTime);
     }
 
+    // Creates a projectile with this enemy as its owner and enough lifetime to reach the target.
     private void Fire(Vector3 direction)
     {
         if (direction.sqrMagnitude < 0.0001f)
@@ -338,6 +351,7 @@ public class EnemyCombat : MonoBehaviour
         shot.Initialize(gameObject, direction * speed, stats.BulletDamage * damageMultiplier, stats.UseGravity, lifetime, stats.MonsterDetectionRange);
     }
 
+    // Changes the animation state without restarting the same looping state every frame.
     private void PlayAnimation(string stateName, bool restart = false)
     {
         if (animator == null || string.IsNullOrEmpty(stateName))
@@ -351,6 +365,7 @@ public class EnemyCombat : MonoBehaviour
         currentAnimation = stateName;
     }
 
+    // Starts an attack animation and waits for its release event before firing.
     private void PlayAttackAnimation()
     {
         if (deathAnimationStarted || hitAnimationPlaying || freeze.IsFrozen || animator == null)
@@ -365,6 +380,7 @@ public class EnemyCombat : MonoBehaviour
         PlayAnimation(stats.ShootAnimation, true);
     }
 
+    // Returns to movement or idle after the hit reaction or attack has finished.
     private void LateUpdate()
     {
         if (animator == null || deathAnimationStarted || health.CurrentHP <= 0f || freeze.IsFrozen)
@@ -406,6 +422,7 @@ public class EnemyCombat : MonoBehaviour
         PlayAnimation(moving ? stats.MoveAnimation : stats.IdleAnimation);
     }
 
+    // Cancels combat, disables navigation and plays the death animation once.
     public void PlayDeathAnimation()
     {
         if (deathAnimationStarted)
@@ -429,8 +446,8 @@ public class EnemyCombat : MonoBehaviour
         PlayAnimation(stats.DeathAnimation, true);
     }
 
-    // Called by an Animation Event.
-    // animationFireWindow is a duration in the original animation clip.
+    // Animation event: releases the radial ring or starts the aimed burst at the firing pose.
+    // The fire-window parameter is the duration of the firing section in the original clip.
     public void ReleaseAttack(float animationFireWindow)
     {
         if (!waitingForAttackRelease || deathAnimationStarted || hitAnimationPlaying || health.CurrentHP <= 0f || freeze.IsFrozen)
@@ -459,6 +476,7 @@ public class EnemyCombat : MonoBehaviour
             if (forward.sqrMagnitude < 0.0001f)
                 forward = transform.forward;
 
+            // Rotate the aimed direction around the vertical axis to form StarFish's ring.
             for (int i = 0; i < count; i++)
             {
                 Vector3 direction = Quaternion.AngleAxis(i * 360f / count, Vector3.up) * forward.normalized;
@@ -486,10 +504,12 @@ public class EnemyCombat : MonoBehaviour
         UpdateAimedBurst(0f);
     }
 
+    // Releases due shots and starts the attack cooldown when the aimed burst ends.
     private void UpdateAimedBurst(float elapsedTime)
     {
         shotDelayRemaining -= elapsedTime;
 
+        // Catch up overdue shots in the same frame rather than stretching the burst.
         while (shotsRemaining > 0 && shotDelayRemaining <= 0f)
         {
             Fire(GetAimPoint() - muzzle.position);
@@ -507,6 +527,7 @@ public class EnemyCombat : MonoBehaviour
             shotDelayRemaining += Mathf.Max(0f, stats.BulletTimer);
         }
     }
+    // Interrupts the current attack, stops movement and starts a hit reaction at normal speed.
     public void PlayHitAnimation()
     {
         if (!isActiveAndEnabled || deathAnimationStarted || hitAnimationPlaying || health.CurrentHP <= 0f || freeze.IsFrozen || animator == null)
@@ -542,6 +563,7 @@ public class EnemyCombat : MonoBehaviour
         PlayAnimation(stats.HitAnimation, true);
     }
 
+    // Turns toward the shooting target and reports when the enemy is close enough to facing it.
     private bool FaceShootTarget()
     {
         Vector3 direction = GetAimPoint() - transform.position;
@@ -557,6 +579,7 @@ public class EnemyCombat : MonoBehaviour
         return Quaternion.Angle(transform.rotation, desiredRotation) <= 10f;
     }
 
+    // Chases or retreats from a nearby player, otherwise lets crystal travel continue.
     private bool HandlePlayerMovement()
     {
         if (!agent.enabled || !agent.isOnNavMesh)
@@ -626,6 +649,7 @@ public class EnemyCombat : MonoBehaviour
         return true;
     }
 
+    // Accepts a reachable NavMesh destination, with extra checks for sensible retreat routes.
     private bool TryMoveToPosition(Vector3 destination, float stoppingDistance, bool retreat)
     {
         NavMeshQueryFilter filter = new NavMeshQueryFilter
@@ -678,6 +702,7 @@ public class EnemyCombat : MonoBehaviour
         return true;
     }
 
+    // Checks overlapping props and the next movement step for barrels blocking the enemy.
     private bool CheckForBlockingObjects()
     {
         if (physicsBody == null || movementCollider == null || !agent.enabled || !agent.isOnNavMesh)
@@ -716,6 +741,7 @@ public class EnemyCombat : MonoBehaviour
         return blocked;
     }
 
+    // Damages a blocking prop and reports whether it still obstructs movement.
     private bool ContactBlockingObject(Collider other, Vector3 direction)
     {
         GrabbableObject prop = other.GetComponentInParent<GrabbableObject>();

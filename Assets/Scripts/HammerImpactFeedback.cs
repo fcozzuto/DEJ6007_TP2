@@ -19,6 +19,7 @@ public class HammerImpactFeedback : MonoBehaviour
     private float elapsed;
     private bool playing;
 
+    // Prepares per-instance colour settings and clears the aura and smoke until the effect is used.
     private void Awake()
     {
         properties = new MaterialPropertyBlock();
@@ -30,6 +31,7 @@ public class HammerImpactFeedback : MonoBehaviour
             smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 
+    // Starts the aura and smoke using the actual Hammer damage radius.
     public void Play(float damageRadius)
     {
         if (auraRenderer == null)
@@ -54,6 +56,7 @@ public class HammerImpactFeedback : MonoBehaviour
         }
     }
 
+    // Expands the aura, holds it at full size, then fades and removes the effect.
     private void Update()
     {
         if (!playing)
@@ -75,6 +78,7 @@ public class HammerImpactFeedback : MonoBehaviour
             Destroy(gameObject);
     }
 
+    // Sets the aura's diameter and opacity without changing its shared material.
     private void DrawAura(float radius, float opacity)
     {
         float diameter = radius * 2f;

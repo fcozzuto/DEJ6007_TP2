@@ -13,6 +13,7 @@ public class ProjectileImpactAudio : MonoBehaviour
     private const int MaximumImpactVoices = 8;
     private static readonly List<AudioSource> activeSources = new List<AudioSource>();
 
+    // Plays a positional impact sound, limiting repeated hits and the total active impact voices.
     public void PlayImpact(Vector3 position)
     {
         if (impactSound == null || Time.time < nextImpactTime)

@@ -32,8 +32,11 @@ public class GrabbableObject : MonoBehaviour
 
     public event Action Broken;
 
+    // Only intact objects that are neither carried nor in flight can be picked up.
     public bool CanBeGrabbed => !broken && !isHeld && !isThrown;
+    // An intact object blocks monsters only while it is neither carried nor thrown.
     public bool IsObstacle => !broken && !isHeld && !isThrown;
+    // Exposes the object's remaining health without allowing it to be changed directly.
     public float CurrentHP => currentHP;
 
     private Rigidbody body;
@@ -50,6 +53,7 @@ public class GrabbableObject : MonoBehaviour
 
     private int waterLayer;
 
+    // Caches the rigidbody and collider, saves its constraints and fills its HP.
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
@@ -60,6 +64,7 @@ public class GrabbableObject : MonoBehaviour
         currentHP = maxHP;
     }
 
+    // Breaks objects that fall below the map so their spawn point can replace them.
     private void Update()
     {
         // Recover props that fall out of the map.
@@ -67,6 +72,7 @@ public class GrabbableObject : MonoBehaviour
             BreakObject();
     }
 
+    // Marks an available object as held, restores its saved constraints and plays the grab sound.
     public bool TryBeginCarry()
     {
         if (!CanBeGrabbed)
@@ -82,6 +88,7 @@ public class GrabbableObject : MonoBehaviour
         return true;
     }
 
+    // Marks the object as dropped or thrown and prepares the matching impact behaviour.
     public void EndCarry(bool thrown)
     {
         isHeld = false;
@@ -97,6 +104,7 @@ public class GrabbableObject : MonoBehaviour
         }
     }
 
+    // Lets each living, unfrozen enemy damage the obstacle at its own timed interval.
     public void TakeContactDamage(EnemyCombat enemy)
     {
         if (!IsObstacle || enemy == null || !enemy.isActiveAndEnabled)
@@ -126,11 +134,13 @@ public class GrabbableObject : MonoBehaviour
             BreakObject();
     }
 
+    // Identifies player and projectile contacts that do not break or damage the object.
     private bool IsIgnoredContact(Collider other)
     {
         return other.GetComponentInParent<PlayerMovement>() != null || other.GetComponentInParent<EnemyProjectile>() != null || other.GetComponentInParent<PlayerProjectile>() != null;
     }
 
+    // Handles water, thrown impacts and enemy contact damage according to the object's state.
     private void HandleContact(Collider other)
     {
         if (broken)
@@ -170,26 +180,31 @@ public class GrabbableObject : MonoBehaviour
             TakeContactDamage(enemy);
     }
 
+    // Checks newly entered trigger contacts, including water and enemy hurtboxes.
     private void OnTriggerEnter(Collider other)
     {
         HandleContact(other);
     }
 
+    // Keeps checking overlapping hazards and enemies while contact continues.
     private void OnTriggerStay(Collider other)
     {
         HandleContact(other);
     }
 
+    // Handles the first solid impact, including breaking a thrown object.
     private void OnCollisionEnter(Collision collision)
     {
         HandleSolidContact(collision);
     }
 
+    // Keeps checking solid contacts for enemy damage and a dropped object's settling.
     private void OnCollisionStay(Collision collision)
     {
         HandleSolidContact(collision);
     }
 
+    // Processes solid contact and locks a dropped object in place once its motion settles.
     private void HandleSolidContact(Collision collision)
     {
         HandleContact(collision.collider);
@@ -223,6 +238,7 @@ public class GrabbableObject : MonoBehaviour
         }
     }
 
+    // Plays the break feedback, notifies the spawn point and removes the intact object once.
     private void BreakObject()
     {
         if (broken)

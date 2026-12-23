@@ -9,13 +9,13 @@ public class ShadowManager : MonoBehaviour
     private ShadowRecorder shadowRecord;
     public GameObject shadowPrefab;
     public GameObject shadowSpawn;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Finds the movement recorder used by the shadow prototype.
     void Start()
     {
         shadowRecord = shadowManager.GetComponent<ShadowRecorder>();
     }
 
-    // Update is called once per frame
+    // Uses P to lock the recording and spawn a shadow for playback.
     void Update()
     {
         if (Keyboard.current.pKey.wasPressedThisFrame)
@@ -26,6 +26,7 @@ public class ShadowManager : MonoBehaviour
 
         }
     }
+    // Moves a shadow through the saved positions with delays derived from the recorded timestamps.
     public IEnumerator playbackPositions(GameObject shadow)
     {
         int i = 0;

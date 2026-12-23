@@ -9,6 +9,7 @@ public class GrabbableSpawnPoint : MonoBehaviour
     private GrabbableObject currentObject;
     private float nextSpawnTime;
 
+    // Checks that this spawn point has an object prefab assigned.
     private void Start()
     {
         if (objectPrefab == null)
@@ -18,6 +19,7 @@ public class GrabbableSpawnPoint : MonoBehaviour
         }
     }
 
+    // Spawns a replacement when the delay has passed and the spawn area is clear.
     private void Update()
     {
         if (currentObject != null || Time.time < nextSpawnTime)
@@ -34,6 +36,7 @@ public class GrabbableSpawnPoint : MonoBehaviour
         currentObject.Broken += OnObjectBroken;
     }
 
+    // Checks for players, monsters or other carriable objects around the spawn position.
     private bool SpawnIsOccupied()
     {
         Collider[] nearby = Physics.OverlapSphere(transform.position, clearanceRadius, ~0, QueryTriggerInteraction.Ignore);
@@ -49,6 +52,7 @@ public class GrabbableSpawnPoint : MonoBehaviour
         return false;
     }
 
+    // Detaches the broken object and starts the respawn delay.
     private void OnObjectBroken()
     {
         if (currentObject != null)
@@ -58,6 +62,7 @@ public class GrabbableSpawnPoint : MonoBehaviour
         nextSpawnTime = Time.time + respawnDelay;
     }
 
+    // Removes the event subscription when the spawn point is destroyed.
     private void OnDestroy()
     {
         if (currentObject != null)

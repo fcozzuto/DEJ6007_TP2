@@ -16,6 +16,7 @@ public class PlayerHazardDamage : MonoBehaviour
     private float nextContactTime;
     private int lastWaterKillFrame = -1;
 
+    // Caches player health, shield and the layer used by water kill zones.
     private void Awake()
     {
         health = GetComponent<HealthManager>();
@@ -23,16 +24,19 @@ public class PlayerHazardDamage : MonoBehaviour
         waterLayer = LayerMask.NameToLayer("Water");
     }
 
+    // Checks hazards as soon as the player enters them.
     private void OnTriggerEnter(Collider other)
     {
         HandleHazard(other);
     }
 
+    // Checks continued contact so enemies can hurt again after the contact interval.
     private void OnTriggerStay(Collider other)
     {
         HandleHazard(other);
     }
 
+    // Kills on water contact or applies timed enemy contact damage when the player is unshielded.
     private void HandleHazard(Collider other)
     {
         if (health.CurrentHP <= 0f)

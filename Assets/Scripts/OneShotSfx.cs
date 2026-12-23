@@ -2,6 +2,7 @@ using UnityEngine;
 
 public static class OneShotSfx
 {
+    // Plays a temporary positional or 2D sound that can finish after its original object is removed.
     public static void Play(AudioClip clip, Vector3 position, float volume, bool is2D = false)
     {
         if (clip == null)

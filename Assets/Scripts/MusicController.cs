@@ -16,6 +16,7 @@ public class MusicController : MonoBehaviour
     private string lastPage;
     private bool resultPlayed;
 
+    // Prepares a non-positional music source that continues playing while gameplay audio is paused.
     private void Awake()
     {
         source = GetComponent<AudioSource>();
@@ -26,6 +27,7 @@ public class MusicController : MonoBehaviour
         source.ignoreListenerPause = true;
     }
 
+    // Chooses menu, gameplay or credits music, or plays an ending cue once followed by silence.
     public void PlayForPage(string page, string previousPage)
     {
         if (page == "Victory" || page == "Defeat")
@@ -64,6 +66,7 @@ public class MusicController : MonoBehaviour
         lastPage = page;
     }
 
+    // Starts the requested loop without restarting a track that is already playing.
     private void PlayMusic(AudioClip track)
     {
         if (source.clip == track && source.loop && source.isPlaying)

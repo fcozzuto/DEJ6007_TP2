@@ -22,6 +22,7 @@ public class MonsterHealthBar : HealthDisplay
     private bool hasDied;
     private Canvas healthCanvas;
 
+    // Hides the undamaged enemy's health bar and finds the scene's loot manager.
     private void Awake()
     {
         healthCanvas = GetComponent<Canvas>();
@@ -33,6 +34,7 @@ public class MonsterHealthBar : HealthDisplay
             Debug.LogWarning("Add one active LootManager to the scene.", this);
     }
 
+    // Refreshes the bar and turns it toward the player's camera.
     void Update()
     {
         SetFill(hpFill, healthFill);
@@ -48,6 +50,7 @@ public class MonsterHealthBar : HealthDisplay
         }
     }
 
+    // Resizes a bar image horizontally from a normalized health value.
     private void SetFill(Image image, float amount)
     {
         if (image == null)
@@ -64,6 +67,7 @@ public class MonsterHealthBar : HealthDisplay
         image.enabled = amount > 0f;
     }
 
+    // Updates the health fraction and reveals the bar after the first nonlethal damage.
     public override void SetHealth(float current, float maximum)
     {
         healthFill = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
@@ -72,6 +76,7 @@ public class MonsterHealthBar : HealthDisplay
             healthCanvas.enabled = true;
     }
 
+    // Starts death feedback, disables hitboxes, rolls loot and removes the monster after its death delay.
     public override void Die()
     {
         if (hasDied)

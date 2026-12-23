@@ -35,6 +35,7 @@ public class CrystalHealthDisplay : HealthDisplay
     private int previousBrokenCount;
     private float nextHitSoundTime;
 
+    // Swaps crystal pieces at each health threshold and plays the appropriate damage sound.
     public override void SetHealth(float current, float maximum)
     {
         if (maximum <= 0f || pieces == null)
@@ -47,6 +48,7 @@ public class CrystalHealthDisplay : HealthDisplay
             if (pieces[i] == null)
                 continue;
 
+            // Divide HP evenly between the pieces; the final piece breaks at zero HP.
             float breakAtHP = maximum * (pieces.Length - 1 - i) / pieces.Length;
 
             bool isBroken = current <= breakAtHP;
@@ -86,6 +88,7 @@ public class CrystalHealthDisplay : HealthDisplay
         initialized = true;
     }
 
+    // Plays a positional hit or a map-wide break sound on a separate temporary object.
     private void PlayCrystalSound(AudioClip clip, float volume, bool positional)
     {
         if (!Application.isPlaying || clip == null)

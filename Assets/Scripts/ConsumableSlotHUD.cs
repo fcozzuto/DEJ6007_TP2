@@ -8,6 +8,7 @@ public class ConsumableSlotHUD : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text consumableNameLabel;
 
+    // Subscribes to inventory changes and refreshes the consumable slot.
     private void OnEnable()
     {
         if (player != null)
@@ -16,17 +17,20 @@ public class ConsumableSlotHUD : MonoBehaviour
         Refresh();
     }
 
+    // Refreshes the slot after the player's initial setup has finished.
     private void Start()
     {
         Refresh();
     }
 
+    // Unsubscribes so an inactive HUD does not keep receiving inventory events.
     private void OnDisable()
     {
         if (player != null)
             player.Changed -= Refresh;
     }
 
+    // Shows the held consumable's icon and name, or clears the slot when it is empty.
     private void Refresh()
     {
         if (player == null)
@@ -46,6 +50,7 @@ public class ConsumableSlotHUD : MonoBehaviour
         }
     }
 
+    // Converts the consumable type into the name shown above its slot.
     private static string GetDisplayName(ConsumableType type)
     {
         switch (type)

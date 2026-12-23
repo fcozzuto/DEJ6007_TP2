@@ -59,6 +59,7 @@ public class MonsterInitializer : MonoBehaviour
     public GameObject screenManagerObject;
 
 
+    // Runs wave preparation, reinforcement batches and wave completion until victory or defeat.
     private IEnumerator Start()
     {
         screenManager = screenManagerObject.GetComponent<ScreenManager>();
@@ -83,6 +84,7 @@ public class MonsterInitializer : MonoBehaviour
                 waveHUD.ShowWave(waveNumber, wavesToPlay);
 
             currentEnemies.Clear();
+            // Wait for gameplay to resume before starting the preparation countdown.
             yield return new WaitUntil(() => Time.timeScale > 0f);
 
             int waveTimer = Mathf.Max(0, WavePreparationTimer);
@@ -151,11 +153,12 @@ public class MonsterInitializer : MonoBehaviour
         if (waveHUD != null)
             waveHUD.HideAnnouncement();
 
-        // SAM: activate the Victory screen here.
+        // Defeat is checked before wave completion so it takes priority over Victory.
         screenManager.changeMenuPage("Victory");
         screenManager.previousMenuPage = "Victory";
     }
 
+    // Shows Defeat when no crystal has HP remaining and tells the wave routine to stop.
     private bool CheckForDefeat()
     {
         foreach (Transform crystal in crystalTargets)
@@ -181,6 +184,7 @@ public class MonsterInitializer : MonoBehaviour
         return true;
     }
 
+    // Collects unique portals and active crystals, then validates prefabs and all five wave settings.
     private bool PrepareWaves()
     {
         spawnPoints.Clear();
@@ -243,6 +247,7 @@ public class MonsterInitializer : MonoBehaviour
         return true;
     }
 
+    // Checks that an active enemy prefab has usable health, combat and navigation components.
     private bool IsValidEnemyPrefab(GameObject prefab)
     {
         if (prefab == null || !prefab.activeSelf)
@@ -255,6 +260,7 @@ public class MonsterInitializer : MonoBehaviour
         return health != null && health.enabled && health.max_HP > 0f && combat != null && combat.enabled && agent != null && agent.enabled;
     }
 
+    // Spawns one batch at distinct randomized portals after checking all of its NavMesh positions.
     private bool SpawnWave(WaveSettings wave, int waveNumber)
     {
         List<GameObject> availablePortals = new List<GameObject>(spawnPoints);

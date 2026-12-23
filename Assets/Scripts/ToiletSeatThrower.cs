@@ -24,6 +24,7 @@ public class ToiletSeatThrower : MonoBehaviour
     private Quaternion previewRotation;
     private bool hasPreview;
 
+    // Finds the aim camera if needed and starts with the held seat and trajectory hidden.
     private void Awake()
     {
         if (aimCamera == null)
@@ -32,6 +33,7 @@ public class ToiletSeatThrower : MonoBehaviour
         EndAim();
     }
 
+    // Validates the references, then shows the held seat and enables its trajectory preview.
     public bool BeginAim()
     {
         if (aimCamera == null || throwPoint == null || heldSeatVisual == null || projectilePrefab == null || prisonPrefab == null || trajectory == null)
@@ -51,6 +53,7 @@ public class ToiletSeatThrower : MonoBehaviour
         return true;
     }
 
+    // Hides the held seat and arc and clears the cached throw preview.
     public void EndAim()
     {
         IsAiming = false;
@@ -66,6 +69,7 @@ public class ToiletSeatThrower : MonoBehaviour
         }
     }
 
+    // Aims from the throw point toward the crosshair with the configured upward angle and speed.
     private Vector3 GetLaunchVelocity()
     {
         Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
@@ -87,6 +91,7 @@ public class ToiletSeatThrower : MonoBehaviour
         return direction * throwSpeed;
     }
 
+    // Launches the seat using the position, rotation and velocity from the last displayed preview.
     public bool Throw(float freezeDuration)
     {
         if (!IsAiming || !hasPreview)
@@ -99,6 +104,7 @@ public class ToiletSeatThrower : MonoBehaviour
         return true;
     }
 
+    // Simulates the throw in physics-sized steps and draws the arc up to its first predicted impact.
     private void LateUpdate()
     {
         if (!IsAiming)
@@ -109,6 +115,7 @@ public class ToiletSeatThrower : MonoBehaviour
         previewVelocity = GetLaunchVelocity();
         previewRotation = Quaternion.LookRotation(previewVelocity);
 
+        // Align the collider centre with ThrowPoint, even when the prefab pivot is offset.
         previewSpawnPosition = throwPoint.position - previewRotation * sphere.center;
 
         hasPreview = true;
@@ -123,6 +130,7 @@ public class ToiletSeatThrower : MonoBehaviour
 
         for (int i = 0; i < PreviewSteps; i++)
         {
+            // Apply gravity before movement, matching the rigidbody's fixed-step integration.
             velocity += Physics.gravity * step;
 
             Vector3 next = position + velocity * step;
@@ -146,6 +154,7 @@ public class ToiletSeatThrower : MonoBehaviour
             trajectory.SetPosition(i, points[i]);
     }
 
+    // Clears aiming visuals when the thrower is disabled.
     private void OnDisable()
     {
         EndAim();

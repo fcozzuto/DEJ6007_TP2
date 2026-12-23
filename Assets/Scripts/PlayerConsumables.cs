@@ -20,8 +20,10 @@ public class PlayerConsumables : MonoBehaviour
 
     private ObjectGrabber objectGrabber;
 
+    // Reserves left click for Toilet Prison aiming and prevents a gunshot on the cancellation frame.
     public bool BlocksGunFire => (seatThrower != null && seatThrower.IsAiming) || blockedGunFrame == Time.frameCount;
 
+    // Caches health, movement, weapon and held-item components.
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
@@ -39,6 +41,7 @@ public class PlayerConsumables : MonoBehaviour
         objectGrabber = GetComponent<ObjectGrabber>();
     }
 
+    // Fills the single consumable slot only when the player can accept a valid item.
     public bool TryCollect(ConsumableData item)
     {
         if (!isActiveAndEnabled || item == null || CurrentItem != null)
@@ -50,12 +53,14 @@ public class PlayerConsumables : MonoBehaviour
         return true;
     }
 
+    // Clears the used item and notifies the consumable HUD.
     private void ConsumeItem()
     {
         CurrentItem = null;
         Changed?.Invoke();
     }
 
+    // Handles F to use or cancel an item, Esc to cancel aiming and left click to throw Toilet Prison.
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
@@ -95,6 +100,7 @@ public class PlayerConsumables : MonoBehaviour
         }
     }
 
+    // Applies the held consumable or begins Toilet Prison aiming without consuming a failed use.
     private void UseCurrentItem()
     {
         if (CurrentItem == null)
@@ -151,6 +157,7 @@ public class PlayerConsumables : MonoBehaviour
         }
     }
 
+    // Plays the shockwave and damages each living enemy in the radius once.
     private void UseHammer(ConsumableData item)
     {
         HammerImpactFeedback feedback = Instantiate(hammerFeedbackPrefab, transform.position + Vector3.up * 0.1f, Quaternion.identity);
@@ -174,6 +181,7 @@ public class PlayerConsumables : MonoBehaviour
         }
     }
 
+    // Ends Toilet Prison aiming, restores the gun model and blocks gunfire for this frame.
     private void CancelAim()
     {
         blockedGunFrame = Time.frameCount;
@@ -185,11 +193,13 @@ public class PlayerConsumables : MonoBehaviour
             weaponController.SetWeaponModelsVisible(true);
     }
 
+    // Cancels held-item aiming when the consumable controls are disabled.
     private void OnDisable()
     {
         CancelAim();
     }
 
+    // Plays the consumable's assigned use sound through the player's character audio.
     private void PlayUseSound(ConsumableData item)
     {
         if (item != null &&

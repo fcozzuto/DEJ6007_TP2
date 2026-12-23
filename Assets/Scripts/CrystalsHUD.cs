@@ -12,6 +12,7 @@ public class CrystalsHUD : MonoBehaviour
 
     [SerializeField] private CrystalBar[] bars = new CrystalBar[3];
 
+    // Updates each crystal bar from its current HP, leaving destroyed or missing crystals empty.
     private void LateUpdate()
     {
         foreach (CrystalBar bar in bars)

@@ -23,6 +23,7 @@ public class ScreenManager : MonoBehaviour
     public bool menuMouseMode;
     public string previousMenuPage;
     private Dictionary<string, GameObject> MenuPages = new Dictionary<string, GameObject>(){};
+    // Registers the screen panels and opens the main menu with gameplay controls locked.
     private void Start()
     {
         mouseControls = cameraRig.GetComponent<BasicCameraOrbit>();
@@ -40,6 +41,7 @@ public class ScreenManager : MonoBehaviour
         previousMenuPage = "Main";
     }
 
+    // Locks the cursor and enables camera rotation when the player clicks back into gameplay.
     void Update()
     {
         if (!menuMouseMode && Mouse.current.leftButton.wasPressedThisFrame)
@@ -49,6 +51,7 @@ public class ScreenManager : MonoBehaviour
         }
     }
 
+    // Plays the click sound and reloads the current scene to start again from the menu.
     public void ReloadCurrentScene()
     {
         MenuAudio.Instance?.PlayClick();
@@ -58,6 +61,7 @@ public class ScreenManager : MonoBehaviour
         menuMouseMode = false;
     }
 
+    // Starts a single quit request after playing its click sound.
     public void QuitGame()
     {
         if (isQuitting)
@@ -68,6 +72,7 @@ public class ScreenManager : MonoBehaviour
         StartCoroutine(QuitAfterClick());
     }
 
+    // Gives the click sound a short real-time delay before quitting or stopping Editor play mode.
     private IEnumerator QuitAfterClick()
     {
         yield return new WaitForSecondsRealtime(0.1f);
@@ -79,6 +84,7 @@ public class ScreenManager : MonoBehaviour
         #endif
     }
 
+    // Switches between gameplay and Pause without dismissing other menu screens.
     public void TogglePause()
     {
         if (isQuitting)
@@ -95,11 +101,13 @@ public class ScreenManager : MonoBehaviour
         }
     }
 
+    // Returns to the page saved by the menu navigation.
     public void returnPreviousPage()
     {
         changeMenuPage(previousMenuPage);
     }
 
+    // Shows the requested screen and updates pause state, controls, cursor mode and music.
     public void changeMenuPage(string wantedPage)
     {
         if (!MenuPages.ContainsKey(wantedPage))
@@ -115,6 +123,7 @@ public class ScreenManager : MonoBehaviour
             currentMenuPage = wantedPage;
         }
 
+        // Music and menu sources opt out; gameplay sound effects pause with the game.
         AudioListener.pause = wantedPage != "Game";
         musicController?.PlayForPage(wantedPage, previousMenuPage);
 
@@ -145,6 +154,7 @@ public class ScreenManager : MonoBehaviour
             else
             {
                 
+                // Keep the wave controller active; timeScale pauses its progress in menus.
                 if (key != "Game")
                 {
                     MenuPages.TryGetValue(key, out GameObject notPage);
@@ -155,6 +165,7 @@ public class ScreenManager : MonoBehaviour
         }
     }
 
+    // Clears the listener pause state when this screen manager is removed.
     private void OnDestroy()
     {
         AudioListener.pause = false;

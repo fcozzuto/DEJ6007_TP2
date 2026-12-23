@@ -38,6 +38,7 @@ public class PlayerProjectile : MonoBehaviour
     private bool endedFlight;
     private readonly Dictionary<HealthManager, float> nextDamageTimes = new Dictionary<HealthManager, float>();
 
+    // Caches projectile physics, impact audio and all hitboxes.
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
@@ -45,6 +46,7 @@ public class PlayerProjectile : MonoBehaviour
         hitboxes = GetComponentsInChildren<Collider>(true);
     }
 
+    // Stores direct-hit damage and the projectile's absolute expiry time.
     public void Initialize(float damage, float lifetime)
     {
         directDamage = Mathf.Max(0f, damage);
@@ -52,6 +54,7 @@ public class PlayerProjectile : MonoBehaviour
         initialized = true;
     }
 
+    // Passes a solid collision's contact point and normal to the impact handler.
     private void OnCollisionEnter(Collision collision)
     {
         Vector3 point = collision.contactCount > 0 ? collision.GetContact(0).point : transform.position;
@@ -60,6 +63,7 @@ public class PlayerProjectile : MonoBehaviour
         HandleImpact(collision.collider, point, normal);
     }
 
+    // Treats an enemy hurtbox as an impact while ignoring unrelated trigger volumes.
     private void OnTriggerEnter(Collider other)
     {
         // Enemy hurtboxes count. Pickup, water-kill and other trigger volumes do not.
@@ -67,6 +71,7 @@ public class PlayerProjectile : MonoBehaviour
             HandleImpact(other, transform.position, Vector3.up);
     }
 
+    // Applies damage and feedback, then bounces, sticks, creates acid or destroys the projectile.
     private void HandleImpact(Collider other, Vector3 point, Vector3 normal)
     {
         if (!initialized || endedFlight)
@@ -119,6 +124,7 @@ public class PlayerProjectile : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // Places and orients the impact effect on the contacted surface, including trigger hurtboxes.
     private void PlayImpactVfx(Collider other, Vector3 point, Vector3 normal)
     {
         if (impactVfxPrefab == null)
@@ -147,6 +153,7 @@ public class PlayerProjectile : MonoBehaviour
         Destroy(effect, impactVfxLifetime);
     }
 
+    // Finds the closest upward-facing floor below an acid hit, skipping characters and crystals.
     private bool TryGetCloudGround(Vector3 point, Vector3 normal, out RaycastHit groundHit)
     {
         groundHit = default;
@@ -175,6 +182,7 @@ public class PlayerProjectile : MonoBehaviour
         return found;
     }
 
+    // Stops the projectile and disables its colliders after its flight has ended.
     private void StopPhysics()
     {
         if (!body.isKinematic)

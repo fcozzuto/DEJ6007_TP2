@@ -38,6 +38,7 @@ public class GunControls : MonoBehaviour
     }
 
     [SerializeField] private WeaponSetup[] weapons;
+    // Provides the equipped gun's name for the weapon-bar label.
     public string SelectedWeaponDisplayName => SelectedWeaponIndex >= 0 && SelectedWeaponIndex < weapons.Length ? weapons[SelectedWeaponIndex].gunName + " Gun" : "";
 
     private bool[] unlockedWeapons;
@@ -52,6 +53,7 @@ public class GunControls : MonoBehaviour
     [SerializeField] private float maxAimDistance = 200f;
     [SerializeField]private LayerMask aimLayers = Physics.DefaultRaycastLayers;
 
+    // Caches firing audio and starts the inventory with only Banana unlocked.
     private void Awake()
     {
         firingAudio = GetComponent<AudioSource>();
@@ -68,14 +70,14 @@ public class GunControls : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Finds the main camera and equips the starting weapon.
     void Start()
     {
         cam = Camera.main;
         EquipWeapon(0);
     }
 
-    // Update is called once per frame
+    // Reads weapon-wheel and number-key selection while gameplay input is available.
     void Update()
     {
         if (Time.timeScale <= 0f || Cursor.lockState != CursorLockMode.Locked || !weaponModelsVisible)
@@ -114,6 +116,7 @@ public class GunControls : MonoBehaviour
             EquipWeapon(4);
     }
 
+    // Cycles through unlocked guns, queuing the requested selection if a shot is still running.
     private void CycleWeapon(int direction)
     {
         int count = weapons.Length;
@@ -121,6 +124,7 @@ public class GunControls : MonoBehaviour
         if (count == 0)
             return;
 
+        // Continue from the queued slot so several scroll steps still count during a burst.
         int start = pendingEquipIndex >= 0 ? pendingEquipIndex : SelectedWeaponIndex;
 
         for (int step = 1; step <= count; step++)
@@ -151,6 +155,7 @@ public class GunControls : MonoBehaviour
         }
     }
 
+    // Spawns the equipped gun's projectiles with its spread, launch velocity and burst timing.
     public IEnumerator BulletDelay()
     {
         IsBurstRunning = true;
@@ -164,11 +169,12 @@ public class GunControls : MonoBehaviour
 
             Vector3 launchVelocity = GetLaunchVelocity(muzzlePosition, aimPoint);
 
-            // Retain the configured spread.
+            // Distribute the shots evenly across both sides of the aim direction.
             if (equipedGun.SpreadAngle > 0f && equipedGun.BulletAmount > 1)
             {
                 float offset = Mathf.Lerp(-equipedGun.SpreadAngle, equipedGun.SpreadAngle, i / (float)(equipedGun.BulletAmount - 1));
 
+                // Reverse the fan to match the rotating firing animation.
                 if (equipedGun.GunName == "Gumball")
                 {
                     offset = -offset;
@@ -203,7 +209,7 @@ public class GunControls : MonoBehaviour
             bullet.useGravity = equipedGun.UseGravity;
             bullet.linearVelocity = launchVelocity;
 
-            // Curved shots need time to complete their flight
+            // Gravity shots get time to complete their arc; straight shots expire at their range.
             float lifetime = equipedGun.UseGravity ? 8f : equipedGun.GunRange / equipedGun.ProjectileSpeed;
 
             PlayerProjectile projectile = bullet.GetComponent<PlayerProjectile>();
@@ -213,10 +219,10 @@ public class GunControls : MonoBehaviour
 
             Destroy(bullet.gameObject, lifetime);
 
-            // This marks the target, not the curved flight path
+            // This debug line marks the aim point; gravity can curve the actual flight.
             Debug.DrawLine(muzzlePosition, aimPoint, Color.yellow, 1f);
 
-            // Preserve your current firing timing
+            // A running deadline prevents frame delays from accumulating between shots.
             if (i < equipedGun.BulletAmount - 1 && equipedGun.BulletTimer > 0f)
             {
                 nextBulletTime += equipedGun.BulletTimer;
@@ -230,12 +236,14 @@ public class GunControls : MonoBehaviour
         IsBurstRunning = false;
     }
 
+    // Locks weapon selection for a new shot and resets its animation-release flag.
     public void BeginShot()
     {
         IsBusy = true;
         shotReleased = false;
     }
 
+    // Starts the projectile burst once when the firing animation reaches its release event.
     public void FireFromAnimation()
     {
         if (!IsBusy || shotReleased)
@@ -245,6 +253,7 @@ public class GunControls : MonoBehaviour
         StartCoroutine(BulletDelay());
     }
 
+    // Unlocks the weapon after firing and applies any selection queued during the shot.
     public void FinishShot()
     {
         IsBusy = false;
@@ -258,6 +267,7 @@ public class GunControls : MonoBehaviour
         }
     }
 
+    // Activates the selected unlocked gun and updates its muzzle, projectile, HUD and switch sound.
     private void EquipWeapon(int index)
     {
         if (!weaponModelsVisible || !IsWeaponUnlocked(index) || IsBusy || IsBurstRunning)
@@ -288,6 +298,7 @@ public class GunControls : MonoBehaviour
         }
     }
 
+    // Finds the crosshair target within the gun's range, or a point at that range in open space.
     private Vector3 GetAimPoint()
     {
         Ray aimRay = cam.ViewportPointToRay(
@@ -307,9 +318,11 @@ public class GunControls : MonoBehaviour
                 return hit.point;
         }
 
+        // Distant hits use the gun's range limit, just like aiming into open space.
         return aimRay.GetPoint(aimDistance);
     }
 
+    // Calculates a straight shot or a gravity arc toward the aim point at the gun's fixed speed.
     private Vector3 GetLaunchVelocity(Vector3 origin, Vector3 target)
     {
         float speed = equipedGun.ProjectileSpeed;
@@ -333,6 +346,7 @@ public class GunControls : MonoBehaviour
 
         float speedSquared = speed * speed;
 
+        // A negative discriminant means no gravity arc can reach this point at the chosen speed.
         float discriminant = speedSquared * speedSquared - gravity * (gravity * distance * distance + 2f * toTarget.y * speedSquared);
 
         // Keep the configured speed and launch toward the aim point
@@ -342,6 +356,7 @@ public class GunControls : MonoBehaviour
 
         float root = Mathf.Sqrt(discriminant);
 
+        // The two solutions give a high lob and a lower, more direct arc.
         float numerator = equipedGun.HighArc ? speedSquared + root : speedSquared - root;
 
         float angle = Mathf.Atan2(numerator, gravity * distance);
@@ -350,11 +365,13 @@ public class GunControls : MonoBehaviour
             horizontal.normalized * (speed * Mathf.Cos(angle)) + Vector3.up * (speed * Mathf.Sin(angle));
     }
 
+    // Checks whether a valid weapon slot is available to the player.
     public bool IsWeaponUnlocked(int index)
     {
         return unlockedWeapons != null && index >= 0 && index < unlockedWeapons.Length && unlockedWeapons[index];
     }
 
+    // Unlocks a named gun and optionally equips it now or after the current shot finishes.
     public bool UnlockWeapon(string gunName, bool equipWhenReady = false)
     {
         int index = Array.FindIndex(weapons, weapon => weapon.gunName == gunName);
@@ -386,6 +403,7 @@ public class GunControls : MonoBehaviour
         return true;
     }
 
+    // Hides the gun models for held items or restores only the equipped model.
     public void SetWeaponModelsVisible(bool visible)
     {
         weaponModelsVisible = visible;
@@ -396,6 +414,7 @@ public class GunControls : MonoBehaviour
         }
     }
 
+    // Plays the selected gun's shot sound, limiting how quickly its audio can repeat.
     private void PlayFiringSound()
     {
         if (firingAudio == null || SelectedWeaponIndex < 0 || SelectedWeaponIndex >= weapons.Length)
@@ -415,6 +434,7 @@ public class GunControls : MonoBehaviour
         nextFireSoundTime = Time.time + Mathf.Max(0.01f, settings.minimumSoundInterval);
     }
 
+    // Stops the burst and firing audio and clears pending shot and selection state.
     public void CancelCurrentShot()
     {
         StopAllCoroutines();

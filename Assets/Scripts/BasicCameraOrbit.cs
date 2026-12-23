@@ -10,11 +10,13 @@ public class BasicCameraOrbit : MonoBehaviour
     public bool LockedRotation;
     private ScreenManager screenManager;
     public GameObject screenManagerObject;
+    // Finds the screen manager used to open and close Pause.
     private void Start()
     {
         screenManager = screenManagerObject.GetComponent<ScreenManager>();
     }
 
+    // Handles Esc, cursor visibility and mouse rotation while the camera controls are unlocked.
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;

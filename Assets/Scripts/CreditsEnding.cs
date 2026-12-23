@@ -10,6 +10,7 @@ public class CreditsEnding : MonoBehaviour
 
     private bool finished;
 
+    // Resets the credits so reopening them starts with scrolling text.
     private void OnEnable()
     {
         finished = false;
@@ -21,11 +22,13 @@ public class CreditsEnding : MonoBehaviour
             thankYouMessage.SetActive(false);
     }
 
+    // Cancels the delayed return if the player leaves the credits early.
     private void OnDisable()
     {
         StopAllCoroutines();
     }
 
+    // Replaces the finished scroll with the thank-you message and starts the return delay.
     public void CreditsFinished()
     {
         if (finished)
@@ -42,6 +45,7 @@ public class CreditsEnding : MonoBehaviour
         StartCoroutine(ReturnToMain());
     }
 
+    // Waits in real time, then reloads the scene to return to the main menu.
     private IEnumerator ReturnToMain()
     {
         yield return new WaitForSecondsRealtime(holdSeconds);

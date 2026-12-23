@@ -7,6 +7,7 @@ public class WeaponPickup : MonoBehaviour
 
     private bool collected;
 
+    // Unlocks the pickup's gun for an active player, then plays feedback and removes the pickup.
     private void OnTriggerEnter(Collider other)
     {
         if (collected)

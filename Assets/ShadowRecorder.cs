@@ -16,7 +16,7 @@ public class ShadowRecorder : MonoBehaviour
     public List<float> timestampItems = new List<float>();
     public List<string> itemUsed = new List<string>();
     public bool lockRecords;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Allocates the prototype's movement recording buffers and starts filling them.
     void Start()
     {
         lockRecords = false;
@@ -26,12 +26,12 @@ public class ShadowRecorder : MonoBehaviour
 
     }
 
-    // Update is called once per frame
+    // Rotates new movement samples into the recording once the initial recording window has passed.
     void FixedUpdate()
     {
         if (!lockRecords)
         {
-            if (Time.time - oldestRecordingTime > 120) //1200 fixed  records filled at each 0.1s
+            if (Time.time - oldestRecordingTime > 120) // The initial 1,200 samples cover 120 seconds at 0.1 seconds per sample.
             {
                 timestampMvt[0] = Time.time;
                 UpdateMvtTimestamp(timestampMvt);
@@ -42,6 +42,7 @@ public class ShadowRecorder : MonoBehaviour
         }
     }
 
+    // Records the player's position and timestamp every tenth of a second until the buffers are full.
     public IEnumerator FillMvt()
     {
         int iterator = 0;
@@ -54,12 +55,14 @@ public class ShadowRecorder : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
         }  
     }
+    // Shifts timestamps left and moves the first entry to the end to maintain the rolling buffer.
     public void UpdateMvtTimestamp(float[] array)
     {
         var first = array[0];
         Array.Copy(array, 1, array, 0, array.Length - 1);
         array[array.Length - 1] = first;   
     }
+    // Shifts recorded positions left and moves the first entry to the end.
     public void UpdatePositions(Vector3[] array)
     {
         var first = array[0];

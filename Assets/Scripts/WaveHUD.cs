@@ -17,11 +17,13 @@ public class WaveHUD : MonoBehaviour
 
     private float hideAnnouncementAt = -1f;
 
+    // Starts with the wave announcement hidden.
     private void Awake()
     {
         HideAnnouncement();
     }
 
+    // Hides the announcement once its gameplay-time delay has elapsed.
     private void Update()
     {
         if (hideAnnouncementAt >= 0f && Time.time >= hideAnnouncementAt)
@@ -30,6 +32,7 @@ public class WaveHUD : MonoBehaviour
         }
     }
 
+    // Updates the permanent wave counter and shows the appropriate incoming or final-wave announcement.
     public void ShowWave(int waveNumber, int totalWaves)
     {
         hideAnnouncementAt = -1f;
@@ -58,6 +61,7 @@ public class WaveHUD : MonoBehaviour
         
     }
 
+    // Shows the preparation countdown and schedules the announcement to hide when it reaches zero.
     public void ShowWaveTimer(int remainingTime)
     {
         if (remainingTimeLabel != null)
@@ -70,6 +74,7 @@ public class WaveHUD : MonoBehaviour
             hideAnnouncementAt = Time.time + announcementDuration;
     }
 
+    // Hides the announcement panel and clears its pending hide time.
     public void HideAnnouncement()
     {
         hideAnnouncementAt = -1f;

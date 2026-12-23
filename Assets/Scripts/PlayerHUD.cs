@@ -47,6 +47,7 @@ public class PlayerHUD : HealthDisplay
 
     private bool isRespawning;
 
+    // Updates HP and ability bars, ready or low-health pulses and the active shield countdown.
     private void Update()
     {
         float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * Mathf.PI * 2f * pulseSpeed);
@@ -72,6 +73,7 @@ public class PlayerHUD : HealthDisplay
         }
     }
 
+    // Fills a bar by moving its right anchor and hides the image when empty.
     private void SetFill(Image image, float amount)
     {
         if (image == null)
@@ -88,6 +90,7 @@ public class PlayerHUD : HealthDisplay
         image.enabled = amount > 0f;
     }
 
+    // Blends a border toward its highlight colour when its warning or ready pulse is active.
     private void SetBorder(Image border, bool shouldPulse, Color highlightColor, float pulse)
     {
         if (border == null)
@@ -96,11 +99,13 @@ public class PlayerHUD : HealthDisplay
         border.color = shouldPulse ? Color.Lerp(normalBorderColor, highlightColor, pulse) : normalBorderColor;
     }
 
+    // Stores the normalized player HP shown by the HUD.
     public override void SetHealth(float current, float maximum)
     {
         healthFill = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
     }
 
+    // Starts a single death-and-respawn sequence when the player and respawn point are assigned.
     public override void Die()
     {
         if (!Application.isPlaying || isRespawning)
@@ -115,6 +120,7 @@ public class PlayerHUD : HealthDisplay
         StartCoroutine(DeathAndRespawn());
     }
 
+    // Disables player actions, waits for the death animation, then teleports, heals and restores controls.
     private IEnumerator DeathAndRespawn()
     {
         isRespawning = true;
@@ -179,6 +185,7 @@ public class PlayerHUD : HealthDisplay
 
         bool controllerWasEnabled = controller != null && controller.enabled;
 
+        // Temporarily disable the controller so teleporting does not use its old collision position.
         if (controller != null)
             controller.enabled = false;
 

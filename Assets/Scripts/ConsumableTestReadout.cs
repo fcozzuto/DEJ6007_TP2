@@ -10,12 +10,14 @@ public class ConsumableTestReadout : MonoBehaviour
     private HealthManager health;
     private CharacterController controller;
 
+    // Caches the player's health and controller for the consumable test display.
     private void Awake()
     {
         health = GetComponent<HealthManager>();
         controller = GetComponent<CharacterController>();
     }
 
+    // Lets H apply nonlethal damage while testing healing in the Editor.
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
@@ -38,6 +40,7 @@ public class ConsumableTestReadout : MonoBehaviour
             health.InflictDamage(damage);
     }
 
+    // Displays player HP, movement speed and the two test targets' HP in the Editor.
     private void OnGUI()
     {
         GUILayout.BeginArea(

@@ -20,6 +20,7 @@ public class EnemyFreeze : MonoBehaviour
 
     private GameObject prisonVisual;
 
+    // Caches the health, navigation and animation components that freezing needs.
     private void Awake()
     {
         Health = GetComponent<HealthManager>();
@@ -27,6 +28,7 @@ public class EnemyFreeze : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
     }
 
+    // Pauses a living enemy and shows its prison, or refreshes an existing freeze's duration.
     public void Freeze(float duration, GameObject visualPrefab)
     {
         if (Health == null || Health.CurrentHP <= 0f)
@@ -66,6 +68,7 @@ public class EnemyFreeze : MonoBehaviour
         }
     }
 
+    // Ends the freeze when its timer runs out or the enemy dies.
     private void Update()
     {
         if (IsFrozen && (Time.time >= freezeEndTime || Health == null || Health.CurrentHP <= 0f))
@@ -74,6 +77,7 @@ public class EnemyFreeze : MonoBehaviour
         }
     }
 
+    // Restores the saved navigation and animation settings and removes the prison visual.
     private void EndFreeze()
     {
         if (!IsFrozen)
@@ -96,6 +100,7 @@ public class EnemyFreeze : MonoBehaviour
             Destroy(prisonVisual);
     }
 
+    // Clears the freeze when the component is disabled.
     private void OnDisable()
     {
         EndFreeze();

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public static class ExportWeaponIcon
 {
+    // Exports the selected RenderTexture to a PNG and restores the previous active render target.
     [MenuItem("Assets/Save Render Texture as PNG")]
     private static void Save()
     {
@@ -29,6 +30,7 @@ public static class ExportWeaponIcon
             false
         );
 
+        // ReadPixels uses a global render target, so restore it even if exporting fails.
         try
         {
             RenderTexture.active = source;
@@ -52,6 +54,7 @@ public static class ExportWeaponIcon
         Debug.Log("Weapon icon saved: " + path);
     }
 
+    // Enables icon export only during Play mode when a RenderTexture is selected.
     [MenuItem("Assets/Save Render Texture as PNG", true)]
     private static bool CanSave()
     {

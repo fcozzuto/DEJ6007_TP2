@@ -37,11 +37,13 @@ public class ObjectGrabber : MonoBehaviour
 
     private int blockedGunFrame = -1;
 
+    // Reports whether the player is currently carrying a rigidbody.
     public bool IsHolding => carriedBody != null;
 
-    // Also block shooting on the frame an object is dropped or thrown.
+    // Blocks shooting while carrying and on the frame an object is released or thrown.
     public bool BlocksGunFire => IsHolding || blockedGunFrame == Time.frameCount;
 
+    // Finds the player, aiming and weapon components needed for carrying.
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -57,6 +59,7 @@ public class ObjectGrabber : MonoBehaviour
             seatThrower = GetComponent<ToiletSeatThrower>();
     }
 
+    // Handles right-button pickup and drop, left-click throwing and forced release when input is blocked.
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
@@ -96,6 +99,7 @@ public class ObjectGrabber : MonoBehaviour
         TryGrab();
     }
 
+    // Pulls the held object's centre toward the hold point, releasing it if it gets too far away.
     private void FixedUpdate()
     {
         if (!IsHolding)
@@ -110,16 +114,19 @@ public class ObjectGrabber : MonoBehaviour
             return;
         }
 
+        // Move through physics so the carried object can still collide with the scenery.
         carriedBody.linearVelocity = Vector3.ClampMagnitude(offset * followStrength,maximumFollowSpeed);
 
         carriedBody.angularVelocity = Vector3.zero;
     }
 
+    // Builds a ray through the centre of the camera's crosshair.
     private Ray GetAimRay()
     {
         return aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
     }
 
+    // Places the carried object ahead of the player along the crosshair ray.
     private Vector3 GetHoldPosition()
     {
         Ray ray = GetAimRay();
@@ -130,6 +137,7 @@ public class ObjectGrabber : MonoBehaviour
         return ray.GetPoint( Mathf.Max(0.5f, playerDepth + holdDistance));
     }
 
+    // Picks up an available object in reach and temporarily disables its gravity and player collision.
     private void TryGrab()
     {
         Ray ray = GetAimRay();
@@ -179,6 +187,7 @@ public class ObjectGrabber : MonoBehaviour
         blockedGunFrame = Time.frameCount;
     }
 
+    // Restores the held object's physics and gives it a drop or throw velocity.
     private void Release(Vector3 velocity, bool thrown = false)
     {
         if (!IsHolding)
@@ -197,6 +206,7 @@ public class ObjectGrabber : MonoBehaviour
 
         if (carriedCollider != null && controller != null)
         {
+            // Restore the original collision filter rather than assuming these colliders collided.
             Physics.IgnoreCollision(carriedCollider, controller, previousIgnorePlayer);
         }
 
@@ -207,6 +217,7 @@ public class ObjectGrabber : MonoBehaviour
         blockedGunFrame = Time.frameCount;
     }
 
+    // Releases any held object when the grabber is disabled.
     private void OnDisable()
     {
         Release(Vector3.zero);

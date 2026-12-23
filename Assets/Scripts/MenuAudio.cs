@@ -13,6 +13,7 @@ public class MenuAudio : MonoBehaviour
 
     private AudioSource source;
 
+    // Keeps one menu sound source across scene reloads and allows it to play while paused.
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -32,18 +33,21 @@ public class MenuAudio : MonoBehaviour
         source.ignoreListenerPause = true;
     }
 
+    // Plays the button hover sound.
     public void PlayHover()
     {
         if (hoverSound != null)
             source.PlayOneShot(hoverSound, hoverVolume);
     }
 
+    // Plays the menu click or navigation sound.
     public void PlayClick()
     {
         if (clickSound != null)
             source.PlayOneShot(clickSound, clickVolume);
     }
 
+    // Clears the shared instance only if this is the active menu sound object.
     private void OnDestroy()
     {
         if (Instance == this)

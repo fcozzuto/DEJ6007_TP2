@@ -16,6 +16,7 @@ public class LootTable
 
     private readonly List<GameObject> availableConsumables = new List<GameObject>();
 
+    // Rebuilds the unique weapon pool and reusable consumable pool from the assigned prefabs.
     public void ResetForNewRun()
     {
         remainingWeapons.Clear();
@@ -34,6 +35,7 @@ public class LootTable
         }
     }
 
+    // Tries the weapon roll first, then the consumable roll, returning at most one pickup.
     public GameObject RollDrop()
     {
         // Weapons are selected without replacement.
@@ -46,7 +48,7 @@ public class LootTable
             return selected;
         }
 
-        // Consumables remain available for future drops.
+        // Only try a consumable if no weapon dropped; consumables stay in the pool.
         if (availableConsumables.Count > 0 && Random.Range(0, 100) < consumableDropChance)
         {
             int index = Random.Range(0, availableConsumables.Count);

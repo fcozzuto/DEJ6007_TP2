@@ -36,6 +36,7 @@ public class CharacterAudio : MonoBehaviour
     private float accumulatedDistance;
     private float nextHurtTime;
 
+    // Caches the character components and prepares the shared sound source.
     private void Awake()
     {
         source = GetComponent<AudioSource>();
@@ -49,6 +50,7 @@ public class CharacterAudio : MonoBehaviour
         previousPosition = transform.position;
     }
 
+    // Plays movement sounds based on distance travelled, skipping jumps, dashes and teleports.
     private void LateUpdate()
     {
         Vector3 movement = transform.position - previousPosition;
@@ -77,6 +79,7 @@ public class CharacterAudio : MonoBehaviour
             source.PlayOneShot(movementSound, movementVolume);
     }
 
+    // Plays a hurt sound with a cooldown so rapid hits do not drown out the other audio.
     public void PlayHurt()
     {
         if (deathPlayed)
@@ -89,6 +92,7 @@ public class CharacterAudio : MonoBehaviour
         source.PlayOneShot(hurtSound, hurtVolume);
     }
 
+    // Plays the dash sound while the character is alive.
     public void PlayDash()
     {
         if (deathPlayed)
@@ -98,6 +102,7 @@ public class CharacterAudio : MonoBehaviour
             source.PlayOneShot(dashSound, dashVolume);
     }
 
+    // Plays the attack sound unless the character has died.
     public void PlayAttack()
     {
         if (deathPlayed || attackSound == null || (health != null && health.CurrentHP <= 0f))
@@ -108,6 +113,7 @@ public class CharacterAudio : MonoBehaviour
         source.PlayOneShot(attackSound, attackVolume);
     }
 
+    // Stops the current character sounds and plays the death cue once.
     public void PlayDeath()
     {
         if (deathPlayed)
@@ -122,6 +128,7 @@ public class CharacterAudio : MonoBehaviour
             source.PlayOneShot(deathSound, deathVolume);
     }
 
+    // Allows character sounds again and resets movement tracking at the respawn point.
     public void ResetAfterRespawn()
     {
         deathPlayed = false;
@@ -130,6 +137,7 @@ public class CharacterAudio : MonoBehaviour
         previousPosition = transform.position;
     }
 
+    // Plays an ability or pickup clip through the living character's sound source.
     public void PlayAbility(AudioClip clip, float volume)
     {
         if (deathPlayed || clip == null || source == null || (health != null && health.CurrentHP <= 0f))
@@ -140,11 +148,13 @@ public class CharacterAudio : MonoBehaviour
         source.PlayOneShot(clip, Mathf.Clamp01(volume));
     }
 
+    // Plays the sound for collecting a weapon.
     public void PlayWeaponPickup()
     {
         PlayAbility(weaponPickupSound, weaponPickupVolume);
     }
 
+    // Plays the sound for collecting a consumable.
     public void PlayConsumablePickup()
     {
         PlayAbility(consumablePickupSound, consumablePickupVolume);

@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     private float speedBoostEndTime;
     public bool LockedMvt;
 
+    // Caches movement, animation, ability and held-item components.
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -37,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
         objectGrabber = GetComponent<ObjectGrabber>();
     }
 
+    // Handles camera-relative movement, abilities and shooting animations while movement is unlocked.
     private void Update()
     {
         if (!LockedMvt)
@@ -56,10 +58,12 @@ public class PlayerMovement : MonoBehaviour
             if (keyboard.aKey.isPressed) horizontal -= 1f;
 
 
+            // Use only camera yaw so looking up or down does not tilt the movement plane.
             Quaternion cameraYaw = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
 
             Vector3 direction = cameraYaw * new Vector3(horizontal, 0f, vertical);
 
+            // Diagonal input should not move faster than a single direction.
             direction = Vector3.ClampMagnitude(direction, 1f);
 
             if (keyboard.leftShiftKey.wasPressedThisFrame)
@@ -93,7 +97,7 @@ public class PlayerMovement : MonoBehaviour
                 playerAnimator.Play("Base Layer." + activeShootState, 0, 0f);
             }
 
-            // if no keys are pressed, trigger the idle animation
+            // Keep locomotion from replacing the active firing animation.
             if (!isShooting)
             {
                 if (horizontal == 0f && vertical == 0f)
@@ -135,12 +139,14 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    // Sets the temporary movement multiplier and the time it expires.
     public void ApplySpeedBoost(float multiplier, float duration)
     {
         speedBoostMultiplier = Mathf.Max(1f, multiplier);
         speedBoostEndTime = Time.time + Mathf.Max(0f, duration);
     }
 
+    // Clears the movement script's firing state when an action such as death interrupts it.
     public void CancelShooting()
     {
         isShooting = false;

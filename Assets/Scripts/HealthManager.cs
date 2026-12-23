@@ -11,7 +11,7 @@ public class HealthManager : MonoBehaviour
     private string strTEST;
     [SerializeField] private bool receivePlayerBulletDamage = true;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Initializes HP to its maximum and updates the assigned health display.
     void Start()
     {
         current_HP = max_HP;
@@ -20,6 +20,7 @@ public class HealthManager : MonoBehaviour
             HealthDisplay.SetHealth(current_HP, max_HP);
     }
 
+    // Applies positive damage, updates the display and triggers hurt or death feedback.
     public void InflictDamage(float damage, bool playHitReaction = true)
     {
         if (damage <= 0f || current_HP <= 0f)
@@ -50,6 +51,7 @@ public class HealthManager : MonoBehaviour
             enemy.PlayHitAnimation();
     }
 
+    // Handles older named PlayerBullet objects; PlayerProjectile handles its own damage.
     private void OnTriggerEnter(Collider collision)
     {
         if (!receivePlayerBulletDamage)
@@ -74,8 +76,10 @@ public class HealthManager : MonoBehaviour
             
     }
 
+    // Exposes current HP for combat, HUDs and win or defeat checks.
     public float CurrentHP => current_HP;
 
+    // Restores HP up to the maximum and reports whether any healing was possible.
     public bool TryHeal(float amount)
     {
         if (amount <= 0f || current_HP <= 0f || current_HP >= max_HP)
@@ -89,6 +93,7 @@ public class HealthManager : MonoBehaviour
         return true;
     }
 
+    // Refills HP and refreshes the display after respawning.
     public void RestoreFullHealth()
     {
         current_HP = max_HP;

@@ -16,11 +16,13 @@ public class AcidCloud : MonoBehaviour
     private bool initialized;
     private readonly HashSet<HealthManager> damagedThisTick = new HashSet<HealthManager>();
 
+    // Sets the cloud's damage, radius and expiry time, then starts its visuals and looping sound.
     public void Initialize(float cloudRadius, float tickDamage, float interval, float originalExpiryTime, AudioClip loopClip, float loopVolume)
     {
         radius = Mathf.Max(0.01f, cloudRadius);
         damagePerTick = Mathf.Max(0f, tickDamage);
         tickInterval = Mathf.Max(0.05f, interval);
+        // Impact keeps the projectile's original deadline rather than starting a fresh lifetime.
         expiresAt = originalExpiryTime;
         nextTickTime = Time.time + tickInterval;
         initialized = true;
@@ -43,6 +45,7 @@ public class AcidCloud : MonoBehaviour
         }
     }
 
+    // Scales the cloud to its damage radius and builds the circular boundary.
     private void ConfigureVisuals()
     {
         // The prefab is built with a one-unit radius.
@@ -71,6 +74,7 @@ public class AcidCloud : MonoBehaviour
         }
     }
 
+    // Applies periodic damage to living enemies in range until the cloud expires.
     private void Update()
     {
         if (!initialized)
@@ -95,12 +99,14 @@ public class AcidCloud : MonoBehaviour
             if (enemy == null)
                 continue;
 
+            // Multiple colliders on one enemy must not multiply this cloud's damage per tick.
             HealthManager health = enemy.GetComponent<HealthManager>();
             if (health != null && health.CurrentHP > 0f && damagedThisTick.Add(health))
                 health.InflictDamage(damagePerTick, false);
         }
     }
 
+    // Shows the cloud's damage radius when it is selected in the Scene view.
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;

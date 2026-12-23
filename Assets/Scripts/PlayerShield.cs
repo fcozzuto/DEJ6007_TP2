@@ -30,14 +30,18 @@ public class PlayerShield : MonoBehaviour
     private bool endSoundPending;
     private bool readySoundPending;
 
+    // Reports whether the enabled shield is still protecting the player.
     public bool IsInvulnerable =>
         isActiveAndEnabled && Time.time < shieldEndTime;
 
+    // Reports whether the shield can be activated again.
     public bool IsReady =>
         isActiveAndEnabled && Time.time >= shieldReadyTime;
 
+    // Returns the active shield time remaining for the HUD countdown.
     public float RemainingDuration => IsInvulnerable ? Mathf.Max(0f, shieldEndTime - Time.time) : 0f;
 
+    // Keeps the bar empty while shielded, then fills it as the shield recharges.
     public float CooldownFill
     {
         get
@@ -53,16 +57,19 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    // Finds the player's sound component for shield feedback.
     private void Awake()
     {
         characterAudio = GetComponent<CharacterAudio>();
     }
 
+    // Sets the initial shield visual to match its active state.
     private void Start()
     {
         UpdateVisual();
     }
 
+    // Updates the visual and plays the expiry and ready cues once at their scheduled times.
     private void Update()
     {
         UpdateVisual();
@@ -80,12 +87,14 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    // Starts a ready shield and schedules its recharge after the protection ends.
     public void TryActivateShield()
     {
         if (!isActiveAndEnabled || Time.time < shieldReadyTime)
             return;
 
         shieldEndTime = Time.time + shieldDuration;
+        // Recharging begins after the protection ends, not when the shield is activated.
         shieldReadyTime = shieldEndTime + shieldCooldown;
 
         endSoundPending = true;
@@ -95,6 +104,7 @@ public class PlayerShield : MonoBehaviour
         PlayShieldSound(activationSound, activationVolume);
     }
 
+    // Shows the shield sphere only while invulnerability is active.
     private void UpdateVisual()
     {
         bool shieldActive = IsInvulnerable;
@@ -106,6 +116,7 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    // Plays shield-hit feedback with a short interval to limit rapid impact sounds.
     public void PlayHitSound()
     {
         if (!IsInvulnerable || hitSound == null || Time.time < nextHitSoundTime)
@@ -115,12 +126,14 @@ public class PlayerShield : MonoBehaviour
         PlayShieldSound(hitSound, hitVolume);
     }
 
+    // Plays a shield cue through the player's character audio.
     private void PlayShieldSound(AudioClip clip, float volume)
     {
         if (characterAudio != null)
             characterAudio.PlayAbility(clip, volume);
     }
 
+    // Clears shield timers and pending cues and hides the sphere when disabled.
     private void OnDisable()
     {
         shieldEndTime = 0f;

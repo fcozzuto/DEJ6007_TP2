@@ -9,10 +9,12 @@ public class EnemyProjectile : MonoBehaviour
     private Vector3 firingPosition;
     private float crystalDamageRange;
 
+    // Sets the shot's owner, movement, damage and expiry, and ignores the shooter's colliders.
     public void Initialize(GameObject source, Vector3 velocity, float shotDamage, bool useGravity, float lifetime, float crystalAttackRange)
     {
         owner = source.transform;
         damage = shotDamage;
+        // Crystal damage eligibility uses where the shot started, even if the shooter moves.
         firingPosition = source.transform.position;
         crystalDamageRange = Mathf.Max(0f, crystalAttackRange);
 
@@ -34,6 +36,7 @@ public class EnemyProjectile : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
+    // Handles one valid hit, respecting the player's shield and the crystal attack-range rule.
     private void OnTriggerEnter(Collider other)
     {
         if (spent)

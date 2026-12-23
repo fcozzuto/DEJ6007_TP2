@@ -14,6 +14,7 @@ public class WeaponSlotBar : MonoBehaviour
     [SerializeField, Min(0f)] private float pulseSpeed = 1f;
     [SerializeField, Range(0f, 1f)] private float minimumAlpha = 0.35f;
 
+    // Subscribes to weapon inventory and selection changes, then refreshes the bar.
     private void OnEnable()
     {
         if (weaponController != null)
@@ -25,11 +26,13 @@ public class WeaponSlotBar : MonoBehaviour
         Refresh();
     }
 
+    // Refreshes the bar after the starting weapon has been initialized.
     private void Start()
     {
         Refresh();
     }
 
+    // Removes the inventory and selection subscriptions while the HUD is inactive.
     private void OnDisable()
     {
         if (weaponController != null)
@@ -39,6 +42,7 @@ public class WeaponSlotBar : MonoBehaviour
         }
     }
 
+    // Updates the equipped gun's name, unlocked icons and selected-slot border.
     private void Refresh()
     {
         if (weaponController == null)
@@ -72,6 +76,7 @@ public class WeaponSlotBar : MonoBehaviour
         }
     }
 
+    // Pulses the selected weapon's border using unscaled time.
     private void Update()
     {
         if (weaponController == null || selectionBorders == null)

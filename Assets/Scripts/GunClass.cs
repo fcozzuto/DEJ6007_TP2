@@ -18,6 +18,7 @@ public class GunClass
 
     public float BulletDamage { get; set; }
 
+    // Creates an empty set of gun stats with the remaining property defaults.
     public GunClass()
     {
         this.GunName = "";
@@ -28,6 +29,7 @@ public class GunClass
         this.BulletDamage = 0;
     }
 
+    // Stores the gun's basic firing stats and converts its bullet angle from degrees to radians.
     public GunClass(string gunName, int bulletAmount, float bulletTimer, float gunRange, float bulletAngle, float bulletDamage)
     {
         this.GunName = gunName;

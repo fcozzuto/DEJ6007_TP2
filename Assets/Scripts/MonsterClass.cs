@@ -23,6 +23,7 @@ public class MonsterClass
     public bool HighArc { get; set; } = false;
     
 
+    // Creates an empty set of monster stats with the remaining property defaults.
     public MonsterClass()
     {
         this.MonsterName = "";
@@ -35,6 +36,7 @@ public class MonsterClass
         this.BulletDamage = 0;
     }
 
+    // Stores the monster's health, movement and firing stats, converting its bullet angle to radians.
     public MonsterClass(string monsterName,float monsterDetectionRange,float monsterHP,float monsterSpeed, int bulletAmount, float bulletTimer,  float bulletAngle, float bulletDamage)
     {
         this.MonsterName = monsterName;
