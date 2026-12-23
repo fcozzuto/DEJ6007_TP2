@@ -4858,7 +4858,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5267710346388801832, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5301957801211237031, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -4910,7 +4910,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 25154.26
       objectReference: {fileID: 0}
     - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_AnchoredPosition.x
