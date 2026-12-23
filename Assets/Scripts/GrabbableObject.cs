@@ -200,14 +200,15 @@ public class GrabbableObject : MonoBehaviour
         }
 
         // A released prop becomes a firm obstacle after landing.
+        
         for (int i = 0; i < collision.contactCount; i++)
         {
-            if (collision.GetContact(i).normal.y <= 0.5f)
+            if (body.linearVelocity.magnitude >= 0.01f && body.angularVelocity.magnitude >= 0.01f)
+            {
                 continue;
-
-            body.linearVelocity = Vector3.zero;
-            body.angularVelocity = Vector3.zero;
+            }
             body.constraints = RigidbodyConstraints.FreezeAll;
+
 
             settled = true;
 
