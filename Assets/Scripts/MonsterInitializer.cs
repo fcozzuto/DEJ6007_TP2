@@ -175,7 +175,7 @@ public class MonsterInitializer : MonoBehaviour
         if (waveHUD != null)
             waveHUD.HideAnnouncement();
 
-        // SAM: Activate Game Over screen here
+        screenManager.previousMenuPage = "Defeat";
         screenManager.changeMenuPage("Defeat");
 
         return true;

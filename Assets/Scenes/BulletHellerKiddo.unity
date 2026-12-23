@@ -772,6 +772,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 36463625}
   m_CullTransparentMesh: 1
+--- !u!1 &37199285 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6059571107964391318, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+  m_PrefabInstance: {fileID: 276263619}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &37199289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37199285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &37243913
 GameObject:
   m_ObjectHideFlags: 0
@@ -4870,6 +4889,34 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1689.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348851831863809908, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
@@ -5170,63 +5217,185 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_text
-      value: '<size=200%>TOON DEFENCE
+      value: '<size=200%>TOON DEFENSE</size>
 
+        
 
+        
 
+        
 
+        
 
-        <color=orange"><size=150%>DEVELOPED
-        BY<size=100%></color>
+        <color=#FFA500><size=150%>DEVELOPED
+        BY</size></color>
 
+        
 
+        
 
         Fabio Cozzuto
 
+        Samuel
+        de Montigny
+
+        
+
+        
+
+        
+
+        
+
+        <color=#FFA500><size=150%>GAME
+        DESIGN</size></color>
+
+        
+
+        Fabio Cozzuto
+
+        Samuel
+        de Montigny
+
+        
+
+        
+
+        <color=#FFA500><size=150%>PROGRAMMING</size></color>
+
+        
+
+        Fabio
+        Cozzuto
+
         Samuel de Montigny
 
+        
 
+        
 
+        <color=#FFA500><size=150%>LEVEL
+        DESIGN</size></color>
 
+        
 
-        <color=orange"><size=150%>CHARACTERS
-        AND ANIMATIONS<size=100%></color>
+        Samuel de Montigny
 
+        
 
+        
 
-        RPG Tiny Hero Duo PBR Polyart
+        <color=#FFA500><size=150%>UI
+        DESIGN</size></color>
 
-        Dungeon
-        Mason
+        
+
+        Fabio Cozzuto
+
+        Samuel
+        de Montigny
+
+        
+
+        
+
+        <color=#FFA500><size=150%>ANIMATION</size></color>
+
+        
+
+        Fabio
+        Cozzuto
+
+        
+
+        
+
+        <color=#FFA500><size=150%>VISUAL
+        EFFECTS</size></color>
+
+        
+
+        Fabio Cozzuto
+
+        
+
+        
+
+        <color=#FFA500><size=150%>SOUND
+        DESIGN</size></color>
+
+        
+
+        Fabio Cozzuto
+
+        
+
+        
+
+        <color=#FFA500><size=150%>TESTING</size></color>
+
+        
+
+        Fabio
+        Cozzuto
+
+        Samuel de Montigny
+
+        
+
+        
+
+        
+
+        
+
+        <color=#FFA500><size=150%>CHARACTERS
+        AND ANIMATIONS</size></color>
+
+        
+
+        
+
+        RPG Tiny Hero
+        Duo PBR Polyart
+
+        Dungeon Mason
 
         https://assetstore.unity.com/packages/3d/characters/humanoids/rpg-tiny-hero-duo-pbr-polyart-225148
 
         Standard
         Unity Asset Store EULA
 
+        
 
+        
 
-        RPG Monster Duo PBR Polyart
+        RPG Monster Duo PBR
+        Polyart
 
-        Dungeon
-        Mason
+        Dungeon Mason
 
-        BlueSlime and StarFish models and animations
+        BlueSlime and StarFish models and
+        animations
 
         https://assetstore.unity.com/packages/3d/characters/creatures/rpg-monster-duo-pbr-polyart-157762
 
         Standard
         Unity Asset Store EULA
 
+        
 
+        
 
+        
 
+        
 
-        <color=orange"><size=150%>ENVIRONMENT<size=100%></color>
+        <color=#FFA500><size=150%>ENVIRONMENT</size></color>
 
+        
 
-
-
+        
 
         RPG
         Tiny Fantasy Forest PBR
@@ -5238,56 +5407,70 @@ PrefabInstance:
         Standard
         Unity Asset Store EULA
 
+        
 
+        
 
         Crystal KIT
 
-        Aparicio Silva
+        Aparicio
+        Silva
 
-        Crystal
-        models and broken crystal pieces
+        Crystal models and broken crystal pieces
 
         https://assetstore.unity.com/packages/3d/props/crystal-kit-315960
 
         Standard
         Unity Asset Store EULA
 
+        
 
+        
 
-        3D Low Poly Tools, Weapons & Containers
+        3D Low Poly Tools,
+        Weapons & Containers
 
         NexusArcadeStudios
 
-        Barrel
-        models and fractured barrel pieces
+        Barrel models
+        and fractured barrel pieces
 
         https://assetstore.unity.com/packages/3d/props/3d-low-poly-tools-weapons-containers-274127
 
         Standard
         Unity Asset Store EULA
 
+        
 
+        
 
+        
 
+        
 
-        <color=orange"><size=150%>WEAPONS AND
-        ITEMS<size=100%></color>
+        <color=#FFA500><size=150%>WEAPONS
+        AND ITEMS</size></color>
 
+        
 
+        
 
-        Funny Weapons Free - Low Poly 3D Models
-        Pack
+        Funny Weapons Free
+        - Low Poly 3D Models Pack
 
         ithappy / ITHappy Studios
 
-        Banana Gun, Tennis Cannon,
-        Gumball Cannon,
+        Banana
+        Gun, Tennis Cannon, Gumball Cannon,
 
-        Toy Hammer and Toilet Seat models
+        Toy Hammer and Toilet Seat
+        models
 
         https://ithappystudios.com/free/funny-weapons-free/
 
+        
 
+        
 
         Cosmic
         Retro - Energy Blasters Sector Alpha FREE Demo
@@ -5302,23 +5485,29 @@ PrefabInstance:
         PolynestLab
         Studio Asset License
 
+        
 
+        
 
-        Cosmic Retro - Energy Blasters Sector Gamma
-        FREE Demo
+        Cosmic Retro - Energy
+        Blasters Sector Gamma FREE Demo
 
         PolynestLab Studio
 
-        Laser gun model
+        Laser
+        gun model
 
         https://thepolynestlabstudio.itch.io/cosmic-retro-energy-blasters-sector-gamma-free-demo
 
         PolynestLab
         Studio Asset License
 
+        
 
+        
 
-        3D Low Poly Potions and Flasks (3 Color variations)
+        3D Low Poly Potions
+        and Flasks (3 Color variations)
 
         GualtierisGG
 
@@ -5330,13 +5519,62 @@ PrefabInstance:
         CC0
         1.0 Universal
 
+        
 
+        
 
+        
 
+        
 
-        <color=orange"><size=150%>INTERFACE<size=100%></color>
+        <color=#FFA500><size=150%>VISUAL
+        EFFECTS</size></color>
 
+        
 
+        
+
+        Ground Aura Free
+
+        Luminary
+        Labs LLC
+
+        Ground-aura texture adapted for the Hammer and Acid effects
+
+        https://assetstore.unity.com/packages/vfx/particles/ground-aura-free-316772
+
+        Standard
+        Unity Asset Store EULA
+
+        
+
+        
+
+        Comic Explosion Effect
+
+        CartoonVFX9x
+
+        Textures
+        and effects adapted for Banana impacts, Acid and Hammer feedback
+
+        https://assetstore.unity.com/packages/vfx/particles/fire-explosions/comic-explosion-effect-317348
+
+        Standard
+        Unity Asset Store EULA
+
+        
+
+        
+
+        
+
+        
+
+        <color=#FFA500><size=150%>INTERFACE</size></color>
+
+        
+
+        
 
         3
         Fps Crosshairs
@@ -5348,355 +5586,350 @@ PrefabInstance:
         CC0
         1.0 Universal
 
+        
 
+        
 
-        Super Bopstar Font
+        Super Bopstar
 
-        NHfonts
+        fsuarez913
+        / NHfonts
 
         https://www.dafont.com/super-bopstar.font
 
+        Free
+        for personal and commercial use, as stated by the author.
 
+        
+
+        
+
+        Liberation
+        Sans
+
+        Google Corporation / Red Hat, Inc.
+
+        Fallback font
+        distributed with TextMesh Pro
+
+        Digitized data copyright (c) 2010
+        Google Corporation,
+
+        with Reserved Font Names Arimo, Tinos and Cousine.
+
+        Copyright
+        (c) 2012 Red Hat, Inc., with Reserved Font Name Liberation.
+
+        SIL
+        Open Font License 1.1
+
+        https://openfontlicense.org/open-font-license-official-text/
+
+        The
+        complete copyright notice and license are provided in LiberationSans - OFL.txt.
+
+        
+
+        
 
         Pop
         art comic zooming lines expression white banner design
 
         muhammad.abdullah
+        (Freepik / Magnific)
 
-        https://www.magnific.com/free-vector/pop-art-comic-zooming-lines-expression-white-banner-design_342410475.htm#fromView=keyword&page=1&position=1&uuid=7be95a29-6bdd-46d9-80a3-287cf7ecdc72&track=ais_hybrid&query=Emphasis+effect
+        https://www.magnific.com/free-vector/pop-art-comic-zooming-lines-expression-white-banner-design_342410475.htm
 
+        
 
+        
 
         Black
         wave halftone background
 
-        alicia_mb
+        alicia_mb (Freepik / Magnific)
 
-        https://www.magnific.com/free-vector/black-wave-halftone-background_4036848.htm#fromView=keyword&page=1&position=0&uuid=aa965691-ac8a-495d-96dd-8e1f87e366ba&track=ais_hybrid&query=Comic+gradient
+        https://www.magnific.com/free-vector/black-wave-halftone-background_4036848.htm
 
+        
 
+        
 
+        
 
+        
 
-        <color=orange"><size=150%>SOUND
-        EFFECTS<size=100%></color>
+        <color=#FFA500><size=150%>SOUND
+        EFFECTS</size></color>
 
+        
 
+        
 
-        Sound effects are distributed under
-        CC0 1.0 Universal unless another license is specified.
+        Audio from Freesound.
+        CC0 1.0 unless otherwise specified.
+
+        
+
+        
 
         https://creativecommons.org/publicdomain/zero/1.0/
 
+        
 
-
-        Throw/Swipe
-
-        mrickey13
+        
 
         Banana
         firing
 
-        https://freesound.org/people/mrickey13/sounds/515625/
+        Throw/Swipe - mrickey13
 
+        
 
-
-        Splat!.wav
-
-        Whiprealgood
+        
 
         Banana
         impact
 
-        https://freesound.org/people/Whiprealgood/sounds/87535/
+        Splat!.wav - Whiprealgood
 
+        
 
+        
 
-        Hit
-        a ball
+        Tennis
+        firing
 
-        Breviceps
+        Hit a ball - Breviceps
 
-        Tennis firing
+        
 
-        https://freesound.org/people/Breviceps/sounds/457039/
+        
 
+        Gumball
+        firing
 
+        bubble pop 1 - nomentero
 
-        bubble
-        pop 1
+        
 
-        nomentero
+        
 
-        Gumball firing
+        Laser
+        firing
 
-        https://freesound.org/people/nomentero/sounds/744139/
+        Lazer shot - 2 - colorsCrimsonTears
 
+        
 
+        
 
-        Lazer
-        shot - 2
+        Acid
+        firing
 
-        colorsCrimsonTears
+        Water Squirt - qubodup
 
-        Laser firing
+        
 
-        https://freesound.org/people/colorsCrimsonTears/sounds/580308/
-
-
-
-        Water
-        Squirt
-
-        qubodup
-
-        Acid firing
-
-        https://freesound.org/people/qubodup/sounds/737235/
-
-
-
-        Sizzle.wav
-
-        connersaw8
+        
 
         Laser
         impact
 
-        https://freesound.org/people/connersaw8/sounds/124110/
+        Sizzle.wav - connersaw8
 
+        
 
+        
 
-        Step
-        on a slug (Splat!) 2
+        Acid
+        activation
 
-        Breviceps
+        Step on a slug (Splat!) 2 - Breviceps
 
-        Acid activation
+        
 
-        https://freesound.org/people/Breviceps/sounds/447930/
+        
 
+        Acid
+        cloud loop
 
+        Dissolving pill - Dev-16
 
-        Dissolving
-        pill
+        
 
-        Dev-16
+        
 
-        Acid cloud loop
+        Gumball
+        sticking
 
-        https://freesound.org/people/Dev-16/sounds/826379/
+        Sticky Gross Squeeze.mp3 - DARTEKZ_GAMEZ
 
+        
 
-
-        Sticky
-        Gross Squeeze.mp3
-
-        DARTEKZ_GAMEZ
-
-        Gumball sticking
-
-        https://freesound.org/people/DARTEKZ_GAMEZ/sounds/649362/
-
-
-
-        boing.wav
-
-        BranRainey
+        
 
         Tennis
         bounce
 
-        https://freesound.org/people/BranRainey/sounds/108737/
+        boing.wav - BranRainey
 
+        
 
+        
 
-        Slime
-        Squish
+        BlueSlime
+        hurt
 
-        qubodup
+        Slime Squish - qubodup
 
-        BlueSlime hurt
+        
 
-        https://freesound.org/people/qubodup/sounds/442772/
+        
 
+        StarFish
+        hurt
 
+        Cute Monster Wiggle - qubodup
 
-        Cute
-        Monster Wiggle
+        
 
-        qubodup
-
-        StarFish hurt
-
-        https://freesound.org/people/qubodup/sounds/442880/
-
-
-
-        male_hurt3.ogg
-
-        micahlg
+        
 
         Player
         hurt
 
-        https://freesound.org/people/micahlg/sounds/413177/
+        male_hurt3.ogg - micahlg
 
+        
 
+        
 
-        Whoosh
-        / Dash
+        Player
+        dash
 
-        Kastenfrosch
+        Whoosh / Dash - Kastenfrosch
 
-        Player dash
+        
 
-        https://freesound.org/people/Kastenfrosch/sounds/521999/
+        
 
+        Player
+        footsteps
 
+        Footstep on Stone - sgossner
 
-        Footstep
-        on Stone
+        
 
-        sgossner
+        
 
-        Player footsteps
+        BlueSlime
+        movement
 
-        https://freesound.org/people/sgossner/sounds/197778/
+        Slime Jump 1 - qubodup
 
+        
 
+        
 
-        Slime
-        Jump 1
+        StarFish
+        movement
 
-        qubodup
+        Slime Jump 2 - qubodup
 
-        BlueSlime movement
+        
 
-        https://freesound.org/people/qubodup/sounds/751341/
+        
 
+        BlueSlime
+        attack
 
+        Slime Attack 1 - qubodup
 
-        Slime
-        Jump 2
+        
 
-        qubodup
+        
 
-        StarFish movement
+        BlueSlime
+        death
 
-        https://freesound.org/people/qubodup/sounds/751342/
+        Slime Death - qubodup
 
+        
 
+        
 
-        Slime
-        Attack 1
+        StarFish
+        attack
 
-        qubodup
+        Swing Woosh - Jofae
 
-        BlueSlime attack
+        
 
-        https://freesound.org/people/qubodup/sounds/751338/
+        
 
+        StarFish
+        death
 
+        Pop 1.ogg - FourthWoods
 
-        Slime
-        Death
+        
 
-        qubodup
-
-        BlueSlime death
-
-        https://freesound.org/people/qubodup/sounds/751340/
-
-
-
-        Swing
-        Woosh
-
-        Jofae
-
-        StarFish attack
-
-        https://freesound.org/people/Jofae/sounds/389590/
-
-
-
-        Pop
-        1.ogg
-
-        FourthWoods
-
-        StarFish death
-
-        https://freesound.org/people/FourthWoods/sounds/439184/
-
-
-
-        male_hurt10.ogg
-
-        micahlg
+        
 
         Player
         death
 
-        https://freesound.org/people/micahlg/sounds/413175/
+        male_hurt10.ogg - micahlg
 
+        
 
+        
 
-        Explosion
-        (Pas).wav
+        Hammer
+        shockwave
 
-        studiomandragore
+        Explosion (Pas).wav - studiomandragore
 
-        Hammer shockwave
+        
 
-        https://freesound.org/people/studiomandragore/sounds/401628/
-
-
-
-        Throwing
-        / Whip Effect
-
-        denao270
-
-        Toilet Seat throw
-
-        https://freesound.org/people/denao270/sounds/346373/
-
-
+        
 
         Toilet
-        Seat
+        Seat throw
 
-        gmarchisio
+        Throwing / Whip Effect - denao270
 
-        Toilet Seat imprisonment
+        
 
-        https://freesound.org/people/gmarchisio/sounds/168253/
+        
 
+        Toilet
+        Seat imprisonment
 
+        Toilet Seat - gmarchisio
 
-        PlasticImpactB5.wav
+        
 
-        jomse
+        
 
         Toilet
         Seat scenery impact
 
-        https://freesound.org/people/jomse/sounds/525105/
+        PlasticImpactB5.wav - jomse
 
+        
 
-
-        PowerUp.wav
-
-        kianda
+        
 
         Speed
         Boost activation
 
-        https://freesound.org/people/kianda/sounds/328120/
+        PowerUp.wav - kianda
 
+        
 
+        
 
         PotionDrinkLONG.wav
 
@@ -5715,156 +5948,229 @@ PrefabInstance:
         Playback
         volume adjusted for the game.
 
+        
 
+        
+
+        Crystal hit
 
         spoon_glass.wav
+        - estupe
 
-        estupe
+        
 
-        Crystal
-        hit
-
-        https://freesound.org/people/estupe/sounds/186348/
-
-
-
-        Glass
-        Break
-
-        unfa
+        
 
         Crystal piece break
 
-        https://freesound.org/people/unfa/sounds/221528/
+        Glass
+        Break - unfa
 
+        
 
-
-        bottle
-        break.wav
-
-        DeezSoundzTho
+        
 
         Crystal destruction
 
-        https://freesound.org/people/DeezSoundzTho/sounds/407431/
+        bottle
+        break.wav - DeezSoundzTho
 
+        
 
+        
+
+        Shield activation
 
         rpgPowerup.wav
+        - colorsCrimsonTears
 
-        colorsCrimsonTears
+        
 
-        Shield
-        activation
-
-        https://freesound.org/people/colorsCrimsonTears/sounds/577965/
-
-
-
-        Power
-        down - Rpg
-
-        colorsCrimsonTears
+        
 
         Shield expiry
 
-        https://freesound.org/people/colorsCrimsonTears/sounds/577960/
+        Power
+        down - Rpg - colorsCrimsonTears
 
+        
 
-
-        Good
-        Phone Notification Sound
-
-        qubodup
+        
 
         Shield ready
 
-        https://freesound.org/people/qubodup/sounds/782969/
+        Good
+        Phone Notification Sound - qubodup
 
+        
 
+        
 
+        Consumable
+        pickup
 
+        Item or Material Pickup Pop 1 of 3 - el_boss
 
-        Item
-        or Material Pickup Pop 1 of 3
+        
 
-        el_boss
+        
 
-        Consumable pickup
+        Weapon
+        pickup
 
-        https://freesound.org/people/el_boss/sounds/665183/
+        Picking Up A Small Item - qubodup
 
+        
 
+        
 
-        Picking
-        Up A Small Item
+        Weapon
+        switching
 
-        qubodup
+        stick.wav - herraportti
 
-        Weapon pickup
+        
 
-        https://freesound.org/people/qubodup/sounds/822565/
+        
 
+        Shield
+        absorbing a projectile
 
+        Shield Hit - JustInvoke
 
-        <color=orange"><size=150%>MUSIC<size=100%></color>
+        
 
+        
 
+        Water
+        splash
 
-        All
-        music below is distributed under CC0 1.0 Universal.
+        Big Water Splash - qubodup
 
-        https://creativecommons.org/publicdomain/zero/1.0/
+        
 
+        
 
+        Player
+        respawn
 
-        Hyperactive
-        chiptune loop
+        Teleport - Fupicat
 
-        Rolly-SFX
+        
 
-        Gameplay music
+        
 
-        https://freesound.org/people/Rolly-SFX/sounds/626274/
+        Barrel
+        grab
 
+        Grab 1 - ihitokage
 
+        
 
-        Simple
-        Game Music Loop
+        
 
-        Seth_Makes_Sounds
+        Barrel
+        throw
 
-        Menu music
+        Swosh / Whoosh / Air Cut - qubodup
 
-        https://freesound.org/people/Seth_Makes_Sounds/sounds/684511/
+        
 
+        
 
+        Dropped
+        barrel impact
 
-        Chippy
-        Song Thing
+        wooden-crate-impact2.wav - DeltaCode
 
-        Seth_Makes_Sounds
+        
 
-        Credits music
+        
 
-        https://freesound.org/people/Seth_Makes_Sounds/sounds/663445/
+        Barrel
+        breaking
 
+        Barrel Break 4.wav - kevinkace
 
+        
 
+        
 
+        Menu
+        clicks, Back, Pause and Resume
 
+        menu click - Leszek_Szary
 
+        
 
+        
 
+        Menu
+        hover
 
+        Hover 1 - plasterbrain
 
+        
 
+        
 
+        Victory
+        cue
 
+        Game Success Fanfare - el_boss
 
+        
 
-        <color=orange"><size=150%>THANK
-        YOU FOR PLAYING!<size=100%></color>'
+        
+
+        Game
+        Over cue
+
+        Game Fail Fanfare - el_boss
+
+        
+
+        
+
+        
+
+        
+
+        <color=#FFA500><size=150%>MUSIC</size></color>
+
+        
+
+        
+
+        Music
+        from Freesound, CC0 1.0 Universal.
+
+        
+
+        
+
+        Gameplay
+        music
+
+        Hyperactive chiptune loop - Rolly-SFX
+
+        
+
+        
+
+        Menu
+        music
+
+        Simple Game Music Loop - Seth_Makes_Sounds
+
+        
+
+        
+
+        Credits
+        music
+
+        Chippy Song Thing - Seth_Makes_Sounds'
       objectReference: {fileID: 0}
     - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_fontAsset
@@ -5872,6 +6178,10 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
     - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
@@ -5887,12 +6197,36 @@ PrefabInstance:
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 8155869100194825690, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8459669395807989981, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8459669395807989981, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8459669395807989981, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8459669395807989981, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1689.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8459669395807989981, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8459669395807989981, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -10100
+      value: -1120
       objectReference: {fileID: 0}
     - target: {fileID: 8635485734765939852, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       propertyPath: m_text
@@ -6103,6 +6437,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3302723746153848767, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       insertIndex: 1
       addedObject: {fileID: 6983047}
+    - targetCorrespondingSourceObject: {fileID: 3302723746153848767, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 992036691}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1798908089634560408, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       insertIndex: -1
@@ -6125,6 +6462,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3730590439176127026, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 666461019}
+    - targetCorrespondingSourceObject: {fileID: 1393751686763085957, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2147035977}
+    - targetCorrespondingSourceObject: {fileID: 6059571107964391318, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 37199289}
   m_SourcePrefab: {fileID: 100100000, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
 --- !u!1 &276263620 stripped
 GameObject:
@@ -15179,6 +15522,143 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 990717852}
+  m_CullTransparentMesh: 1
+--- !u!1 &992036690
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 992036691}
+  - component: {fileID: 992036693}
+  - component: {fileID: 992036692}
+  m_Layer: 5
+  m_Name: ThankYouMessage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &992036691
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992036690}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 276263623}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1600, y: 150}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &992036692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992036690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: THANK YOU FOR PLAYING!
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
+  m_sharedMaterial: {fileID: 5847501144347381412, guid: 291a2e8b6b0e45e46aaeb56cb89e7489, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 75
+  m_fontSizeBase: 75
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &992036693
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992036690}
   m_CullTransparentMesh: 1
 --- !u!1 &1010067717
 GameObject:
@@ -31759,6 +32239,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicMouseAim
   cameraTransform: {fileID: 1409835962}
+--- !u!1 &2147035974 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1393751686763085957, guid: e2251170c6f441b48b7667bcf6c1836f, type: 3}
+  m_PrefabInstance: {fileID: 276263619}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2147035977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147035974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad69c5dfc66e65747aeb1726726f90fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreditsEnding
+  scrollingText: {fileID: 37199285}
+  thankYouMessage: {fileID: 992036690}
+  screenManager: {fileID: 506536925}
+  holdSeconds: 5
 --- !u!1001 &376872932385911434
 PrefabInstance:
   m_ObjectHideFlags: 0

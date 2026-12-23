@@ -1,7 +1,51 @@
-BULLET HELL KIDDO
+TOON DEFENSE
 
 
 DEVELOPED BY
+
+Fabio Cozzuto
+Samuel de Montigny
+
+
+GAME DESIGN
+
+Fabio Cozzuto
+Samuel de Montigny
+
+
+PROGRAMMING
+
+Fabio Cozzuto
+Samuel de Montigny
+
+
+LEVEL DESIGN
+
+Samuel de Montigny
+
+
+UI DESIGN
+
+Fabio Cozzuto
+Samuel de Montigny
+
+
+ANIMATION
+
+Fabio Cozzuto
+
+
+VISUAL EFFECTS
+
+Fabio Cozzuto
+
+
+SOUND DESIGN
+
+Fabio Cozzuto
+
+
+TESTING
 
 Fabio Cozzuto
 Samuel de Montigny
@@ -68,6 +112,21 @@ https://gualtierisgg.itch.io/3d-low-poly-potions-and-flasks
 CC0 1.0 Universal
 
 
+VISUAL EFFECTS
+
+Ground Aura Free
+Luminary Labs LLC
+Ground-aura texture adapted for the Hammer and Acid effects
+https://assetstore.unity.com/packages/vfx/particles/ground-aura-free-316772
+Standard Unity Asset Store EULA
+
+Comic Explosion Effect
+CartoonVFX9x
+Textures and effects adapted for Banana impacts, Acid and Hammer feedback
+https://assetstore.unity.com/packages/vfx/particles/fire-explosions/comic-explosion-effect-317348
+Standard Unity Asset Store EULA
+
+
 INTERFACE
 
 3 Fps Crosshairs
@@ -75,17 +134,28 @@ Lucian Pavel
 https://opengameart.org/content/3-fps-crosshairs
 CC0 1.0 Universal
 
-Super Bopstar Font
-NHfonts
+Super Bopstar
+fsuarez913 / NHfonts
 https://www.dafont.com/super-bopstar.font
+Free for personal and commercial use, as stated by the author.
+
+Liberation Sans
+Google Corporation / Red Hat, Inc.
+Fallback font distributed with TextMesh Pro
+Digitized data copyright (c) 2010 Google Corporation,
+with Reserved Font Names Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc., with Reserved Font Name Liberation.
+SIL Open Font License 1.1
+https://openfontlicense.org/open-font-license-official-text/
+The complete copyright notice and license are provided in LiberationSans - OFL.txt.
 
 Pop art comic zooming lines expression white banner design
-muhammad.abdullah
-https://www.magnific.com/free-vector/pop-art-comic-zooming-lines-expression-white-banner-design_342410475.htm#fromView=keyword&page=1&position=1&uuid=7be95a29-6bdd-46d9-80a3-287cf7ecdc72&track=ais_hybrid&query=Emphasis+effect
+muhammad.abdullah (Freepik / Magnific)
+https://www.magnific.com/free-vector/pop-art-comic-zooming-lines-expression-white-banner-design_342410475.htm
 
 Black wave halftone background
-alicia_mb
-https://www.magnific.com/free-vector/black-wave-halftone-background_4036848.htm#fromView=keyword&page=1&position=0&uuid=aa965691-ac8a-495d-96dd-8e1f87e366ba&track=ais_hybrid&query=Comic+gradient
+alicia_mb (Freepik / Magnific)
+https://www.magnific.com/free-vector/black-wave-halftone-background_4036848.htm
 
 
 SOUND EFFECTS
@@ -364,4 +434,4 @@ Credits music
 https://freesound.org/people/Seth_Makes_Sounds/sounds/663445/
 
 
-THANK YOU FOR PLAYING
+THANK YOU FOR PLAYING!
